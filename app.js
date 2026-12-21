@@ -9,9 +9,11 @@
     return;
   }
 
-  // State
+  // State (read ?etapa=<id> if opened directly on etapas.html)
+  const initialEtapaParam = new URLSearchParams(window.location.search).get("etapa");
+  const initialPhase = DATA.phases.find((p) => p.id === initialEtapaParam) || DATA.phases[0];
   const state = {
-    activePhaseId: DATA.phases[0].id,
+    activePhaseId: initialPhase.id,
     searchQuery: "",
     selectedResps: new Set(),
     onlyVideo: false,
@@ -211,13 +213,13 @@
     const totalTasks = activePhases.reduce((acc, p) => acc + p.tasks.length, 0);
     const totalVideos = activePhases.reduce((acc, p) => acc + countVideosInPhase(p), 0);
 
-    elKpiPhases.textContent = activePhases.length;
-    elKpiDuration.textContent = `~${approxMonths} ${approxMonths === 1 ? "mês" : "meses"}`;
+    if (elKpiPhases) elKpiPhases.textContent = activePhases.length;
+    if (elKpiDuration) elKpiDuration.textContent = `~${approxMonths} ${approxMonths === 1 ? "mês" : "meses"}`;
     if (elKpiDurationLabel) {
       elKpiDurationLabel.textContent = `Tempo Médio (${totalDays} dias)`;
     }
-    elKpiTasks.textContent = totalTasks;
-    elKpiVideos.textContent = totalVideos;
+    if (elKpiTasks) elKpiTasks.textContent = totalTasks;
+    if (elKpiVideos) elKpiVideos.textContent = totalVideos;
 
     if (elGanttTotalPhasesText) {
       elGanttTotalPhasesText.textContent = activePhases.length;
@@ -240,6 +242,7 @@
   }
 
   function renderGantt(activePhases) {
+    if (!elGanttMonths || !elGanttRows) return;
     const totalDays = activePhases.reduce((acc, p) => acc + p.durationDays, 0);
     const totalMonths = Math.max(4, Math.ceil(totalDays / 30));
     const axisDays = totalMonths * 30;
@@ -273,12 +276,18 @@
 
     elGanttRows.querySelectorAll(".gantt-row").forEach((row) => {
       row.addEventListener("click", () => {
-        state.activePhaseId = row.dataset.phaseId;
+        const targetId = row.dataset.phaseId;
+        if (!elPhaseSidebar || !elPhaseDetail) {
+          window.location.href = `etapas.html?etapa=${encodeURIComponent(targetId)}`;
+          return;
+        }
+        state.activePhaseId = targetId;
         state.searchQuery = "";
-        elGlobalSearch.value = "";
-        elBtnClearSearch.classList.add("hidden");
+        if (elGlobalSearch) elGlobalSearch.value = "";
+        if (elBtnClearSearch) elBtnClearSearch.classList.add("hidden");
         renderAll();
-        document.getElementById("fases-projeto").scrollIntoView({ behavior: "smooth" });
+        const sec = document.getElementById("fases-projeto");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
@@ -287,6 +296,7 @@
   // RENDER SIDEBAR & PHASE DETAIL
   // =========================================================
   function renderSidebar(activePhases) {
+    if (!elPhaseSidebar) return;
     elPhaseSidebar.innerHTML = activePhases.map((phase) => {
       const isActive = phase.id === state.activePhaseId && !state.searchQuery;
       const vidCount = countVideosInPhase(phase);
@@ -481,7 +491,7 @@
     renderGantt(activePhases);
     renderFilterChips();
     renderSidebar(activePhases);
-    renderDetail(activePhases);
+    if (elPhaseDetail) renderDetail(activePhases);
   }
 
   // =========================================================
@@ -1610,18 +1620,22 @@
 
   window.addEventListener("hashchange", checkConsultantRoute);
 
-  elGlobalSearch.addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    elBtnClearSearch.classList.toggle("hidden", !state.searchQuery);
-    renderAll();
-  });
+  if (elGlobalSearch) {
+    elGlobalSearch.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      if (elBtnClearSearch) elBtnClearSearch.classList.toggle("hidden", !state.searchQuery);
+      renderAll();
+    });
+  }
 
-  elBtnClearSearch.addEventListener("click", () => {
-    state.searchQuery = "";
-    elGlobalSearch.value = "";
-    elBtnClearSearch.classList.add("hidden");
-    renderAll();
-  });
+  if (elBtnClearSearch) {
+    elBtnClearSearch.addEventListener("click", () => {
+      state.searchQuery = "";
+      if (elGlobalSearch) elGlobalSearch.value = "";
+      elBtnClearSearch.classList.add("hidden");
+      renderAll();
+    });
+  }
 
   document.querySelectorAll("#respFilterGroup .filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -1639,14 +1653,16 @@
         }
       }
       renderFilterChips();
-      renderDetail(getActivePhases());
+      if (elPhaseDetail) renderDetail(getActivePhases());
     });
   });
 
-  elChkOnlyVideo.addEventListener("change", (e) => {
-    state.onlyVideo = e.target.checked;
-    renderDetail(getActivePhases());
-  });
+  if (elChkOnlyVideo) {
+    elChkOnlyVideo.addEventListener("change", (e) => {
+      state.onlyVideo = e.target.checked;
+      if (elPhaseDetail) renderDetail(getActivePhases());
+    });
+  }
 
   elBtnConsultant.addEventListener("click", () => {
     if (!state.consultantUnlocked) {

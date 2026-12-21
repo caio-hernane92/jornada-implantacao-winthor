@@ -15,15 +15,15 @@ window.WINTHOR_SCHEDULE_DATA = {
       "responsible": "TOTVS",
       "durationLabel": "15 dias",
       "durationDays": 15,
-      "summary": "A equipe TOTVS, após a assinatura do contrato, realiza a preparação e disponibilização do ambiente WinThor, com entrega agendada e acompanhamento em reunião do primeiro acesso.",
-      "objective": "Garantir que toda a infraestrutura (servidor, banco de dados, acessos e estações) esteja pronta e validada para o início da implantação do TOTVS Distribuição e Varejo – Linha WinThor.",
+      "summary": "Provisionamento de servidor, banco de dados Oracle, licenciamento e acessos ao ambiente WinThor. Prazo e responsabilidade TOTVS válidos para ambiente T-Cloud TOTVS; para ambientes externos, consultar prazo com o fornecedor responsável.",
+      "objective": "Garantir a disponibilidade técnica completa da infraestrutura (servidor de aplicação, banco de dados Oracle, licenças e acessos) antes do início das atividades de implantação. Observação: o prazo médio (10 dias) e a responsabilidade da TOTVS aplicam-se quando o ambiente é o T-Cloud da TOTVS. Para ambientes que não serão preparados pela TOTVS, o prazo deve ser consultado diretamente com o fornecedor responsável pela preparação do ambiente.",
       "tasks": [
         {
           "id": "e1-t1",
           "group": "INFRAESTRUTURA E AMBIENTE",
           "routine": "",
           "title": "Preparação e disponibilização do ambiente WinThor",
-          "description": "Provisionamento do ambiente e liberação de licenças pela equipe TOTVS após assinatura do contrato.",
+          "description": "Provisionamento do ambiente e liberação de licenças pela equipe TOTVS após assinatura do contrato. Observação: o prazo médio (10 dias) e a responsabilidade da TOTVS aplicam-se quando o ambiente é o T-Cloud da TOTVS. Para ambientes que não serão preparados pela TOTVS, o prazo deve ser consultado diretamente com o fornecedor responsável pela preparação do ambiente.",
           "responsible": "TOTVS",
           "videos": []
         },
@@ -32,7 +32,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "group": "INFRAESTRUTURA E AMBIENTE",
           "routine": "",
           "title": "Reunião de entrega e validação do primeiro acesso",
-          "description": "Agendamento com o cliente para entrega formal do ambiente e acompanhamento do primeiro acesso ao sistema.",
+          "description": "Agendamento com o cliente para entrega formal do ambiente e acompanhamento do primeiro acesso ao sistema. Observação: o prazo médio (10 dias) e a responsabilidade da TOTVS aplicam-se quando o ambiente é o T-Cloud da TOTVS. Para ambientes que não serão preparados pela TOTVS, o prazo deve ser consultado diretamente com o fornecedor responsável pela preparação do ambiente.",
           "responsible": "TOTVS / CLIENTE",
           "videos": []
         }

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatos WinThor | TOTVS Distribuição e Varejo – Linha WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="totvs-logo" aria-label="TOTVS">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS" class="totvs-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="winthor-badge">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-icon" />
+          <div class="winthor-text">
+            <span class="winthor-line">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="index.html#cronograma-grafico" class="nav-link">Cronograma</a>
+        <a href="etapas.html" class="nav-link">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link">DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="contatos.html" class="nav-link nav-link-active">Contatos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-compact">
+    <div class="hero-glow hero-glow-cyan"></div>
+    <div class="hero-glow hero-glow-purple"></div>
+    <div class="container">
+      <h1 class="hero-title">
+        Contatos <span class="text-gradient">WinThor</span>
+      </h1>
+      <p class="hero-desc">
+        Consulte a estrutura completa de contatos oficiais da <strong>TOTVS Distribuição e Varejo – Linha WinThor</strong>, organizada por área de Gestão, Suporte, Serviços, Cloud, ARM e Pesquisa &amp; Desenvolvimento (P&amp;D).
+      </p>
+      <div class="hero-cta-row">
+        <a href="#diretorio-contatos" class="btn-primary">Ver Diretório de Contatos</a>
+        <a href="links.html" class="btn-outline">Portal de Chamados &amp; Links</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTER BAR -->
+  <section id="diretorio-contatos" class="section section-light" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="toolbar-card" style="margin-bottom: 0;">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="contactSearch" type="text" placeholder="Buscar por nome, cargo, área (ex: Fiscal, Cloud, WMS, Suporte, P&amp;D) ou e-mail..." />
+          <button id="btnClearContactSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar busca">&times;</button>
+        </div>
+        <div class="filter-group" id="contactGroupFilters">
+          <button class="filter-chip active" data-group="ALL" type="button">Todos os Grupos (10)</button>
+          <button class="filter-chip" data-group="atendimento" type="button">Atendimento &amp; Suporte</button>
+          <button class="filter-chip" data-group="servicos" type="button">Serviços &amp; ARM</button>
+          <button class="filter-chip" data-group="cloud" type="button">Cloud</button>
+          <button class="filter-chip" data-group="pd" type="button">P&amp;D</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS DIRECTORY SECTIONS (ALTERNATING BACKGROUNDS) -->
+  <div id="contactsContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS" class="footer-logo-img" />
+      </div>
+      <div class="footer-center">
+        Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Totvs Oeste</strong></a>
+      </div>
+      <div class="footer-note">
+        Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Caio Hernane Costa Lima</strong></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const CONTACT_GROUPS = [
+        {
+          id: "gestao-atendimento-servicos",
+          category: "atendimento",
+          kicker: "GRUPO 01 · DIRETORIA E GESTÃO EXECUTIVA",
+          title: "Gestão do Atendimento e Serviços",
+          subtitle: "Liderança executiva e gerências de operações, serviços V&D, Cloud e ARM.",
+          contacts: [
+            { name: "Elói Prado de Assis", role: "Diretor Executivo V&D", email: "eloi.assis@totvs.com.br" },
+            { name: "Alessandro Vacari", role: "Gerente Executivo CESOPS", email: "alessandro.vacari@totvs.com.br" },
+            { name: "Fabio Koga", role: "Gerente Operações e Serviços Cloud", phone: "(11) 97654-7369", email: "fabio.koga@totvs.com.br" },
+            { name: "Geneide Cruz", role: "Gerente Operações e Serviços Cloud", phone: "(11) 99434-5968", email: "geneide.cruz@totvs.com.br" },
+            { name: "Victor Cavalcante", role: "Gerente de Serviços V&D", phone: "(62) 99656-1446", email: "victor.cavalcante@totvs.com.br" },
+            { name: "Mauro Siqueira", role: "Gerente de Serviços e ARM", phone: "(11) 98710-0913", email: "mauro.siqueira@totvs.com.br" }
+          ]
+        },
+        {
+          id: "gestao-suporte",
+          category: "atendimento",
+          kicker: "GRUPO 02 · SUPORTE TÉCNICO WINTHOR",
+          title: "Gestão do Atendimento — Suporte",
+          subtitle: "Gerência, coordenações e lideranças técnicas de suporte por frente de negócio.",
+          contacts: [
+            { name: "Renato Belforte", role: "Gerente de Suporte", phone: "(62) 99175-1488", email: "renato.licio@totvs.com.br" },
+            { name: "Thalyssa Oliveira", role: "Coord. Pedido e Prime WinThor", phone: "(62) 98311-3678", email: "thalyssa.oliveira@totvs.com.br" },
+            { name: "Tayane Nascimento", role: "Líder Contábil, Financeiro e Fiscal", phone: "(62) 99645-3246", email: "tayane.nascimento@totvs.com.br" },
+            { name: "Gustavo Santos", role: "Coord. Varejo e Governança", phone: "(62) 99636-2458", email: "gsantos@totvs.com.br" },
+            { name: "Alessandro Batista", role: "Líder Varejo", phone: "(62) 99639-3879", email: "alessandro.batista@totvs.com.br" },
+            { name: "Juclésio Siqueira", role: "Líder Faturamento", phone: "(62) 99669-5626", email: "juclesio.siqueira@totvs.com.br" },
+            { name: "Diego Santos", role: "Coord. Compras, Engenharia e Logística", phone: "(62) 99802-2969", email: "santos.badiego@totvs.com.br" }
+          ]
+        },
+        {
+          id: "servicos-winthor",
+          category: "servicos",
+          kicker: "GRUPO 03 · IMPLANTAÇÃO, CONSULTORIA E CERTIFICAÇÃO",
+          title: "Gestão do Atendimento — Serviços WinThor",
+          subtitle: "Equipe de gestão de projetos, consultoria, performance e certificação WinThor.",
+          contacts: [
+            { name: "Alessandro Vacari", role: "Gerente Executivo V&D", email: "alessandro.vacari@totvs.com.br" },
+            { name: "Victor Cavalcante", role: "Gerente de Serviços V&D", phone: "(62) 99656-1446", email: "victor.cavalcante@totvs.com.br" },
+            { name: "Chiara Beteti", role: "Coordenador de Projetos", email: "chiara.beteti@totvs.com.br" },
+            { name: "Danilo Santejani", role: "Coordenador Consultoria", phone: "(62) 98192-8967", email: "danilo.fsantejani@totvs.com.br" },
+            { name: "Geovane Martins", role: "Coord. Performance e Gestão", phone: "(62) 99985-0345", email: "geovane.martins@totvs.com.br" },
+            { name: "Sérgio Câmara", role: "Líder de Certificação", phone: "(81) 97118-6245", email: "sergio.camara@totvs.com.br" }
+          ]
+        },
+        {
+          id: "servicos-arm",
+          category: "servicos",
+          kicker: "GRUPO 04 · SERVIÇOS SP E ARM",
+          title: "Gestão de Serviços e ARM",
+          subtitle: "Coordenação de serviços em São Paulo e gestão de ARM V&D.",
+          contacts: [
+            { name: "Mauro Siqueira", role: "Gerente de Serviços e ARM", phone: "(11) 98710-0913", email: "mauro.siqueira@totvs.com.br" },
+            { name: "Kátia Costa", role: "Coord. de Serviços SP", phone: "(11) 97480-4177", email: "katia.costa@totvs.com.br" },
+            { name: "Elzo Faleiro", role: "Coord. de ARM V&D", phone: "(62) 99913-0221", email: "faleiro.elzo@totvs.com.br" }
+          ]
+        },
+        {
+          id: "suporte-cloud",
+          category: "cloud",
+          kicker: "GRUPO 05 · OPERAÇÕES E SUPORTE CLOUD",
+          title: "Gestão do Atendimento — Suporte Cloud",
+          subtitle: "Lideranças responsáveis pelo atendimento e sustentação de ambientes Cloud WinThor e V&D.",
+          contacts: [
+            { name: "Alessandro Vacari", role: "Gerente Executivo V&D", email: "alessandro.vacari@totvs.com.br" },
+            { name: "Fabio Koga", role: "Gerente Operações e Serviços Cloud", phone: "(11) 97654-7369", email: "fabio.koga@totvs.com.br" },
+            { name: "Leandro Faquinha", role: "Coordenador de Cloud V&D", phone: "(11) 99326-6116", email: "leandro.faquinha@totvs.com.br" },
+            { name: "Tompson Bispo", role: "Coordenador de Cloud WinThor", phone: "(11) 99846-5210", email: "tompson.bispo@totvs.com.br" }
+          ]
+        },
+        {
+          id: "pd-geral",
+          category: "pd",
+          kicker: "GRUPO 06 · PRODUTO E ENGENHARIA",
+          title: "Pesquisa e Desenvolvimento — P&D",
+          subtitle: "Diretoria de Produtos, Tribe Lead e Product Managers da Linha WinThor.",
+          contacts: [
+            { name: "Elói Prado de Assis", role: "Diretor Executivo V&D", email: "eloi.assis@totvs.com.br" },
+            { name: "Renato Alves", role: "Diretor de Produtos V&D", email: "renato.alves@totvs.com.br" },
+            { name: "Fernando Machado", role: "Tribe Lead P&D WinThor / PM BackOffice", phone: "(62) 99842-0420", email: "fernando.aparecido@totvs.com.br" },
+            { name: "Alvário Matos", role: "Product Manager Operações", phone: "(62) 99631-5770", email: "alvario.matos@totvs.com.br" },
+            { name: "Rafael Soares", role: "Product Manager Comercial", phone: "(62) 99828-1308", email: "rafael.soares@totvs.com.br" }
+          ]
+        },
+        {
+          id: "pd-operacoes",
+          category: "pd",
+          kicker: "GRUPO 07 · P&D OPERAÇÕES",
+          title: "P&D — Operações",
+          subtitle: "Product Manager e Product Owners de Estoque, Varejo e WMS / WMS SaaS.",
+          contacts: [
+            { name: "Alvário Matos", role: "PM Operações", phone: "(62) 99631-5770", email: "alvario.matos@totvs.com.br" },
+            { name: "Erica Lopes", role: "PO Estoque", phone: "(62) 99804-6454", email: "erica.lopes@totvs.com.br" },
+            { name: "Caio Tavares", role: "PO Varejo", phone: "(62) 99930-8642", email: "caio.tavares@totvs.com.br" },
+            { name: "Ediel Antonio", role: "PO WMS e WMS SaaS", phone: "(62) 99613-8305", email: "ediel.antonio@totvs.com.br" }
+          ]
+        },
+        {
+          id: "pd-comercial",
+          category: "pd",
+          kicker: "GRUPO 08 · P&D COMERCIAL",
+          title: "P&D — Comercial",
+          subtitle: "Product Manager e Product Owners de Faturamento, Compras e Pedido de Vendas.",
+          contacts: [
+            { name: "Rafael Soares", role: "PM Comercial", phone: "(62) 99828-1308", email: "rafael.soares@totvs.com.br" },
+            { name: "Bruna Vieira", role: "PO Faturamento", phone: "(62) 99667-6653", email: "bruna.vieira@totvs.com.br" },
+            { name: "Miguel Nery", role: "PO Compras", phone: "(62) 99919-9185", email: "miguel.nery@totvs.com.br" },
+            { name: "Gabriel Dias", role: "PO Pedido de Vendas", phone: "(62) 99858-1056", email: "gabriel.lucas@totvs.com.br" }
+          ]
+        },
+        {
+          id: "pd-backoffice",
+          category: "pd",
+          kicker: "GRUPO 09 · P&D BACKOFFICE",
+          title: "P&D — Backoffice",
+          subtitle: "Product Manager, SME Fiscal e Product Owners de Financeiro, Doc Fiscal e Controladoria.",
+          contacts: [
+            { name: "Fernando Machado", role: "PM Backoffice", phone: "(62) 99842-0420", email: "fernando.aparecido@totvs.com.br" },
+            { name: "Isabela Vidal", role: "SME Fiscal", phone: "(62) 99919-7496", email: "isabela.vidal@totvs.com.br" },
+            { name: "Daniel Prata", role: "PO Financeiro", phone: "(11) 97550-9442", email: "daniel.prata@totvs.com.br" },
+            { name: "Bruno Canale", role: "PO Doc Fiscal", phone: "(62) 99902-7983", email: "bruno.canale@totvs.com.br" },
+            { name: "Marcelo Custódio", role: "PO Controladoria", phone: "(62) 99850-2136", email: "marcelo.custodio@totvs.com.br" }
+          ]
+        },
+        {
+          id: "apoio-venda-cloud",
+          category: "cloud",
+          kicker: "GRUPO 10 · RELACIONAMENTO E OFERTA CLOUD",
+          title: "Apoio Técnico à Venda — Cloud",
+          subtitle: "Gerência executiva e de relacionamento para ofertas e dimensionamento de ambientes Cloud.",
+          contacts: [
+            { name: "Alexandre Chaul", role: "Gerente Executivo de Relacionamento e Oferta Cloud", phone: "(11) 96843-2459", email: "alexandre.chaul@totvs.com.br" },
+            { name: "Bruno Vasconcellos", role: "Gerente de Atendimento e Relacionamento Cloud", phone: "(11) 99199-4849", email: "bruno.vasconcellos@totvs.com.br" }
+          ]
+        }
+      ];
+
+      const container = document.getElementById("contactsContainer");
+      const searchInput = document.getElementById("contactSearch");
+      const btnClear = document.getElementById("btnClearContactSearch");
+      let activeCategory = "ALL";
+
+      function initials(name) {
+        const parts = name.trim().split(/\s+/);
+        return ((parts[0]?.[0] || "") + (parts[parts.length - 1]?.[0] || "")).toUpperCase();
+      }
+
+      function cleanPhone(phone) {
+        return (phone || "").replace(/\D/g, "");
+      }
+
+      function render() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const filteredGroups = CONTACT_GROUPS.filter((g) => activeCategory === "ALL" || g.category === activeCategory)
+          .map((g) => {
+            if (!q) return g;
+            const groupMatch = g.title.toLowerCase().includes(q) || g.subtitle.toLowerCase().includes(q);
+            const matchedContacts = groupMatch
+              ? g.contacts
+              : g.contacts.filter((c) =>
+                  c.name.toLowerCase().includes(q) ||
+                  c.role.toLowerCase().includes(q) ||
+                  (c.email || "").toLowerCase().includes(q) ||
+                  (c.phone || "").toLowerCase().includes(q)
+                );
+            return { ...g, contacts: matchedContacts };
+          })
+          .filter((g) => g.contacts.length > 0);
+
+        if (filteredGroups.length === 0) {
+          container.innerHTML = `
+            <section class="section section-white">
+              <div class="container">
+                <div class="empty-state">Nenhum contato encontrado para "<strong>${q}</strong>".</div>
+              </div>
+            </section>
+          `;
+          return;
+        }
+
+        container.innerHTML = filteredGroups.map((g, idx) => {
+          const secClass = idx % 2 === 0 ? "section-white" : "section-light";
+          return `
+            <section id="${g.id}" class="section ${secClass}">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <span class="section-kicker">${g.kicker}</span>
+                    <h2 class="section-title">${g.title}</h2>
+                    <p class="section-subtitle">${g.subtitle}</p>
+                  </div>
+                </div>
+                <div class="contacts-grid">
+                  ${g.contacts.map((c) => {
+                    const digits = cleanPhone(c.phone);
+                    return `
+                      <article class="contact-card">
+                        <div class="contact-card-head">
+                          <span class="contact-avatar">${initials(c.name)}</span>
+                          <div>
+                            <h3 class="contact-name">${c.name}</h3>
+                            <span class="contact-role">${c.role}</span>
+                          </div>
+                        </div>
+                        <div class="contact-links">
+                          ${c.email ? `
+                            <a href="mailto:${c.email}" class="contact-link-row">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                              <span>${c.email}</span>
+                            </a>
+                          ` : ""}
+                          ${c.phone ? `
+                            <a href="tel:+55${digits}" class="contact-link-row">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                              <span>${c.phone}</span>
+                            </a>
+                          ` : ""}
+                        </div>
+                      </article>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", () => {
+        btnClear.classList.toggle("hidden", !searchInput.value);
+        render();
+      });
+
+      btnClear.addEventListener("click", () => {
+        searchInput.value = "";
+        btnClear.classList.add("hidden");
+        render();
+      });
+
+      document.querySelectorAll("#contactGroupFilters .filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCategory = chip.dataset.group;
+          document.querySelectorAll("#contactGroupFilters .filter-chip").forEach((c) => {
+            c.classList.toggle("active", c.dataset.group === activeCategory);
+          });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

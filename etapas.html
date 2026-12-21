@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etapas &amp; Atividades | TOTVS Distribuição e Varejo – Linha WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="totvs-logo" aria-label="TOTVS">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS" class="totvs-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="winthor-badge">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-icon" />
+          <div class="winthor-text">
+            <span class="winthor-line">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="index.html#cronograma-grafico" class="nav-link">Cronograma</a>
+        <a href="etapas.html" class="nav-link nav-link-active">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link">DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="contatos.html" class="nav-link">Contatos</a>
+        <button id="btnConsultantMode" class="btn-consultant hidden" type="button" title="Ativar modo para gerenciar links de vídeos do YouTube nas tarefas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Modo Consultor</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONSULTANT TOOLBAR (HIDDEN BY DEFAULT) -->
+  <div id="consultantBar" class="consultant-bar hidden">
+    <div class="container consultant-bar-inner">
+      <div class="consultant-info">
+        <span class="pulse-dot"></span>
+        <span><strong>Modo Consultor Ativo:</strong> Clique em <em>"Gerenciar YT"</em> em qualquer tarefa para adicionar, editar ou remover múltiplos links de tutoriais.</span>
+      </div>
+      <div class="consultant-actions">
+        <button id="btnDownloadJs" class="btn-bar-primary" type="button" title="Baixar o arquivo data/cronograma.js já com todos os links de YouTube salvos para publicar aos clientes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Salvar cronograma.js
+        </button>
+        <button id="btnExportJson" class="btn-bar-secondary" type="button">Exportar JSON</button>
+        <label class="btn-bar-secondary file-label">
+          Importar JSON
+          <input id="inputImportJson" type="file" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-compact">
+    <div class="hero-glow hero-glow-cyan"></div>
+    <div class="hero-glow hero-glow-purple"></div>
+    <div class="container">
+      <h1 class="hero-title">
+        Etapas, Rotinas WinThor e <span class="text-gradient">Tutoriais em Vídeo</span>
+      </h1>
+      <p class="hero-desc">
+        Navegue pelas <strong>13 etapas</strong> do projeto de implantação, filtre por responsável (<strong>TOTVS</strong>, <strong>CLIENTE</strong> ou <strong>TOTVS / CLIENTE</strong>), pesquise por número de rotina (ex.: <code>1301</code>, <code>535</code>, <code>1097</code>) e assista aos vídeos tutoriais diretamente na página.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#fases-projeto" class="btn-primary">Explorar Etapas</a>
+        <a href="index.html#cronograma-grafico" class="btn-outline">Voltar ao Gráfico de Cronograma</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PHASES & TASKS EXPLORER -->
+  <section id="fases-projeto" class="section section-light">
+    <div class="container">
+      <!-- GLOBAL SEARCH & MULTI-SELECT FILTERS -->
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" type="text" placeholder="Buscar rotina (ex: 1301, 535, 1097) ou atividade em todo o cronograma..." />
+          <button id="btnClearSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar busca">&times;</button>
+        </div>
+        <div class="filter-group" id="respFilterGroup" aria-label="Filtros de responsável (seleção múltipla)">
+          <button class="filter-chip active" data-resp="ALL" type="button">Todos</button>
+          <button class="filter-chip" data-resp="TOTVS" type="button">TOTVS</button>
+          <button class="filter-chip" data-resp="CLIENTE" type="button">CLIENTE</button>
+          <button class="filter-chip" data-resp="TOTVS / CLIENTE" type="button">TOTVS / CLIENTE</button>
+          <label class="toggle-only-video">
+            <input id="chkOnlyVideo" type="checkbox" />
+            <span>Com vídeo</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- MASTER-DETAIL LAYOUT -->
+      <div class="explorer-layout">
+        <aside class="phase-sidebar" id="phaseSidebar" aria-label="Lista de etapas do projeto">
+          <!-- Populated by JS -->
+        </aside>
+
+        <main class="phase-detail" id="phaseDetail">
+          <!-- Populated by JS -->
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS" class="footer-logo-img" />
+      </div>
+      <div class="footer-center">
+        Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Totvs Oeste</strong></a>
+      </div>
+      <div class="footer-note">
+        Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Caio Hernane Costa Lima</strong></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: YOUTUBE VIDEO PLAYER -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-card modal-video">
+      <div class="modal-header">
+        <div>
+          <span id="videoModalBadge" class="modal-routine-badge"></span>
+          <h3 id="videoModalTitle" class="modal-title">Tutorial em Vídeo</h3>
+        </div>
+        <button id="btnCloseVideoModal" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="videoPlaylistBar" class="video-playlist-bar hidden"></div>
+      <div class="video-frame-wrap">
+        <iframe id="videoIframe" src="" title="Tutorial YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <p id="videoModalDesc" class="modal-desc"></p>
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-youtube-ext">
+          Abrir no YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE MULTIPLE YOUTUBE LINKS (CONSULTANT MODE) -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card modal-edit">
+      <div class="modal-header">
+        <div>
+          <span id="editModalBadge" class="modal-routine-badge"></span>
+          <h3 id="editModalTitle" class="modal-title">Gerenciar Vídeos do YouTube</h3>
+        </div>
+        <button id="btnCloseEditModal" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="edit-modal-body">
+        <div class="linked-videos-section">
+          <div class="linked-videos-label">Vídeos vinculados a esta atividade (<span id="editVideoCount">0</span>)</div>
+          <div id="editVideosList" class="linked-videos-list"></div>
+        </div>
+        <form id="editVideoForm" class="edit-form">
+          <div class="add-video-heading">Adicionar novo vídeo do YouTube</div>
+          <label for="inputYoutubeTitle" class="form-label">Título do vídeo (opcional)</label>
+          <input id="inputYoutubeTitle" type="text" class="form-input form-input-sm" placeholder="Ex: Parte 1 - Configuração inicial" />
+          <label for="inputYoutubeUrl" class="form-label" style="margin-top:10px;">Link do vídeo no YouTube</label>
+          <input id="inputYoutubeUrl" type="url" class="form-input" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..." />
+          <div id="editPreviewBox" class="edit-preview hidden">
+            <img id="editPreviewThumb" src="" alt="Pré-visualização do vídeo" />
+            <span class="preview-ok">✓ Link válido do YouTube detectado</span>
+          </div>
+          <div class="edit-form-actions">
+            <button id="btnCancelEdit" type="button" class="btn-secondary-light">Fechar</button>
+            <button type="submit" class="btn-primary-sm">+ Adicionar Vídeo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONSULTANT AUTHENTICATION -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-edit">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Área Restrita · TOTVS</span>
+          <h3 id="authModalTitle" class="modal-title">Acesso ao Modo Consultor</h3>
+        </div>
+        <button id="btnCloseAuthModal" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="authForm" class="edit-form">
+        <label for="inputConsultantPassword" class="form-label">Digite a senha do consultor</label>
+        <input id="inputConsultantPassword" type="password" class="form-input" placeholder="Senha de acesso..." autocomplete="current-password" />
+        <p id="authErrorMsg" class="auth-error hidden">Senha incorreta. Tente novamente.</p>
+        <div class="edit-form-actions" style="margin-top:16px;">
+          <button id="btnCancelAuth" type="button" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" class="btn-primary-sm">Desbloquear Modo Consultor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/cronograma.js?v=13"></script>
+  <script src="app.js?v=18"></script>
+</body>
+</html>
