@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientações para DBA | TOTVS Distribuição e Varejo – Linha WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html#topo" class="totvs-logo" aria-label="TOTVS">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS" class="totvs-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="winthor-badge">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-icon" />
+          <div class="winthor-text">
+            <span class="winthor-line">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="index.html#cronograma-grafico" class="nav-link">Gráfico de Cronograma</a>
+        <a href="index.html#fases-projeto" class="nav-link">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link nav-link-active">Orientações para DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-compact">
+    <div class="hero-glow hero-glow-cyan"></div>
+    <div class="hero-glow hero-glow-purple"></div>
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Especificações Técnicas · Banco de Dados Oracle &amp; Ambiente WinThor
+      </div>
+      <h1 class="hero-title">
+        Orientações para <span class="text-gradient">DBA</span>
+      </h1>
+      <p class="hero-desc">
+        A fim de atender às especificações técnicas para uso da solução <strong>TOTVS Distribuição e Varejo – Linha WinThor</strong>, atente rigorosamente às instruções passo a passo desta página antes e durante a preparação do ambiente.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#guia-dba" class="btn-primary">Ver Guia Passo a Passo</a>
+        <a href="#script-criacao-usuario" class="btn-outline">Script Criação de Usuário (Item 10)</a>
+        <a href="#scripts-sql" class="btn-outline">Scripts Complementares (Item 12)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP-BY-STEP DBA GUIDE -->
+  <section id="guia-dba" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">PREPARAÇÃO DE AMBIENTE ORACLE</span>
+          <h2 class="section-title">Guia Passo a Passo</h2>
+          <p class="section-subtitle">
+            Checklist técnico obrigatório de instalação, diretórios, tablespaces, parâmetros Oracle, permissões e backup.
+          </p>
+        </div>
+      </div>
+
+      <div class="dba-steps-grid">
+        <div class="dba-step-card">
+          <span class="dba-step-num">01</span>
+          <div class="dba-step-body">
+            <h3>Instalação do Banco de Dados Oracle</h3>
+            <p>Instalar no servidor o banco de dados <strong>ORACLE versão 11G Release 2 Atualização 3</strong>, ou <strong>12G</strong>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">02</span>
+          <div class="dba-step-body">
+            <h3>Diretório de Executáveis (Produção)</h3>
+            <p>Criar pasta de nome <code>WINTHOR</code> no servidor onde serão armazenados os executáveis do sistema com no mínimo <strong>30 GB</strong> de espaço disponível. Atribua permissões de <strong>leitura, gravação e execução</strong> para esta pasta e suas subpastas.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">03</span>
+          <div class="dba-step-body">
+            <h3>Diretório de Executáveis (Homologação)</h3>
+            <p>Criar pasta de nome <code>HOMOLOGACAO</code> no servidor onde serão armazenados os executáveis para testes de novas versões com no mínimo <strong>30 GB</strong> de espaço disponível. Atribua permissões de <strong>leitura, gravação e execução</strong> para esta pasta e suas subpastas.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">04</span>
+          <div class="dba-step-body">
+            <h3>Tablespace de Dados</h3>
+            <p>Criar uma tablespace Oracle com nome <code>TS_DADOS</code>, com mínimo de <strong>30 GB</strong> de espaço e gerenciamento automático de segmentos.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">05</span>
+          <div class="dba-step-body">
+            <h3>Tablespace de Índices</h3>
+            <p>Criar uma tablespace Oracle com nome <code>TS_INDICE</code>, com mínimo de <strong>30 GB</strong> de espaço e gerenciamento automático de segmentos.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">06</span>
+          <div class="dba-step-body">
+            <h3>Configuração de CharacterSet</h3>
+            <p>Configurar o <em>characterset</em> do Oracle para <code>WE8ISO8859P1</code> ou <code>WE8MSWIN1252</code>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">07</span>
+          <div class="dba-step-body">
+            <h3>Parâmetro CURSOR_SHARING</h3>
+            <p>Configurar o parâmetro do Oracle: <code>CURSOR_SHARING=EXACT</code>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">08</span>
+          <div class="dba-step-body">
+            <h3>Parâmetro UTL_FILE_DIR</h3>
+            <p>Configurar o parâmetro do Oracle: <code>UTL_FILE_DIR=*</code>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">09</span>
+          <div class="dba-step-body">
+            <h3>Parâmetro JOB_QUEUE_PROCESSES</h3>
+            <p>Configurar o parâmetro do Oracle: <code>JOB_QUEUE_PROCESSES=10</code>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">10</span>
+          <div class="dba-step-body">
+            <h3>Usuário Oracle de Produção</h3>
+            <p>Criar usuário no banco de dados ORACLE para ser utilizado pelo sistema <code>WINTHOR</code>. Veja o <a href="#script-criacao-usuario" style="color:var(--totvs-cyan-dark);font-weight:700;">Script de Criação de Usuário</a> abaixo.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">11</span>
+          <div class="dba-step-body">
+            <h3>Usuário Oracle de Homologação</h3>
+            <p>Criar usuário no banco de dados ORACLE para realização de testes com o nome <code>HOMOLOGACAO</code> e senha <code>HOMOLOGACAO</code>.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">12</span>
+          <div class="dba-step-body">
+            <h3>Execução dos Scripts de Permissão</h3>
+            <p>Executar todos os <strong>scripts complementares</strong> abaixo para concessão das permissões de acesso mínimas necessárias aos usuários criados nos itens 10 e 11.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">13</span>
+          <div class="dba-step-body">
+            <h3>Importação do Banco de Dados Padrão (EXPDP)</h3>
+            <p>Importar o banco de dados padrão (gerado com <code>EXPDP</code>) conforme produto contratado para os usuários criados. Em caso de utilização do Data Center, importar o arquivo <code>DMP</code> proveniente do mesmo.</p>
+            <a href="https://tdn.totvs.com/download/attachments/1048507698/WINTHOR-3400.zip?api=v2" target="_blank" rel="noopener noreferrer" class="btn-dba-download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Baixar WINTHOR-3400.zip
+            </a>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">14</span>
+          <div class="dba-step-body">
+            <h3>Instalação do Client Oracle</h3>
+            <p>Instalar o <strong>Client do Oracle</strong> em todas as estações de trabalho.</p>
+          </div>
+        </div>
+
+        <div class="dba-step-card">
+          <span class="dba-step-num">15</span>
+          <div class="dba-step-body">
+            <h3>Backup Automático</h3>
+            <p>Ativar o serviço de <strong>backup automático</strong> do banco de dados e orientar o cliente quanto ao funcionamento do mesmo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQL CREATE USER SCRIPT SECTION (ITEM 10) -->
+  <section id="script-criacao-usuario" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ITEM 10 · CRIAÇÃO DE TABLESPACES, VIEW E USUÁRIO</span>
+          <h2 class="section-title">Script de Criação de Usuário Oracle</h2>
+          <p class="section-subtitle">
+            Informe o nome do usuário Oracle abaixo (ex.: <code>WINTHOR</code>, <code>LOCAL</code> ou <code>HOMOLOGACAO</code>) para substituir automaticamente todas as ocorrências no script de criação de tablespaces, view <code>USUARIOS_LOGADOS</code>, usuário e permissões.
+          </p>
+        </div>
+      </div>
+
+      <div class="sql-card">
+        <div class="sql-toolbar">
+          <div class="sql-user-input-wrap">
+            <label for="createUserInput">Usuário Oracle:</label>
+            <input id="createUserInput" type="text" value="WINTHOR" placeholder="Ex: WINTHOR" />
+          </div>
+          <button id="btnCopyCreateSql" class="btn-bar-primary" type="button">
+            Copiar Script de Criação
+          </button>
+        </div>
+        <pre id="createSqlCodeBlock" class="sql-code-block"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQL SCRIPTS SECTION (ITEM 12) -->
+  <section id="scripts-sql" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ITEM 12 · PERMISSÕES MÍNIMAS ORACLE</span>
+          <h2 class="section-title">Scripts Complementares de Concessão de Acesso</h2>
+          <p class="section-subtitle">
+            Informe abaixo o nome do usuário Oracle (ex.: <code>WINTHOR</code> ou <code>HOMOLOGACAO</code>) para preencher automaticamente o script pronto para execução.
+          </p>
+        </div>
+      </div>
+
+      <div class="sql-card">
+        <div class="sql-toolbar">
+          <div class="sql-user-input-wrap">
+            <label for="dbaUserInput">Usuário Oracle:</label>
+            <input id="dbaUserInput" type="text" value="WINTHOR" placeholder="Ex: WINTHOR ou HOMOLOGACAO" />
+          </div>
+          <button id="btnCopySql" class="btn-bar-primary" type="button">
+            Copiar Script SQL
+          </button>
+        </div>
+        <pre id="sqlCodeBlock" class="sql-code-block"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS" class="footer-logo-img" />
+      </div>
+      <div class="footer-center">
+        Jornada de Implantação WinThor - Totvs Oeste
+      </div>
+      <div class="footer-note">
+        Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Caio Hernane Costa Lima</strong></a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (() => {
+      const createInput = document.getElementById("createUserInput");
+      const createCodeEl = document.getElementById("createSqlCodeBlock");
+      const btnCopyCreate = document.getElementById("btnCopyCreateSql");
+
+      const input = document.getElementById("dbaUserInput");
+      const codeEl = document.getElementById("sqlCodeBlock");
+      const btnCopy = document.getElementById("btnCopySql");
+      const toast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+      }
+
+      function buildCreateUserSql(user) {
+        const u = (user || "<USUARIO>").trim().toUpperCase() || "<USUARIO>";
+        return `---- SCRIPT DE CRIAÇÃO DE USUÁRIO E AMBIENTE ORACLE (${u}) ---------------------------------------
+
+----- CRIAÇÃO DAS TABLESPACES ------------------------------------------------------------------------------------------
+
+CREATE TABLESPACE "TS_DADOS" LOGGING DATAFILE 'C:\\oracle\\product\\10.2.0\\oradata\\${u}\\TS_DADOS.ORA' SIZE 2000M;
+ALTER TABLESPACE TS_DADOS ADD DATAFILE 'C:\\oracle\\product\\10.2.0\\oradata\\${u}\\TS_DADOS02.DBF' SIZE 2000M;
+
+CREATE TABLESPACE "TS_INDICE" LOGGING DATAFILE 'C:\\oracle\\product\\10.2.0\\oradata\\${u}\\TS_INDICE.ORA' SIZE 5000M;
+ALTER TABLESPACE TS_INDICE ADD DATAFILE 'C:\\oracle\\product\\10.2.0\\oradata\\${u}\\TS_INDICE02.DBF' SIZE 2000M;
+
+------------------------------------------------------------------------------------------------------------------------
+----- VIEW e SYNONYM USUARIOS_LOGADOS ----------------------------------------------------------------------------------
+
+CREATE OR REPLACE FORCE VIEW USUARIOS_LOGADOS (AUDSID, MACHINE, PROGRAM, TERMINAL, OSUSER, USERNAME) AS
+  (SELECT audsid, machine, program, terminal, osuser, username
+      FROM v$session
+     WHERE UPPER (username) IN UPPER (USER)
+       AND UPPER (osuser) NOT IN ('SYSTEM')
+       AND status IN ('ACTIVE', 'INACTIVE')
+       AND UPPER (program) NOT IN ('ORACLE.EXE', 'SQLNAV5.EXE', 'PLSQLDEV.EXE'));
+
+GRANT SELECT ON USUARIOS_LOGADOS TO PUBLIC;
+
+CREATE PUBLIC SYNONYM USUARIOS_LOGADOS FOR SYS.USUARIOS_LOGADOS;
+
+------------------------------------------------------------------------------------------------------------------------
+----- CRIAÇÃO DO USUÁRIO E PERMISSÕES ----------------------------------------------------------------------------------
+
+create user ${u} identified by ${u} default tablespace ts_dados temporary tablespace temp;
+
+grant connect, resource to ${u};
+grant create session to ${u} with admin option;
+grant alter any role to ${u};
+grant alter session to ${u};
+grant alter user to ${u};
+grant create procedure to ${u};
+grant create role to ${u};
+grant create sequence to ${u};
+grant create synonym to ${u};
+grant create table to ${u};
+grant create trigger to ${u};
+grant create type to ${u};
+grant create user to ${u};
+grant create view to ${u};
+grant create database link to ${u};
+grant drop any role to ${u};
+grant drop user to ${u};
+grant debug any procedure to ${u};
+grant debug connect session to ${u};
+grant query rewrite to ${u};
+grant select on sys.v_$session to ${u};
+grant select on sys.v_$sysstat to ${u};
+grant select on sys.v_$sesstat to ${u};
+grant select on sys.v_$statname to ${u};
+grant select on dba_roles to ${u};
+grant select on dba_users to ${u};
+grant select on dba_tablespaces to ${u} with grant option;
+grant select on dba_free_space to ${u} with grant option;
+grant select on dba_data_files to ${u} with grant option;
+grant select on dba_temp_files to ${u} with grant option;
+grant select on dba_sys_privs to ${u};
+grant select on dba_tab_privs to ${u};
+grant select on dba_role_privs to ${u};
+grant execute on dbms_session to ${u};
+
+alter user ${u} quota unlimited on ts_dados;
+alter user ${u} quota unlimited on ts_indice;
+alter user ${u} quota 0m on system;
+
+COMMIT;`;
+      }
+
+      function buildSql(user) {
+        const u = (user || "<USUARIO>").trim().toUpperCase() || "<USUARIO>";
+        return `GRANT CONNECT,
+      RESOURCE TO ${u};
+
+GRANT CREATE SESSION TO ${u} WITH ADMIN OPTION;
+GRANT ALTER ANY ROLE TO ${u};
+GRANT ALTER SESSION TO ${u};
+GRANT ALTER USER TO ${u};
+GRANT CREATE PROCEDURE TO ${u};
+GRANT CREATE ROLE TO ${u};
+GRANT CREATE SEQUENCE TO ${u};
+GRANT CREATE SYNONYM TO ${u};
+GRANT CREATE TABLE TO ${u};
+GRANT CREATE TRIGGER TO ${u};
+GRANT CREATE TYPE TO ${u};
+GRANT CREATE USER TO ${u};
+GRANT CREATE VIEW TO ${u};
+GRANT CREATE DATABASE LINK TO ${u};
+GRANT DROP ANY ROLE TO ${u};
+GRANT DROP USER TO ${u};
+GRANT DEBUG ANY PROCEDURE TO ${u};
+GRANT DEBUG CONNECT SESSION TO ${u};
+GRANT QUERY REWRITE TO ${u};
+
+GRANT SELECT ON sys.v_$SESSION TO ${u};
+GRANT SELECT ON sys.v_$sysstat TO ${u};
+GRANT SELECT ON sys.v_$sesstat TO ${u};
+GRANT SELECT ON sys.v_$statname TO ${u};
+GRANT SELECT ON dba_roles TO ${u};
+GRANT SELECT ON dba_users TO ${u};
+GRANT SELECT ON dba_tablespaces TO ${u} WITH GRANT OPTION;
+GRANT SELECT ON dba_free_space TO ${u} WITH GRANT OPTION;
+GRANT SELECT ON dba_data_files TO ${u} WITH GRANT OPTION;
+GRANT SELECT ON dba_temp_files TO ${u} WITH GRANT OPTION;
+GRANT SELECT ON dba_sys_privs TO ${u};
+GRANT SELECT ON dba_tab_privs TO ${u};
+GRANT SELECT ON dba_role_privs TO ${u};
+GRANT EXECUTE ON dbms_session TO ${u};
+GRANT SELECT ON GV_$SESSION TO ${u};
+GRANT SELECT ON V_$SESSION TO ${u};
+GRANT SELECT ON V_$DATABASE TO ${u};
+GRANT SELECT ON SYS.OBJ$ TO ${u};
+GRANT SELECT ON SYS.VIEW$ TO ${u};
+GRANT SELECT ON SYS.USER$ TO ${u};
+GRANT CREATE MATERIALIZED VIEW TO ${u};
+
+ALTER USER ${u} QUOTA UNLIMITED ON ts_dados;
+ALTER USER ${u} QUOTA UNLIMITED ON ts_indice;
+ALTER USER ${u} QUOTA 0M ON SYSTEM;
+
+COMMIT;`;
+      }
+
+      function renderCreate() {
+        createCodeEl.textContent = buildCreateUserSql(createInput.value);
+      }
+
+      function renderComplement() {
+        codeEl.textContent = buildSql(input.value);
+      }
+
+      createInput.addEventListener("input", renderCreate);
+      input.addEventListener("input", renderComplement);
+
+      btnCopyCreate.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(createCodeEl.textContent);
+          showToast("Script de criação de usuário copiado para a área de transferência!");
+        } catch {
+          showToast("Selecione o script e pressione Ctrl+C / Cmd+C.");
+        }
+      });
+
+      btnCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent);
+          showToast("Script complementar copiado para a área de transferência!");
+        } catch {
+          showToast("Selecione o script e pressione Ctrl+C / Cmd+C.");
+        }
+      });
+
+      renderCreate();
+      renderComplement();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/modoconsultor",
+      "destination": "/index.html#/modoconsultor",
+      "permanent": false
+    }
+  ]
+}
