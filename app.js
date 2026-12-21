@@ -809,7 +809,7 @@
 
     const footerHtml = `
       <footer class="rpt-footer">
-        <span>Jornada de Implantação WinThor - Totvs Oeste</span>
+        <span>Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" style="color:#002233;text-decoration:none;"><strong>Totvs Oeste</strong></a></span>
         <span class="rpt-page-num">Página 1 de 1</span>
         <span>Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" style="color:#002233;text-decoration:none;"><strong>Caio Hernane Costa Lima</strong></a></span>
       </footer>
