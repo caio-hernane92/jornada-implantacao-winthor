@@ -716,12 +716,11 @@ body {
 
 /* HERO STATS CARD */
 .hero-stats-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: var(--radius-lg);
   padding: 26px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 20px 44px rgba(0, 14, 24, 0.28);
 }
 
 .stats-card-header {
@@ -732,9 +731,9 @@ body {
 }
 
 .stats-badge {
-  font-size: 13px;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--totvs-navy);
 }
 
 .stats-tag {
@@ -742,8 +741,9 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--totvs-cyan);
-  background: rgba(0, 219, 255, 0.12);
+  color: #0369A1;
+  background: #E0F7FF;
+  border: 1px solid #BAE6FD;
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -756,8 +756,8 @@ body {
 }
 
 .kpi-item {
-  background: rgba(0, 20, 31, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
   border-radius: var(--radius-md);
   padding: 16px;
   display: flex;
@@ -766,25 +766,25 @@ body {
 }
 
 .kpi-highlight {
-  border-color: rgba(0, 219, 255, 0.4);
-  background: linear-gradient(135deg, rgba(0, 219, 255, 0.14), rgba(164, 77, 255, 0.12));
+  border-color: #7DD3FC;
+  background: linear-gradient(135deg, #ECFEFF 0%, #F3E8FF 100%);
 }
 
 .kpi-value {
   font-size: 26px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--totvs-navy);
   line-height: 1.1;
 }
 
 .kpi-highlight .kpi-value {
-  color: var(--totvs-cyan);
+  color: #0284C7;
 }
 
 .kpi-label {
   font-size: 12px;
-  color: #9CB6C7;
-  font-weight: 500;
+  color: #475569;
+  font-weight: 600;
 }
 
 .resp-legend-mini {
@@ -801,21 +801,21 @@ body {
 }
 
 .pill-totvs {
-  background: rgba(0, 219, 255, 0.16);
-  color: #5CE8FF;
-  border: 1px solid rgba(0, 219, 255, 0.35);
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid #7DD3FC;
 }
 
 .pill-cliente {
-  background: rgba(164, 77, 255, 0.18);
-  color: #D2A3FF;
-  border: 1px solid rgba(164, 77, 255, 0.4);
+  background: #F3E8FF;
+  color: #7E22CE;
+  border: 1px solid #D8B4FE;
 }
 
 .pill-shared {
-  background: linear-gradient(90deg, rgba(0, 219, 255, 0.2), rgba(164, 77, 255, 0.2));
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(90deg, #E0F2FE 0%, #F3E8FF 100%);
+  color: var(--totvs-navy);
+  border: 1px solid #CBD5E1;
 }
 
 /* =========================================================
