@@ -5380,21 +5380,556 @@ window.WINTHOR_SCHEDULE_DATA = {
       "tasks": [
         {
           "id": "e13-t1",
-          "group": "Presencial (*in loco*)",
-          "routine": "5 dias consecutivos (segunda a sexta)",
+          "group": "Presencial (in loco) — 5 dias consecutivos (segunda a sexta)",
+          "routine": "5 dias (in loco)",
           "title": "Operação Assistida Pós-Virada",
-          "description": "Garantia da operação em produção nos processos operacionais, de vendas e financeiros.",
+          "description": "Acompanhamento presencial do consultor de implantação garantindo a operação em produção nos processos operacionais, de vendas e financeiros.",
+          "responsible": "TOTVS / CLIENTE",
+          "noVideo": true,
+          "videos": []
+        },
+        {
+          "id": "e13-f1",
+          "group": "Fechamento Fiscal — 1. Geração das Movimentações Fiscais",
+          "routine": "1000",
+          "title": "Processamento Fiscal (Geração e Recálculo)",
+          "description": "Gerar e recalcular toda a movimentação fiscal do período (geração de histórico, atualização de PIS/COFINS obrigatória antes do SPED, natureza de receita e atualização de conta contábil). Reexecutar sempre após correções.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1000 - Processamentos fiscais",
+              "url": "https://www.youtube.com/watch?v=p2s6m_DgDyM&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f2",
+          "group": "Fechamento Fiscal — 2. Manutenção e Verificação de Lançamentos",
+          "routine": "1007",
+          "title": "Manutenção / Consulta NF de Entrada",
+          "description": "Consultar e ajustar lançamentos de notas fiscais de entrada antes do encerramento do período na rotina 1000.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1007- Manutenção notas fiscais de entrada",
+              "url": "https://www.youtube.com/watch?v=uY7GHx8lCRY&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f3",
+          "group": "Fechamento Fiscal — 2. Manutenção e Verificação de Lançamentos",
+          "routine": "1008",
+          "title": "Manutenção / Consulta NF de Saída",
+          "description": "Consultar e ajustar lançamentos de notas fiscais de saída antes do encerramento do período na rotina 1000.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1008-Manutenção de notas fiscais de saída",
+              "url": "https://www.youtube.com/watch?v=BviT9I08_1M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f4",
+          "group": "Fechamento Fiscal — 2. Manutenção e Verificação de Lançamentos",
+          "routine": "1009",
+          "title": "Verificação Geral dos Lançamentos Fiscais",
+          "description": "Conferência consolidada de todos os lançamentos fiscais de entrada e saída para identificar pendências ou divergências.",
           "responsible": "TOTVS / CLIENTE",
           "videos": []
         },
         {
-          "id": "e13-t2",
-          "group": "Remoto",
-          "routine": "3 dias (ao final do mês)",
-          "title": "Fechamento Fiscal e SPED",
-          "description": "Apoio no fechamento dos livros fiscais, conferência e geração dos arquivos do SPED.",
+          "id": "e13-f5",
+          "group": "Fechamento Fiscal — 3. Emissão dos Livros Fiscais",
+          "routine": "1001",
+          "title": "Livro Oficial de Entradas (ICMS, ST e IPI)",
+          "description": "Emissão e conferência do livro fiscal oficial de entradas. Atenção: na rotina 212 a opção 'Gera ICMS Livro Fiscal' deve estar marcada (apenas espécie NF entra no livro).",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1001 - Livro de registro de entrada",
+              "url": "https://www.youtube.com/watch?v=mao_uQeU6Jo&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f6",
+          "group": "Fechamento Fiscal — 3. Emissão dos Livros Fiscais",
+          "routine": "1002",
+          "title": "Resumo de Entradas por CFOP, Alíquota e UF",
+          "description": "Emissão do resumo gerencial de entradas agrupado por CFOP, alíquota e unidade federativa.",
           "responsible": "TOTVS / CLIENTE",
           "videos": []
+        },
+        {
+          "id": "e13-f7",
+          "group": "Fechamento Fiscal — 3. Emissão dos Livros Fiscais",
+          "routine": "1003",
+          "title": "Livro Oficial de Saídas (NF, CT-e e Cupons)",
+          "description": "Emissão e conferência do livro fiscal oficial de saídas contemplando notas fiscais, CT-e e cupons fiscais.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1003 - Livro de registro de saída",
+              "url": "https://www.youtube.com/watch?v=hEaHgT9TDDA&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f8",
+          "group": "Fechamento Fiscal — 3. Emissão dos Livros Fiscais",
+          "routine": "1004",
+          "title": "Resumo de Saídas por CFOP, Alíquota e UF",
+          "description": "Emissão do resumo de saídas agrupado por CFOP, alíquota e UF (notas espécie NS não geram livro fiscal, apenas SPED Contribuições).",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f9",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1024",
+          "title": "ICMS — Livro de Apuração do ICMS",
+          "description": "Base oficial de conferência da apuração de ICMS para comparação com o registro E110 do SPED Fiscal.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1024-Livro registro informação do ICMS I",
+              "url": "https://www.youtube.com/watch?v=xrTSTftO0BM&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f10",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1025",
+          "title": "ICMS — Registro da Apuração (Valor a Pagar)",
+          "description": "Registro e consolidação da apuração de ICMS com saldo devedor/credor e valor a recolher.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1025-Livro registro informação do ICMS 2",
+              "url": "https://www.youtube.com/watch?v=DR2DyyS_SI8&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f11",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1022",
+          "title": "ICMS — Relatório de Apoio ao DIFAL",
+          "description": "Conferência de valores de Diferencial de Alíquota (DIFAL) para validação com o registro E310 do SPED.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1022 - Relatório de apoio DIFAL",
+              "url": "https://www.youtube.com/watch?v=I_uvK-awYwo&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f12",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1072",
+          "title": "ICMS — Conferência de ICMS e FCP",
+          "description": "Relatório de conferência de ICMS e Fundo de Combate à Pobreza (FCP) das operações do período.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f13",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1076",
+          "title": "Substituição Tributária — Entradas com ST",
+          "description": "Relatório de conferência das notas fiscais de entrada com ICMS Substituição Tributária.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1076 - Relatório de entradas com ST",
+              "url": "https://www.youtube.com/watch?v=fWyj-V9qu1M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f14",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1026",
+          "title": "Substituição Tributária — Saídas com ST",
+          "description": "Relatório de conferência das notas fiscais de saída com ICMS Substituição Tributária.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1026 - Relatório de saídas com ST",
+              "url": "https://www.youtube.com/watch?v=SNQYAfm3l4Y&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f15",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1027",
+          "title": "Substituição Tributária — Devoluções com ST",
+          "description": "Relatório de conferência de devoluções de mercadorias com Substituição Tributária.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f16",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1031",
+          "title": "Substituição Tributária — Apuração de ST por Estado",
+          "description": "Consolidação e apuração de ICMS-ST por UF para conferência com o registro E210 do SPED Fiscal.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f17",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1013",
+          "title": "IPI — Livros Fiscais de IPI (Entrada e Saída)",
+          "description": "Emissão dos livros de apuração de IPI de entrada e saída para conferência com o registro E500.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1013 - Livros Fiscais de IPI",
+              "url": "https://www.youtube.com/watch?v=F9SIN3W9H5A&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f18",
+          "group": "Fechamento Fiscal — 4. Relatórios por Imposto (ICMS, ST, IPI e PIS/COFINS)",
+          "routine": "1096",
+          "title": "PIS e COFINS — Relatório de Apoio e Conferência",
+          "description": "Principal relatório de apoio e conferência da apuração de PIS/COFINS antes da geração do SPED Contribuições.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1096 - Relatório Apoio Conferência",
+              "url": "https://www.youtube.com/watch?v=0afy7Eq_LX4&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f19",
+          "group": "Fechamento Fiscal — 5. Conferências Essenciais",
+          "routine": "1057",
+          "title": "Relatório de Auditoria Fiscal",
+          "description": "Auditoria fiscal automatizada para detecção de inconsistências antes da geração das obrigações acessórias.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1057 - Relatório de auditoria",
+              "url": "https://www.youtube.com/watch?v=VAH6OQINyH4&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f20",
+          "group": "Fechamento Fiscal — 5. Conferências Essenciais",
+          "routine": "1047",
+          "title": "Conferência de Dados Fiscais",
+          "description": "Validação de integridade dos dados fiscais, CSTs, CFOPs e cadastros vinculados às notas fiscais.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Certificação TOTVS Distribuição e Varejo - Linha Winthor | 1047 - Conferência de dados fiscais",
+              "url": "https://www.youtube.com/watch?v=S-MpZ78WRNI&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f21",
+          "group": "Fechamento Fiscal — 5. Conferências Essenciais",
+          "routine": "1014",
+          "title": "Saídas por Tributação",
+          "description": "Conferência das saídas segmentadas por figura tributária e alíquota aplicada.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f22",
+          "group": "Fechamento Fiscal — 5. Conferências Essenciais",
+          "routine": "1017",
+          "title": "Relatórios de Ressarcimento de ICMS/ST",
+          "description": "Emissão dos relatórios de apoio para controle e pedidos de ressarcimento de ICMS/ST.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f23",
+          "group": "Fechamento Fiscal — 5. Conferências Essenciais",
+          "routine": "1092",
+          "title": "Detalhamento de Entradas e Saídas por Dia/CFOP",
+          "description": "Visão analítica diária das movimentações de entrada e saída agrupadas por CFOP.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f24",
+          "group": "Fechamento Fiscal — 6. SPED Fiscal e SPED Contribuições",
+          "routine": "1097",
+          "title": "Geração do SPED Fiscal e SPED Contribuições",
+          "description": "Gerar filial por filial informando período, dados do contador e ajustes (E110/1024, E500, E210, E310, E111, E115, C197 e registro 0015 obrigatório mesmo zerado). Também gera o SPED Contribuições (PIS/COFINS).",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1097 - Geração do arquivo SPED P1",
+              "url": "https://www.youtube.com/watch?v=jH-3Ra1bpVI&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            },
+            {
+              "title": "1097 - Geração do arquivo SPED P2",
+              "url": "https://www.youtube.com/watch?v=qGGi2wBRCTM&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "e13-f25",
+          "group": "Fechamento Fiscal — 6. SPED Fiscal e SPED Contribuições",
+          "routine": "4010",
+          "title": "Contas Contábeis para SPED Contribuições (PIS/COFINS)",
+          "description": "Configuração e validação de contas por CFOP e por apuração (Blocos M, F, C100, D100 e A100), por filial ou filial 99. Após qualquer alteração, rodar novamente a rotina 1000.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f26",
+          "group": "Fechamento Fiscal — 7. Outras Obrigações Acessórias (REINF, DIME-SC e CIAP)",
+          "routine": "1084",
+          "title": "EFD-Reinf — Geração do Arquivo",
+          "description": "Geração dos eventos da EFD-Reinf no WinThor (a entrega da DCTFWeb ocorre diretamente no portal e-CAC).",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f27",
+          "group": "Fechamento Fiscal — 7. Outras Obrigações Acessórias (REINF, DIME-SC e CIAP)",
+          "routine": "1081",
+          "title": "DIME – SC — Geração do Arquivo",
+          "description": "Geração do arquivo DIME para Santa Catarina com configuração por quadro conforme operações da filial.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f28",
+          "group": "Fechamento Fiscal — 7. Outras Obrigações Acessórias (REINF, DIME-SC e CIAP)",
+          "routine": "3403",
+          "title": "CIAP — Apuração do Livro CIAP",
+          "description": "Apuração de créditos de ICMS do ativo permanente (CIAP) com conferência por CFOP e CST.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 3403 — Apuração do Livro CIAP (WinThor)",
+              "url": "https://www.youtube.com/watch?v=77jO-WWKjX8"
+            }
+          ]
+        },
+        {
+          "id": "e13-f29",
+          "group": "Fechamento Fiscal — 8. Estoque x Contábil e Blocos Especiais do SPED",
+          "routine": "1010 / 1070",
+          "title": "Conferência Estoque x Contábil e Bloco H (Inventário)",
+          "description": "Comparar rotinas 1010 x 1070 (divergência indica erro de estoque) e utilizar a 1010 para validar o Bloco H (H001, H005, H010, H020) gerado na rotina 1097.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f30",
+          "group": "Fechamento Fiscal — 8. Estoque x Contábil e Blocos Especiais do SPED",
+          "routine": "2116 / 2115",
+          "title": "Conferência Contábil (Débito/Crédito) e Notas Inconsistentes",
+          "description": "Confrontar 1010 x 2116 (Entrada = débito / Saída = crédito) e analisar eventuais notas inconsistentes na rotina 2115.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f31",
+          "group": "Fechamento Fiscal — 8. Estoque x Contábil e Blocos Especiais do SPED",
+          "routine": "Bloco K",
+          "title": "Bloco K — Controle de Produção e Estoque",
+          "description": "Validação dos registros K001, K200, K220, K230/K235 e K250/K255 quando obrigatório conforme CNAE e faturamento.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "e13-f32",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "4000",
+          "title": "Ordem de Prioridade da Figura Tributária",
+          "description": "Identificação da tributação por Local de Consumo (Município > Estado > BR) e Filtros (CFOP > Produto > NCM).",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Reforma Tributária | 01.01.01 - Rotina 4000 - Identificação de Tributos #TOTVS_Distribuição_Winthor",
+              "url": "https://www.youtube.com/watch?v=15DwyQ7ykHw&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "Reforma Tributária | 01.01.02 - Rotina 4000 - Tributos #TOTVS_Distribuição_Winthor",
+              "url": "https://www.youtube.com/watch?v=2h7XEg4kGeg&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "Reforma Tributária | 01.01.03 - Rotina 4000 - Configurações Adicionais #TOTVS_Distribuição_Winthor",
+              "url": "https://www.youtube.com/watch?v=YERLWZ8D8r4&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "How To | Rotina 4000 - Orientações de uso de Filtros e Outros #totvs_distribuição_linha_winthor",
+              "url": "https://www.youtube.com/watch?v=3dXxgFbiGBQ&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "How To | Rotina 4000 - Comece por aqui. #TOTVS_Distribuição_Linha_Winthor",
+              "url": "https://www.youtube.com/watch?v=tZpHOz5VR3U&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "How To | Rotina 4000 - Como cadastrar Cesta Básica #totvs_distribuição_linha_winthor",
+              "url": "https://www.youtube.com/watch?v=UyeuUzxnmgo&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "How To | Rotina 4000 - Cadastrando figura tributária para transferência #totvs_distribuição_winthor",
+              "url": "https://www.youtube.com/watch?v=0R_xYnMGNjg&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            },
+            {
+              "title": "How To | Rotina 4000 - Como cadastrar um tributo integralmente #totvs_distribuição_linha_winthor",
+              "url": "https://www.youtube.com/watch?v=XjvhrKo1j_w&list=PLXa8l0dq5zRmjIZnrVZMSInMu8W6tIhH5"
+            }
+          ]
+        },
+        {
+          "id": "e13-f33",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "514",
+          "title": "Cadastro de Figura ICMS/ST/Isenção de Saída",
+          "description": "Revisão e manutenção das figuras tributárias de saída utilizadas no faturamento.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "514 - Cadastrar Tipo  de Trib - Parte I",
+              "url": "https://www.youtube.com/watch?v=HbdpDmAjEIA&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "514 - Cadastrar Tipo  de Trib - Parte II",
+              "url": "https://www.youtube.com/watch?v=gPxrAj_pPjU&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "514 - Cadastrar Tipo  de Trib - Parte III",
+              "url": "https://www.youtube.com/watch?v=v50SKrdheiE&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "e13-f34",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "574",
+          "title": "Ligação de Figura ICMS/PIS/COFINS ao Produto",
+          "description": "Conferência da vinculação das figuras tributárias de ICMS, PIS e COFINS aos produtos.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "574 - Cadastrar Tributação nos Produtos",
+              "url": "https://www.youtube.com/watch?v=EkNCm6aHzpA&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "e13-f35",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "212",
+          "title": "Cadastro de Figuras Tributárias de Entrada",
+          "description": "Validação das figuras tributárias de entrada e marcação da opção 'Gera ICMS Livro Fiscal'.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte I",
+              "url": "https://www.youtube.com/watch?v=kE-JJxEeapU&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte II",
+              "url": "https://www.youtube.com/watch?v=lMhwGCFWgxY&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte III",
+              "url": "https://www.youtube.com/watch?v=P1TGxDg1-0s&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte IV",
+              "url": "https://www.youtube.com/watch?v=HvBsIQJMYQo&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte V",
+              "url": "https://www.youtube.com/watch?v=xsHKN-Ya9jE&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte VI",
+              "url": "https://www.youtube.com/watch?v=225yxrKYTQo&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "212 - Cadastrar Trib. Entrada - Parte VII",
+              "url": "https://www.youtube.com/watch?v=1tbXCwsSLiA&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "e13-f36",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "202",
+          "title": "Cadastro de Fornecedor",
+          "description": "Conferência de dados fiscais, CNPJ, IE e regime tributário dos fornecedores.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "202 - Cadastrar Fornec/Transp  - Parte I",
+              "url": "https://www.youtube.com/watch?v=bEMv0AovOEI&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "202 - Cadastrar Fornec/Transp  - Parte II",
+              "url": "https://www.youtube.com/watch?v=b-OBXZyGBcM&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "e13-f37",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "302",
+          "title": "Cadastro de Cliente",
+          "description": "Conferência de dados fiscais, inscrição estadual e regime tributário dos clientes.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "302 - Cadastrar Clientes - Parte I",
+              "url": "https://www.youtube.com/watch?v=3tl9q0ue7Q4&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "302 - Cadastrar Clientes - Parte II",
+              "url": "https://www.youtube.com/watch?v=yU3XNvuJgWs&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "e13-f38",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "552",
+          "title": "Boas Práticas: Rodar Rotina 552 no 1º Dia Útil",
+          "description": "Execução da atualização diária/mensal de tabela de preços e estoque no primeiro dia útil antes do fechamento.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 552 — Atualizar Tabela de Preços e Estoque (WinThor)",
+              "url": "https://www.youtube.com/watch?v=Sc_V0IEkvA0"
+            }
+          ]
+        },
+        {
+          "id": "e13-f39",
+          "group": "Fechamento Fiscal — 9. Figura Tributária, Cadastros e Boas Práticas",
+          "routine": "506",
+          "title": "Boas Práticas: Rodar Rotina 506 no 1º Dia Útil",
+          "description": "Execução da atualização mensal no primeiro dia útil do mês e conferência dos relatórios antes da geração do SPED.",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 506 — Executar Atualização Mensal (WinThor)",
+              "url": "https://www.youtube.com/watch?v=9ounnde1HGY"
+            }
+          ]
         }
       ],
       "startDay": 208,

@@ -1,7 +1,7 @@
 (() => {
   const STORAGE_KEY = "winthor_youtube_links_v2";
   const CONSULTANT_PASS = "C@io260492";
-  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8]);
+  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13]);
   const DATA = window.WINTHOR_SCHEDULE_DATA;
 
   if (!DATA || !Array.isArray(DATA.phases)) {
