@@ -69,9 +69,8 @@
           <button id="btnClearContactSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar busca">&times;</button>
         </div>
         <div class="filter-group" id="contactGroupFilters">
-          <button class="filter-chip active" data-group="ALL" type="button">Todos os Grupos (10)</button>
+          <button class="filter-chip active" data-group="ALL" type="button">Todos (7)</button>
           <button class="filter-chip" data-group="atendimento" type="button">Atendimento &amp; Suporte</button>
-          <button class="filter-chip" data-group="servicos" type="button">Serviços &amp; ARM</button>
           <button class="filter-chip" data-group="cloud" type="button">Cloud</button>
           <button class="filter-chip" data-group="pd" type="button">P&amp;D</button>
         </div>
@@ -103,7 +102,7 @@
         {
           id: "gestao-atendimento-servicos",
           category: "atendimento",
-          kicker: "GRUPO 01 · DIRETORIA E GESTÃO EXECUTIVA",
+          kicker: "DIRETORIA E GESTÃO EXECUTIVA",
           title: "Gestão do Atendimento e Serviços",
           subtitle: "Liderança executiva e gerências de operações, serviços V&D, Cloud e ARM.",
           contacts: [
@@ -118,7 +117,7 @@
         {
           id: "gestao-suporte",
           category: "atendimento",
-          kicker: "GRUPO 02 · SUPORTE TÉCNICO WINTHOR",
+          kicker: "SUPORTE TÉCNICO WINTHOR",
           title: "Gestão do Atendimento — Suporte",
           subtitle: "Gerência, coordenações e lideranças técnicas de suporte por frente de negócio.",
           contacts: [
@@ -132,36 +131,9 @@
           ]
         },
         {
-          id: "servicos-winthor",
-          category: "servicos",
-          kicker: "GRUPO 03 · IMPLANTAÇÃO, CONSULTORIA E CERTIFICAÇÃO",
-          title: "Gestão do Atendimento — Serviços WinThor",
-          subtitle: "Equipe de gestão de projetos, consultoria, performance e certificação WinThor.",
-          contacts: [
-            { name: "Alessandro Vacari", role: "Gerente Executivo V&D", email: "alessandro.vacari@totvs.com.br" },
-            { name: "Victor Cavalcante", role: "Gerente de Serviços V&D", phone: "(62) 99656-1446", email: "victor.cavalcante@totvs.com.br" },
-            { name: "Chiara Beteti", role: "Coordenador de Projetos", email: "chiara.beteti@totvs.com.br" },
-            { name: "Danilo Santejani", role: "Coordenador Consultoria", phone: "(62) 98192-8967", email: "danilo.fsantejani@totvs.com.br" },
-            { name: "Geovane Martins", role: "Coord. Performance e Gestão", phone: "(62) 99985-0345", email: "geovane.martins@totvs.com.br" },
-            { name: "Sérgio Câmara", role: "Líder de Certificação", phone: "(81) 97118-6245", email: "sergio.camara@totvs.com.br" }
-          ]
-        },
-        {
-          id: "servicos-arm",
-          category: "servicos",
-          kicker: "GRUPO 04 · SERVIÇOS SP E ARM",
-          title: "Gestão de Serviços e ARM",
-          subtitle: "Coordenação de serviços em São Paulo e gestão de ARM V&D.",
-          contacts: [
-            { name: "Mauro Siqueira", role: "Gerente de Serviços e ARM", phone: "(11) 98710-0913", email: "mauro.siqueira@totvs.com.br" },
-            { name: "Kátia Costa", role: "Coord. de Serviços SP", phone: "(11) 97480-4177", email: "katia.costa@totvs.com.br" },
-            { name: "Elzo Faleiro", role: "Coord. de ARM V&D", phone: "(62) 99913-0221", email: "faleiro.elzo@totvs.com.br" }
-          ]
-        },
-        {
           id: "suporte-cloud",
           category: "cloud",
-          kicker: "GRUPO 05 · OPERAÇÕES E SUPORTE CLOUD",
+          kicker: "OPERAÇÕES E SUPORTE CLOUD",
           title: "Gestão do Atendimento — Suporte Cloud",
           subtitle: "Lideranças responsáveis pelo atendimento e sustentação de ambientes Cloud WinThor e V&D.",
           contacts: [
@@ -174,7 +146,7 @@
         {
           id: "pd-geral",
           category: "pd",
-          kicker: "GRUPO 06 · PRODUTO E ENGENHARIA",
+          kicker: "PRODUTO E ENGENHARIA",
           title: "Pesquisa e Desenvolvimento — P&D",
           subtitle: "Diretoria de Produtos, Tribe Lead e Product Managers da Linha WinThor.",
           contacts: [
@@ -188,7 +160,7 @@
         {
           id: "pd-operacoes",
           category: "pd",
-          kicker: "GRUPO 07 · P&D OPERAÇÕES",
+          kicker: "P&D OPERAÇÕES",
           title: "P&D — Operações",
           subtitle: "Product Manager e Product Owners de Estoque, Varejo e WMS / WMS SaaS.",
           contacts: [
@@ -201,7 +173,7 @@
         {
           id: "pd-comercial",
           category: "pd",
-          kicker: "GRUPO 08 · P&D COMERCIAL",
+          kicker: "P&D COMERCIAL",
           title: "P&D — Comercial",
           subtitle: "Product Manager e Product Owners de Faturamento, Compras e Pedido de Vendas.",
           contacts: [
@@ -214,7 +186,7 @@
         {
           id: "pd-backoffice",
           category: "pd",
-          kicker: "GRUPO 09 · P&D BACKOFFICE",
+          kicker: "P&D BACKOFFICE",
           title: "P&D — Backoffice",
           subtitle: "Product Manager, SME Fiscal e Product Owners de Financeiro, Doc Fiscal e Controladoria.",
           contacts: [
@@ -223,17 +195,6 @@
             { name: "Daniel Prata", role: "PO Financeiro", phone: "(11) 97550-9442", email: "daniel.prata@totvs.com.br" },
             { name: "Bruno Canale", role: "PO Doc Fiscal", phone: "(62) 99902-7983", email: "bruno.canale@totvs.com.br" },
             { name: "Marcelo Custódio", role: "PO Controladoria", phone: "(62) 99850-2136", email: "marcelo.custodio@totvs.com.br" }
-          ]
-        },
-        {
-          id: "apoio-venda-cloud",
-          category: "cloud",
-          kicker: "GRUPO 10 · RELACIONAMENTO E OFERTA CLOUD",
-          title: "Apoio Técnico à Venda — Cloud",
-          subtitle: "Gerência executiva e de relacionamento para ofertas e dimensionamento de ambientes Cloud.",
-          contacts: [
-            { name: "Alexandre Chaul", role: "Gerente Executivo de Relacionamento e Oferta Cloud", phone: "(11) 96843-2459", email: "alexandre.chaul@totvs.com.br" },
-            { name: "Bruno Vasconcellos", role: "Gerente de Atendimento e Relacionamento Cloud", phone: "(11) 99199-4849", email: "bruno.vasconcellos@totvs.com.br" }
           ]
         }
       ];
