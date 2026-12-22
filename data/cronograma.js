@@ -252,12 +252,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Atualizar Versão WinThor",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Ein bisschen Turm im Sturm |579|",
-              "url": "https://www.youtube.com/watch?v=eB79Eg76K00"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e4-t7",
@@ -776,12 +771,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Cadastrar Embalagens (Auto Serv.)",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "Trailer - Die Burg Falkenstein || Studio Winthor Classics aus 2014 [Digital remastered]",
-              "url": "https://www.youtube.com/watch?v=de__yYFuRoE"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e4-t42",
@@ -1445,12 +1435,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Cadastrar Layouts Matriciais",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Jetzt aber wirklich ein neues Dorf |534|",
-              "url": "https://www.youtube.com/watch?v=j6D8sxAdQZI"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e4-t95",
@@ -1617,12 +1602,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Atualizar Versão WinThor",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Ein bisschen Turm im Sturm |579|",
-              "url": "https://www.youtube.com/watch?v=eB79Eg76K00"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e5-t7",
@@ -2141,12 +2121,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Cadastrar Embalagens",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "Trailer - Die Burg Falkenstein || Studio Winthor Classics aus 2014 [Digital remastered]",
-              "url": "https://www.youtube.com/watch?v=de__yYFuRoE"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e5-t45",
@@ -2764,12 +2739,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Cadastrar Layouts Matriciais",
           "description": "",
           "responsible": "CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Jetzt aber wirklich ein neues Dorf |534|",
-              "url": "https://www.youtube.com/watch?v=j6D8sxAdQZI"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e5-t94",
@@ -3004,12 +2974,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Bloquear Produtos no Estoque e 552 - Atualização Diária II",
           "description": "Bloquear / Desbloquear Produtos",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "Minecraft: Reisewoche || Nero burning Boot #266",
-              "url": "https://www.youtube.com/watch?v=pdfeZNRHecE"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t10",
@@ -3397,12 +3362,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Inclusão no lançamento do contas a pagar",
           "description": "Incluir títulos a pagar não provenientes de compra de mercadoria para revenda",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Jetzt müssen wir sparen |749|",
-              "url": "https://www.youtube.com/watch?v=wafyEBcOxZM"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t38",
@@ -3411,12 +3371,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Consultar/Alterar títulos a pagar",
           "description": "Consultar e editar os títulos a pagar",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Die letzte Kurve vor dem Ziel |750|",
-              "url": "https://www.youtube.com/watch?v=7iQR11mNMFM"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t39",
@@ -3425,12 +3380,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Prorrogar título a pagar",
           "description": "Prorrogar títulos a pagar",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Grabenanlage anlegen |744|",
-              "url": "https://www.youtube.com/watch?v=46LchnNTrBI"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t40",
@@ -3467,12 +3417,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Lançamento de Despesas e receitas",
           "description": "Lançar Despesas Direto em Caixa; Lançar Receitas Direto em Caixa",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Alles verloren! |631|",
-              "url": "https://www.youtube.com/watch?v=ilWskbeJ6Ds"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t43",
@@ -3481,12 +3426,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Transferir numerários",
           "description": "Transferência de numerários entre caixas/bancos",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Leaving Lavaland |632|",
-              "url": "https://www.youtube.com/watch?v=06Er6ZckkUs"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t44",
@@ -3509,12 +3449,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Vales",
           "description": "Lançar, baixar, transferir e emitir vales; Lançar Vales para Funcionários; Imprimir Vales; Imprimir Extrato Vales; Transferir vales entre funcionários; Prorrogar Vales; Baixar Vales de Funcionários",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "MINECRAFT: Das Mittelalter || Ein Tor zu Berge zieht |614|",
-              "url": "https://www.youtube.com/watch?v=_YfHBcPoDsI"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e6-t46",
@@ -3958,12 +3893,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Gerar Débito e Crédito de RCA: Emitir Relatório de Débito e Crédito de RCA",
           "description": "311 - Emitir Relatório de Débito e Crédito de RCA",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "Minecraft: Das Mittelalter || Schräge Häuser in Minecraft - Pro & Kontra #311",
-              "url": "https://www.youtube.com/watch?v=hLLPCF0gbI4"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e8-t24",
@@ -4469,12 +4399,7 @@ window.WINTHOR_SCHEDULE_DATA = {
           "title": "Relatórios Gerenciais Financeiros: Conferência Financeira",
           "description": "163 - Conferência Financeira",
           "responsible": "TOTVS / CLIENTE",
-          "videos": [
-            {
-              "title": "Alle auf Anfang || Minecraft #163 || Let's Play deutsch",
-              "url": "https://www.youtube.com/watch?v=0FIPdbeMsjA"
-            }
-          ]
+          "videos": []
         },
         {
           "id": "e8-t61",
