@@ -515,8 +515,14 @@
   }
 
   function checkConsultantRoute() {
-    if (isConsultantRoute() && !state.consultantUnlocked) {
-      openAuthModal();
+    if (isConsultantRoute()) {
+      if (!elPhaseDetail) {
+        window.location.replace("etapas.html#/modoconsultor");
+        return;
+      }
+      if (!state.consultantUnlocked) {
+        openAuthModal();
+      }
     }
   }
 

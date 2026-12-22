@@ -4,7 +4,7 @@
   "redirects": [
     {
       "source": "/modoconsultor",
-      "destination": "/index.html#/modoconsultor",
+      "destination": "/etapas.html#/modoconsultor",
       "permanent": false
     }
   ]
