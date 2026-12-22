@@ -69,7 +69,8 @@
           <button id="btnClearContactSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar busca">&times;</button>
         </div>
         <div class="filter-group" id="contactGroupFilters">
-          <button class="filter-chip active" data-group="ALL" type="button">Todos (7)</button>
+          <button class="filter-chip active" data-group="ALL" type="button">Todos (8)</button>
+          <button class="filter-chip" data-group="totvs-oeste" type="button">TOTVS Oeste</button>
           <button class="filter-chip" data-group="atendimento" type="button">Atendimento &amp; Suporte</button>
           <button class="filter-chip" data-group="cloud" type="button">Cloud</button>
           <button class="filter-chip" data-group="pd" type="button">P&amp;D</button>
@@ -99,6 +100,20 @@
   <script>
     (() => {
       const CONTACT_GROUPS = [
+        {
+          id: "totvs-oeste",
+          category: "totvs-oeste",
+          kicker: "UNIDADE REGIONAL · TOTVS OESTE",
+          title: "TOTVS Oeste",
+          subtitle: "Equipe de gestão de projetos, serviços, diretoria comercial e executivos de solução de negócios (ESN WinThor).",
+          contacts: [
+            { name: "Caio Hernane Costa Lima", role: "Gestor de Projetos", phone: "(62) 98332-0415", email: "caio.hernane.c@totvs.com.br" },
+            { name: "José Airton Junior", role: "Gerente de Serviços", phone: "(17) 98209-2844", email: "jose.campos@totvs.com.br" },
+            { name: "Luis Roberto Mulla", role: "Diretor Comercial Segmentos Cross", email: "robertom.luis@totvs.com.br" },
+            { name: "Ana Rosa", role: "ESN WinThor", phone: "(17) 99611-3328", email: "ana.clrosa@totvs.com.br" },
+            { name: "Gilmar Bueno", role: "ESN WinThor", phone: "(62) 98220-7822", email: "gilmarr.bueno@totvs.com.br" }
+          ]
+        },
         {
           id: "gestao-atendimento-servicos",
           category: "atendimento",
