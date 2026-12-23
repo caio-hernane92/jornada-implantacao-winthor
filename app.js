@@ -23,7 +23,15 @@
     editingTaskId: null,
     activeVideoTaskId: null,
     activeVideoIndex: 0,
-    videoOverrides: loadOverrides()
+    videoOverrides: loadOverrides(),
+    // Multi-client Journey State (Supabase)
+    activeClient: null,
+    gpClients: [],
+    completedPhases: new Map(),
+    completedTasks: new Set(),
+    watchedVideos: new Set(),
+    commentsByPhase: new Map(),
+    journeyLoading: false
   };
 
   // DOM Elements
@@ -67,7 +75,11 @@
   const elVideoTitle = document.getElementById("videoModalTitle");
   const elVideoDesc = document.getElementById("videoModalDesc");
   const elVideoExtLink = document.getElementById("videoExternalLink");
+  const elBtnToggleModalVideoWatched = document.getElementById("btnToggleModalVideoWatched");
   const elBtnCloseVideo = document.getElementById("btnCloseVideoModal");
+  const elJourneyMount = document.getElementById("journeyDashboardMount");
+  const elEtapasAuthGate = document.getElementById("etapasAuthGate");
+  const elBtnAuthGateLogin = document.getElementById("btnAuthGateLogin");
 
   // Edit Modal
   const elEditModal = document.getElementById("editModal");
@@ -204,6 +216,201 @@
     return phase.tasks.reduce((acc, t) => acc + (isVideoEnabledForTask(phase.number, t) ? getTaskVideos(t).length : 0), 0);
   }
 
+  function isLoggedIn() {
+    return Boolean(window.JWAuth && window.JWAuth.isLoggedIn());
+  }
+
+  function isGpUser() {
+    return Boolean(window.JWAuth && window.JWAuth.isGp());
+  }
+
+  function videoKeyFor(task, video, idx) {
+    const ytId = extractYouTubeId(video && video.url);
+    return `${task.id}::${ytId || idx}`;
+  }
+
+  function computePhaseMetrics(phase) {
+    const isPhaseDone = state.completedPhases.has(phase.id);
+    const phaseDoneMeta = state.completedPhases.get(phase.id) || null;
+    const tasksTotal = phase.tasks.length;
+    let tasksDone = 0;
+    let videosTotal = 0;
+    let videosDone = 0;
+
+    const allowVid = VIDEO_ENABLED_PHASES.has(phase.number);
+    for (const t of phase.tasks) {
+      if (state.completedTasks.has(t.id)) tasksDone++;
+      if (allowVid && isVideoEnabledForTask(phase.number, t)) {
+        const vids = getTaskVideos(t);
+        videosTotal += vids.length;
+        vids.forEach((v, idx) => {
+          if (state.watchedVideos.has(videoKeyFor(t, v, idx))) videosDone++;
+        });
+      }
+    }
+
+    let pct = 0;
+    if (isPhaseDone) {
+      pct = 100;
+    } else {
+      const denom = tasksTotal + videosTotal;
+      if (denom > 0) {
+        // Up to 85% from tasks + videos; remaining 15% upon official GP stage sign-off
+        pct = Math.min(85, Math.round(((tasksDone + videosDone) / denom) * 85));
+      }
+    }
+
+    return { isPhaseDone, phaseDoneMeta, tasksTotal, tasksDone, videosTotal, videosDone, pct };
+  }
+
+  function computeJourneyMetrics(activePhases) {
+    let phasesDone = 0;
+    let tasksTotal = 0;
+    let tasksDone = 0;
+    let videosTotal = 0;
+    let videosDone = 0;
+    let sumPhasePct = 0;
+
+    for (const p of activePhases) {
+      const m = computePhaseMetrics(p);
+      if (m.isPhaseDone) phasesDone++;
+      tasksTotal += m.tasksTotal;
+      tasksDone += m.tasksDone;
+      videosTotal += m.videosTotal;
+      videosDone += m.videosDone;
+      sumPhasePct += m.pct;
+    }
+
+    const phasesTotal = activePhases.length;
+    const overallPct = phasesTotal > 0 ? Math.round(sumPhasePct / phasesTotal) : 0;
+    const videosPct = videosTotal > 0 ? Math.round((videosDone / videosTotal) * 100) : 0;
+
+    return {
+      phasesTotal,
+      phasesDone,
+      tasksTotal,
+      tasksDone,
+      videosTotal,
+      videosDone,
+      overallPct,
+      videosPct
+    };
+  }
+
+  function syncAuthGate() {
+    if (!elEtapasAuthGate) return;
+    const logged = isLoggedIn();
+    elEtapasAuthGate.classList.toggle("hidden", logged);
+    const secFases = document.getElementById("fases-projeto");
+    const secFluxo = document.getElementById("fluxo-interativo");
+    if (secFases) secFases.classList.toggle("hidden", !logged);
+    if (secFluxo) secFluxo.classList.toggle("hidden", !logged);
+  }
+
+  function renderJourneyDashboard(activePhases) {
+    if (!elJourneyMount) return;
+    if (!isLoggedIn()) {
+      elJourneyMount.innerHTML = "";
+      return;
+    }
+
+    const isGp = isGpUser();
+    const client = state.activeClient;
+
+    if (!client) {
+      elJourneyMount.innerHTML = `
+        <div class="journey-dash-card">
+          <div class="journey-dash-empty">
+            <div>
+              <strong>Nenhum cliente selecionado</strong>
+              <p>Cadastre ou selecione um cliente no Painel do GP para acompanhar e homologar a jornada de implantação.</p>
+            </div>
+            ${isGp ? `<button type="button" id="btnDashOpenGp" class="btn-primary-sm">Abrir Painel de Clientes (GP)</button>` : ""}
+          </div>
+        </div>
+      `;
+      const btn = document.getElementById("btnDashOpenGp");
+      if (btn) btn.addEventListener("click", () => window.JWAuth.openGpPanelModal());
+      return;
+    }
+
+    const m = computeJourneyMetrics(activePhases);
+    const startDateFormatted = client.start_date
+      ? new Date(client.start_date + "T12:00:00").toLocaleDateString("pt-BR")
+      : new Date().toLocaleDateString("pt-BR");
+
+    elJourneyMount.innerHTML = `
+      <div class="journey-dash-card">
+        <div class="journey-dash-top">
+          <div class="journey-client-info">
+            <span class="journey-eyebrow">${isGp ? "VISÃO DO GERENTE DE PROJETOS (GP)" : "SUA JORNADA DE IMPLANTAÇÃO WINTHOR"}</span>
+            <div class="journey-client-title-row">
+              ${isGp && state.gpClients.length > 0 ? `
+                <label class="sr-only" for="gpClientQuickSelect">Selecionar Cliente</label>
+                <select id="gpClientQuickSelect" class="gp-client-select">
+                  ${state.gpClients.map((c) => `
+                    <option value="${c.id}" ${c.id === client.id ? "selected" : ""}>
+                      ${escapeHtml(c.company_name)}${c.project_code ? ` (${escapeHtml(c.project_code)})` : ""}
+                    </option>
+                  `).join("")}
+                </select>
+                <button type="button" id="btnQuickManageClients" class="btn-gp-inline">+ Gerenciar Clientes</button>
+              ` : `
+                <h3 class="journey-company-name">${escapeHtml(client.company_name)}</h3>
+                ${client.project_code ? `<span class="gp-code-pill">${escapeHtml(client.project_code)}</span>` : ""}
+              `}
+            </div>
+            <div class="journey-client-meta">
+              <span>Início do Projeto: <strong>${startDateFormatted}</strong></span>
+              <span>·</span>
+              <span>Escopo: <strong>${state.includeTreino2 ? "Essencial 1 + Essencial 2" : "Essencial 1 (Obrigatório)"}</strong></span>
+              ${client.contact_name ? `<span>·</span><span>Ponto Focal: <strong>${escapeHtml(client.contact_name)}</strong></span>` : ""}
+            </div>
+          </div>
+
+          <div class="journey-meters-grid">
+            <div class="journey-meter-box">
+              <div class="meter-head">
+                <span class="meter-title">Evolução Geral da Jornada</span>
+                <span class="meter-pct pct-primary">${m.overallPct}%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill fill-primary" style="width: ${m.overallPct}%;"></div>
+              </div>
+              <div class="meter-sub">
+                <strong>${m.phasesDone}/${m.phasesTotal}</strong> etapas homologadas pelo GP · <strong>${m.tasksDone}/${m.tasksTotal}</strong> atividades marcadas
+              </div>
+            </div>
+
+            <div class="journey-meter-box">
+              <div class="meter-head">
+                <span class="meter-title">Capacitação — Vídeos Assistidos</span>
+                <span class="meter-pct pct-video">${m.videosPct}%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill fill-video" style="width: ${m.videosPct}%;"></div>
+              </div>
+              <div class="meter-sub">
+                <strong>${m.videosDone} de ${m.videosTotal}</strong> vídeos tutoriais assistidos pelo cliente
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const sel = document.getElementById("gpClientQuickSelect");
+    if (sel) {
+      sel.addEventListener("change", (e) => {
+        window.JWAuth.setSelectedClientId(e.target.value);
+      });
+    }
+    const btnManage = document.getElementById("btnQuickManageClients");
+    if (btnManage) {
+      btnManage.addEventListener("click", () => window.JWAuth.openGpPanelModal());
+    }
+  }
+
   // =========================================================
   // RENDER KPIs & GANTT CHART
   // =========================================================
@@ -231,13 +438,21 @@
     if (elEstimatedGoLive) {
       const goLivePhase = activePhases.find((p) => p.number === 12);
       const daysUntilGoLive = goLivePhase ? goLivePhase.calcEndDay : totalDays;
-      const targetDate = new Date();
-      targetDate.setDate(targetDate.getDate() + daysUntilGoLive);
-      elEstimatedGoLive.textContent = targetDate.toLocaleDateString("pt-BR", {
+      const baseDate = (state.activeClient && state.activeClient.start_date)
+        ? new Date(state.activeClient.start_date + "T12:00:00")
+        : new Date();
+      baseDate.setDate(baseDate.getDate() + daysUntilGoLive);
+      elEstimatedGoLive.textContent = baseDate.toLocaleDateString("pt-BR", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric"
       });
+    }
+
+    if (elChkTreino2) {
+      elChkTreino2.checked = state.includeTreino2;
+      // Only GP (or unlogged public visitor simulating) can toggle scope; logged-in client sees GP-defined scope
+      elChkTreino2.disabled = isLoggedIn() && !isGpUser();
     }
   }
 
@@ -257,14 +472,15 @@
       const widthPct = Math.max((phase.durationDays / axisDays) * 100, 2.0);
       const rCls = respClass(phase.responsible);
       const isActive = phase.id === state.activePhaseId;
+      const pm = isLoggedIn() && state.activeClient ? computePhaseMetrics(phase) : null;
 
       return `
-        <div class="gantt-row ${isActive ? "active-row" : ""}" data-phase-id="${phase.id}" title="Clique para ver detalhes da Etapa ${phase.displayNumber}: ${escapeHtml(phase.title)} (${phase.durationLabel} · ${phase.responsible})">
+        <div class="gantt-row ${isActive ? "active-row" : ""} ${pm && pm.isPhaseDone ? "gantt-row-done" : ""}" data-phase-id="${phase.id}" title="Clique para ver detalhes da Etapa ${phase.displayNumber}: ${escapeHtml(phase.title)} (${phase.durationLabel} · ${phase.responsible})">
           <div class="gantt-row-label">
-            <span class="gantt-num">${phase.displayNumber}</span>
+            <span class="gantt-num ${pm && pm.isPhaseDone ? "gantt-num-done" : ""}">${pm && pm.isPhaseDone ? "✓" : phase.displayNumber}</span>
             <span>${escapeHtml(phase.title)}</span>
           </div>
-          <div class="gantt-row-duration">${escapeHtml(phase.durationLabel)}</div>
+          <div class="gantt-row-duration">${pm ? `<strong>${pm.pct}%</strong> · ${escapeHtml(phase.durationLabel)}` : escapeHtml(phase.durationLabel)}</div>
           <div class="gantt-track" style="background-size: ${(100 / totalMonths).toFixed(4)}% 100%;">
             <div class="gantt-bar bar-${rCls}" style="left: ${leftPct.toFixed(2)}%; width: ${widthPct.toFixed(2)}%;">
               ${phase.durationDays >= 15 ? escapeHtml(phase.durationLabel) : ""}
@@ -278,7 +494,12 @@
       row.addEventListener("click", () => {
         const targetId = row.dataset.phaseId;
         if (!elPhaseSidebar || !elPhaseDetail) {
-          window.location.href = `etapas.html?etapa=${encodeURIComponent(targetId)}`;
+          const dest = `etapas.html?etapa=${encodeURIComponent(targetId)}`;
+          if (!isLoggedIn() && window.JWAuth) {
+            window.JWAuth.openLoginModal(dest, "Faça login para abrir os detalhes, vídeos e atividades desta etapa.");
+            return;
+          }
+          window.location.href = dest;
           return;
         }
         state.activePhaseId = targetId;
@@ -297,17 +518,24 @@
   // =========================================================
   function renderSidebar(activePhases) {
     if (!elPhaseSidebar) return;
+    const hasClient = isLoggedIn() && Boolean(state.activeClient);
     elPhaseSidebar.innerHTML = activePhases.map((phase) => {
       const isActive = phase.id === state.activePhaseId && !state.searchQuery;
       const vidCount = countVideosInPhase(phase);
+      const pm = hasClient ? computePhaseMetrics(phase) : null;
+      const cmCount = hasClient ? (state.commentsByPhase.get(phase.id)?.length || 0) : 0;
       return `
-        <button class="phase-nav-btn ${isActive ? "active" : ""}" data-phase-id="${phase.id}" type="button">
-          <span class="phase-nav-num">${phase.displayNumber}</span>
+        <button class="phase-nav-btn ${isActive ? "active" : ""} ${pm && pm.isPhaseDone ? "phase-done" : ""}" data-phase-id="${phase.id}" type="button">
+          <span class="phase-nav-num ${pm && pm.isPhaseDone ? "num-done" : ""}">${pm && pm.isPhaseDone ? "✓" : phase.displayNumber}</span>
           <span class="phase-nav-info">
-            <span class="phase-nav-title">${escapeHtml(phase.title)}</span>
+            <span class="phase-nav-title-row">
+              <span class="phase-nav-title">${escapeHtml(phase.title)}</span>
+              ${pm ? `<span class="phase-mini-pct ${pm.isPhaseDone ? "pct-done" : ""}">${pm.pct}%</span>` : ""}
+            </span>
             <span class="phase-nav-meta">
-              <span>${escapeHtml(phase.durationLabel)} · ${phase.tasks.length} itens</span>
-              ${vidCount > 0 ? `<span class="video-count-badge">▶ ${vidCount}</span>` : ""}
+              <span>${escapeHtml(phase.durationLabel)} · ${pm ? `${pm.tasksDone}/${pm.tasksTotal}` : phase.tasks.length} itens</span>
+              ${vidCount > 0 ? `<span class="video-count-badge">▶ ${pm ? `${pm.videosDone}/${vidCount}` : vidCount}</span>` : ""}
+              ${cmCount > 0 ? `<span class="comment-count-badge" title="${cmCount} comentário(s)">💬 ${cmCount}</span>` : ""}
             </span>
           </span>
         </button>
@@ -358,6 +586,15 @@
     const count = videos.length;
     const rCls = respClass(task.responsible);
     const rLabel = normalizeResp(task.responsible);
+    const canTrack = isLoggedIn() && Boolean(state.activeClient);
+    const isTaskDone = canTrack && state.completedTasks.has(task.id);
+
+    let watchedInTask = 0;
+    if (canTrack && count > 0) {
+      videos.forEach((v, idx) => {
+        if (state.watchedVideos.has(videoKeyFor(task, v, idx))) watchedInTask++;
+      });
+    }
 
     const watchBtn = allowVideos && count > 0
       ? `<button class="btn-watch-yt" data-action="watch" data-task-id="${task.id}" type="button">
@@ -366,16 +603,45 @@
          </button>`
       : (allowVideos && !state.consultantMode ? `<span class="badge-no-video">Tutorial em breve</span>` : "");
 
+    let watchedCtrl = "";
+    if (canTrack && allowVideos && count > 0) {
+      if (count === 1) {
+        const seen = watchedInTask === 1;
+        watchedCtrl = `
+          <button type="button" class="btn-watched-chip ${seen ? "is-watched" : ""}" data-action="toggle-video" data-task-id="${task.id}" data-video-idx="0" title="${seen ? "Desmarcar vídeo assistido" : "Marcar que já assistiu a este vídeo"}">
+            ${seen ? "✓ Vídeo visto" : "Marcar visto"}
+          </button>
+        `;
+      } else {
+        const allSeen = watchedInTask === count;
+        watchedCtrl = `
+          <button type="button" class="btn-watched-chip ${allSeen ? "is-watched" : watchedInTask > 0 ? "is-partial" : ""}" data-action="watch" data-task-id="${task.id}" title="Abra os vídeos para marcar individualmente quais já assistiu">
+            ${allSeen ? `✓ ${count}/${count} vistos` : `${watchedInTask}/${count} vistos`}
+          </button>
+        `;
+      }
+    }
+
     const editBtn = allowVideos && state.consultantMode
       ? `<button class="btn-edit-yt" data-action="edit" data-task-id="${task.id}" type="button">
            ${count > 0 ? `Gerenciar (${count})` : "+ Vincular YT"}
          </button>`
       : "";
 
+    const checkCtrl = canTrack
+      ? `<label class="task-check-wrap" title="${isTaskDone ? "Atividade concluída (clique para desmarcar)" : "Marcar esta atividade como concluída"}">
+           <input type="checkbox" class="task-check-input" data-action="toggle-task" data-task-id="${task.id}" ${isTaskDone ? "checked" : ""} />
+           <span class="task-check-box"></span>
+         </label>`
+      : "";
+
     return `
-      <div class="task-row ${allowVideos ? "" : "no-video-col"}">
-        <div class="task-routine ${task.routine ? "" : "empty"}" title="${task.routine ? "Rotina WinThor " + escapeHtml(task.routine) : "Atividade"}">
-          ${task.routine ? `Rot. ${escapeHtml(task.routine)}` : "Atividade"}
+      <div class="task-row ${allowVideos ? "" : "no-video-col"} ${isTaskDone ? "task-row-done" : ""}">
+        <div class="task-left-cell">
+          ${checkCtrl}
+          <div class="task-routine ${task.routine ? "" : "empty"}" title="${task.routine ? "Rotina WinThor " + escapeHtml(task.routine) : "Atividade"}">
+            ${task.routine ? `Rot. ${escapeHtml(task.routine)}` : "Atividade"}
+          </div>
         </div>
         <div class="task-main">
           <div class="task-main-title">${phasePrefix ? `<span style="color:#009EC2;margin-right:6px;">[${escapeHtml(phasePrefix)}]</span>` : ""}${escapeHtml(task.title)}</div>
@@ -384,7 +650,7 @@
         <div>
           <span class="task-resp-badge resp-${rCls}">${escapeHtml(rLabel)}</span>
         </div>
-        ${allowVideos ? `<div class="task-actions">${watchBtn}${editBtn}</div>` : ""}
+        ${allowVideos ? `<div class="task-actions">${watchBtn}${watchedCtrl}${editBtn}</div>` : ""}
       </div>
     `;
   }
@@ -443,6 +709,48 @@
     }
 
     const rCls = respClass(phase.responsible);
+    const canTrack = isLoggedIn() && Boolean(state.activeClient);
+    const isGp = isGpUser();
+    const pm = canTrack ? computePhaseMetrics(phase) : null;
+
+    let stageSignoffHtml = "";
+    if (canTrack && pm) {
+      if (pm.isPhaseDone) {
+        const doneDate = pm.phaseDoneMeta && pm.phaseDoneMeta.updatedAt
+          ? new Date(pm.phaseDoneMeta.updatedAt).toLocaleDateString("pt-BR")
+          : "";
+        stageSignoffHtml = `
+          <div class="phase-signoff-bar is-done">
+            <div class="signoff-info">
+              <span class="signoff-check-icon">✓</span>
+              <div>
+                <strong>Etapa Homologada como Concluída pelo GP</strong>
+                <small>Confirmada por ${escapeHtml(pm.phaseDoneMeta?.byName || "Gerente de Projetos")}${doneDate ? ` em ${doneDate}` : ""}</small>
+              </div>
+            </div>
+            ${isGp ? `<button type="button" id="btnReopenPhase" class="btn-reopen-phase">Reabrir Etapa</button>` : ""}
+          </div>
+        `;
+      } else {
+        stageSignoffHtml = `
+          <div class="phase-signoff-bar">
+            <div class="signoff-info">
+              <span class="signoff-progress-pill">${pm.pct}% da etapa</span>
+              <div>
+                <strong>${pm.tasksDone}/${pm.tasksTotal} atividades marcadas${pm.videosTotal > 0 ? ` · ${pm.videosDone}/${pm.videosTotal} vídeos vistos` : ""}</strong>
+                <small>${isGp ? "Como GP do projeto, você pode homologar oficialmente a conclusão desta etapa." : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
+              </div>
+            </div>
+            ${isGp
+              ? `<button type="button" id="btnCompletePhase" class="btn-complete-phase">✓ Concluir Etapa (GP)</button>`
+              : `<span class="badge-gp-only">🔒 Homologação exclusiva do GP</span>`
+            }
+          </div>
+        `;
+      }
+    }
+
+    const commentsHtml = canTrack ? renderCommentsSectionHtml(phase) : "";
 
     elPhaseDetail.innerHTML = `
       <div class="detail-hero">
@@ -453,6 +761,7 @@
         </div>
         <h3 class="detail-title">${escapeHtml(phase.title)}</h3>
         <p class="detail-objective">${escapeHtml(phase.objective || phase.summary)}</p>
+        ${stageSignoffHtml}
       </div>
       <div class="tasks-container">
         ${groups.length === 0
@@ -468,25 +777,378 @@
             `).join("")
         }
       </div>
+      ${commentsHtml}
     `;
 
-    bindTaskActionButtons();
+    bindTaskActionButtons(phase);
   }
 
-  function bindTaskActionButtons() {
+  function renderCommentsSectionHtml(phase) {
+    const list = state.commentsByPhase.get(phase.id) || [];
+    const currentAcc = window.JWAuth ? window.JWAuth.getAccount() : null;
+    const isGp = isGpUser();
+
+    return `
+      <div class="phase-comments-card" id="phaseCommentsSection">
+        <div class="comments-header">
+          <div>
+            <h4 class="comments-title">💬 Comentários e Alinhamentos — ${escapeHtml(phase.title)}</h4>
+            <p class="comments-subtitle">Registre observações, dúvidas, pendências ou validações desta etapa (${list.length} ${list.length === 1 ? "registro" : "registros"}).</p>
+          </div>
+        </div>
+
+        <div class="comments-list">
+          ${list.length === 0
+            ? `<div class="comments-empty">Nenhum comentário registrado nesta etapa ainda. Seja o primeiro a comentar abaixo.</div>`
+            : list.map((cm) => {
+                const isAuthorGp = cm.author_role === "gp";
+                const canDelete = isGp || (currentAcc && cm.author_id === currentAcc.id);
+                const dt = cm.created_at
+                  ? new Date(cm.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
+                  : "";
+                return `
+                  <div class="comment-item ${isAuthorGp ? "comment-gp" : "comment-client"}">
+                    <div class="comment-meta">
+                      <div class="comment-author-wrap">
+                        <span class="comment-role-badge ${isAuthorGp ? "role-gp" : "role-client"}">${isAuthorGp ? "GP · TOTVS" : "CLIENTE"}</span>
+                        <strong class="comment-author">${escapeHtml(cm.author_name)}</strong>
+                        <span class="comment-date">${escapeHtml(dt)}</span>
+                      </div>
+                      ${canDelete ? `<button type="button" class="btn-delete-comment" data-comment-id="${cm.id}" title="Excluir comentário">Excluir</button>` : ""}
+                    </div>
+                    <div class="comment-body">${escapeHtml(cm.content).replace(/\n/g, "<br />")}</div>
+                  </div>
+                `;
+              }).join("")
+          }
+        </div>
+
+        <form id="phaseCommentForm" class="comment-form">
+          <textarea id="phaseCommentInput" class="comment-textarea" rows="3" placeholder="Escreva um comentário, observação ou dúvida sobre a etapa ${escapeHtml(phase.title)}..." required></textarea>
+          <div class="comment-form-footer">
+            <span class="comment-form-hint">Visível para ${escapeHtml(state.activeClient?.company_name || "o cliente")} e para o Gerente de Projetos TOTVS.</span>
+            <button type="submit" id="btnSubmitPhaseComment" class="btn-primary-sm">Publicar Comentário</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function bindTaskActionButtons(currentPhase = null) {
     elPhaseDetail.querySelectorAll('[data-action="watch"]').forEach((btn) => {
       btn.addEventListener("click", () => openVideoModal(btn.dataset.taskId, 0));
     });
     elPhaseDetail.querySelectorAll('[data-action="edit"]').forEach((btn) => {
       btn.addEventListener("click", () => openEditModal(btn.dataset.taskId));
     });
+    elPhaseDetail.querySelectorAll('[data-action="toggle-task"]').forEach((chk) => {
+      chk.addEventListener("change", (e) => {
+        toggleTaskCompleted(chk.dataset.taskId, e.target.checked);
+      });
+    });
+    elPhaseDetail.querySelectorAll('[data-action="toggle-video"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const taskId = btn.dataset.taskId;
+        const idx = Number(btn.dataset.videoIdx || 0);
+        const found = findTaskById(taskId);
+        if (!found) return;
+        const videos = getTaskVideos(found.task);
+        if (!videos[idx]) return;
+        const key = videoKeyFor(found.task, videos[idx], idx);
+        const nextVal = !state.watchedVideos.has(key);
+        toggleVideoWatched(taskId, idx, nextVal);
+      });
+    });
+
+    const btnCompletePhase = document.getElementById("btnCompletePhase");
+    if (btnCompletePhase && currentPhase) {
+      btnCompletePhase.addEventListener("click", () => openPhaseConfirmModal(currentPhase, true));
+    }
+    const btnReopenPhase = document.getElementById("btnReopenPhase");
+    if (btnReopenPhase && currentPhase) {
+      btnReopenPhase.addEventListener("click", () => openPhaseConfirmModal(currentPhase, false));
+    }
+
+    const commentForm = document.getElementById("phaseCommentForm");
+    if (commentForm && currentPhase) {
+      commentForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = document.getElementById("phaseCommentInput");
+        const btn = document.getElementById("btnSubmitPhaseComment");
+        const text = (input.value || "").trim();
+        if (!text || !state.activeClient) return;
+        btn.disabled = true;
+        btn.textContent = "Enviando...";
+        try {
+          const saved = await window.JWAuth.rpc("jw_add_comment", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: state.activeClient.id,
+            p_phase_id: currentPhase.id,
+            p_content: text
+          });
+          const arr = state.commentsByPhase.get(currentPhase.id) || [];
+          arr.push(saved);
+          state.commentsByPhase.set(currentPhase.id, arr);
+          renderAll();
+          showToast("Comentário registrado na etapa!");
+        } catch (err) {
+          showToast(err.message || "Erro ao publicar comentário.");
+          btn.disabled = false;
+          btn.textContent = "Publicar Comentário";
+        }
+      });
+    }
+
+    elPhaseDetail.querySelectorAll(".btn-delete-comment").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!window.confirm("Deseja excluir este comentário?")) return;
+        const cid = btn.dataset.commentId;
+        try {
+          await window.JWAuth.rpc("jw_delete_comment", {
+            p_token: window.JWAuth.getToken(),
+            p_comment_id: cid
+          });
+          for (const [pid, arr] of state.commentsByPhase.entries()) {
+            state.commentsByPhase.set(pid, arr.filter((x) => x.id !== cid));
+          }
+          renderAll();
+          showToast("Comentário excluído.");
+        } catch (err) {
+          showToast(err.message || "Não foi possível excluir o comentário.");
+        }
+      });
+    });
+  }
+
+  // =========================================================
+  // STAGE COMPLETION ALERT + TYPED CONFIRMATION MODAL
+  // =========================================================
+  function openPhaseConfirmModal(phase, targetCompleted) {
+    if (!state.activeClient) return;
+    const expectedWord = targetCompleted ? "CONFIRMAR" : "REABRIR";
+
+    let modal = document.getElementById("phaseConfirmModal");
+    if (modal) modal.remove();
+
+    modal = document.createElement("div");
+    modal.id = "phaseConfirmModal";
+    modal.className = "modal-backdrop";
+    modal.innerHTML = `
+      <div class="modal-card modal-edit" style="max-width: 480px;">
+        <div class="modal-header">
+          <div>
+            <span class="modal-routine-badge">${targetCompleted ? "Alerta de Homologação · GP" : "Reabertura de Etapa · GP"}</span>
+            <h3 class="modal-title">${targetCompleted ? "Confirmar Conclusão da Etapa?" : "Reabrir Etapa Concluída?"}</h3>
+          </div>
+          <button type="button" class="modal-close" id="btnClosePhaseConfirm">&times;</button>
+        </div>
+        <form id="phaseConfirmForm" class="edit-form">
+          <div class="phase-confirm-alert ${targetCompleted ? "" : "is-reopen"}">
+            <strong>Atenção:</strong> Deseja realmente ${targetCompleted ? "marcar como <u>CONCLUÍDA</u>" : "<u>REABRIR</u>"} a etapa
+            <strong>Etapa ${phase.displayNumber} — ${escapeHtml(phase.title)}</strong> do cliente
+            <strong>${escapeHtml(state.activeClient.company_name)}</strong>?
+          </div>
+          <label for="inputPhaseConfirmWord" class="form-label" style="margin-top:14px;">
+            Para confirmar a marcação, digite <strong>${expectedWord}</strong> no campo abaixo:
+          </label>
+          <input id="inputPhaseConfirmWord" type="text" class="form-input" placeholder="Digite ${expectedWord} para habilitar..." autocomplete="off" required />
+          <p id="phaseConfirmErr" class="auth-error hidden"></p>
+          <div class="edit-form-actions" style="margin-top:18px;">
+            <button type="button" id="btnCancelPhaseConfirm" class="btn-secondary-light">Cancelar</button>
+            <button type="submit" id="btnSubmitPhaseConfirm" class="btn-primary-sm" disabled>
+              ${targetCompleted ? "✓ Confirmar Conclusão" : "Reabrir Etapa"}
+            </button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector("#inputPhaseConfirmWord");
+    const submitBtn = modal.querySelector("#btnSubmitPhaseConfirm");
+    const errEl = modal.querySelector("#phaseConfirmErr");
+    const close = () => modal.remove();
+
+    modal.querySelector("#btnClosePhaseConfirm").addEventListener("click", close);
+    modal.querySelector("#btnCancelPhaseConfirm").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+    input.addEventListener("input", () => {
+      submitBtn.disabled = input.value.trim().toUpperCase() !== expectedWord;
+    });
+
+    modal.querySelector("#phaseConfirmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const typed = input.value.trim().toUpperCase();
+      if (typed !== expectedWord) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gravando...";
+      errEl.classList.add("hidden");
+
+      try {
+        const res = await window.JWAuth.rpc("jw_toggle_item", {
+          p_token: window.JWAuth.getToken(),
+          p_client_id: state.activeClient.id,
+          p_item_type: "phase",
+          p_item_key: phase.id,
+          p_completed: targetCompleted,
+          p_confirmation_text: typed
+        });
+
+        if (targetCompleted) {
+          state.completedPhases.set(phase.id, {
+            byName: res.completed_by_name,
+            byRole: res.completed_by_role,
+            updatedAt: res.updated_at
+          });
+        } else {
+          state.completedPhases.delete(phase.id);
+        }
+        close();
+        renderAll();
+        showToast(targetCompleted
+          ? `Etapa "${phase.title}" homologada como CONCLUÍDA!`
+          : `Etapa "${phase.title}" reaberta.`);
+      } catch (err) {
+        errEl.textContent = err.message || "Não foi possível salvar a alteração.";
+        errEl.classList.remove("hidden");
+        submitBtn.disabled = false;
+        submitBtn.textContent = targetCompleted ? "✓ Confirmar Conclusão" : "Reabrir Etapa";
+      }
+    });
+
+    setTimeout(() => input.focus(), 50);
+  }
+
+  async function toggleTaskCompleted(taskId, completed) {
+    if (!isLoggedIn() || !state.activeClient) return;
+    if (completed) state.completedTasks.add(taskId);
+    else state.completedTasks.delete(taskId);
+    renderAll();
+
+    try {
+      await window.JWAuth.rpc("jw_toggle_item", {
+        p_token: window.JWAuth.getToken(),
+        p_client_id: state.activeClient.id,
+        p_item_type: "task",
+        p_item_key: taskId,
+        p_completed: completed,
+        p_confirmation_text: ""
+      });
+    } catch (err) {
+      if (completed) state.completedTasks.delete(taskId);
+      else state.completedTasks.add(taskId);
+      renderAll();
+      showToast(err.message || "Erro ao salvar marcação da atividade.");
+    }
+  }
+
+  async function toggleVideoWatched(taskId, videoIdx, watched) {
+    if (!isLoggedIn() || !state.activeClient) return;
+    const found = findTaskById(taskId);
+    if (!found) return;
+    const videos = getTaskVideos(found.task);
+    if (!videos[videoIdx]) return;
+    const key = videoKeyFor(found.task, videos[videoIdx], videoIdx);
+
+    if (watched) state.watchedVideos.add(key);
+    else state.watchedVideos.delete(key);
+    renderAll();
+    updateVideoModalWatchedUi();
+
+    try {
+      await window.JWAuth.rpc("jw_toggle_item", {
+        p_token: window.JWAuth.getToken(),
+        p_client_id: state.activeClient.id,
+        p_item_type: "video",
+        p_item_key: key,
+        p_completed: watched,
+        p_confirmation_text: ""
+      });
+      showToast(watched ? "Vídeo marcado como assistido!" : "Marcação de vídeo removida.");
+    } catch (err) {
+      if (watched) state.watchedVideos.delete(key);
+      else state.watchedVideos.add(key);
+      renderAll();
+      updateVideoModalWatchedUi();
+      showToast(err.message || "Erro ao salvar status do vídeo.");
+    }
+  }
+
+  async function loadClientJourney() {
+    syncAuthGate();
+    if (!isLoggedIn()) {
+      state.activeClient = null;
+      state.gpClients = [];
+      state.completedPhases.clear();
+      state.completedTasks.clear();
+      state.watchedVideos.clear();
+      state.commentsByPhase.clear();
+      renderAll();
+      return;
+    }
+
+    try {
+      state.journeyLoading = true;
+      if (isGpUser()) {
+        state.gpClients = await window.JWAuth.listClientsForGp();
+        const selId = window.JWAuth.getSelectedClientId();
+        if ((!selId || !state.gpClients.some((c) => c.id === selId)) && state.gpClients.length > 0) {
+          localStorage.setItem("jw_gp_selected_client_v1", state.gpClients[0].id);
+        }
+      }
+
+      const targetClientId = window.JWAuth.getSelectedClientId();
+      const data = await window.JWAuth.rpc("jw_get_client_journey", {
+        p_token: window.JWAuth.getToken(),
+        p_client_id: targetClientId
+      });
+
+      state.activeClient = data.client || null;
+      state.completedPhases.clear();
+      state.completedTasks.clear();
+      state.watchedVideos.clear();
+      state.commentsByPhase.clear();
+
+      if (state.activeClient) {
+        state.includeTreino2 = Boolean(state.activeClient.include_treino2);
+      }
+
+      for (const item of (data.progress || [])) {
+        if (!item.completed) continue;
+        if (item.item_type === "phase") {
+          state.completedPhases.set(item.item_key, {
+            byName: item.completed_by_name,
+            byRole: item.completed_by_role,
+            updatedAt: item.updated_at
+          });
+        } else if (item.item_type === "task") {
+          state.completedTasks.add(item.item_key);
+        } else if (item.item_type === "video") {
+          state.watchedVideos.add(item.item_key);
+        }
+      }
+
+      for (const cm of (data.comments || [])) {
+        const arr = state.commentsByPhase.get(cm.phase_id) || [];
+        arr.push(cm);
+        state.commentsByPhase.set(cm.phase_id, arr);
+      }
+    } catch (err) {
+      console.warn("Erro ao carregar jornada do cliente:", err);
+    } finally {
+      state.journeyLoading = false;
+      renderAll();
+    }
   }
 
   function renderAll() {
+    syncAuthGate();
     const activePhases = getActivePhases();
     if (!activePhases.some((p) => p.id === state.activePhaseId)) {
       state.activePhaseId = activePhases[0].id;
     }
+    renderJourneyDashboard(activePhases);
     renderKpis(activePhases);
     renderGantt(activePhases);
     renderFilterChips();
@@ -548,11 +1210,14 @@
 
     if (videos.length > 1) {
       elVideoPlaylistBar.classList.remove("hidden");
-      elVideoPlaylistBar.innerHTML = videos.map((v, idx) => `
-        <button class="playlist-pill ${idx === state.activeVideoIndex ? "active" : ""}" data-vid-idx="${idx}" type="button" title="${escapeHtml(v.title || `Vídeo ${idx + 1}`)}">
-          ▶ ${idx + 1}. ${escapeHtml(v.title || `Tutorial ${idx + 1}`)}
-        </button>
-      `).join("");
+      elVideoPlaylistBar.innerHTML = videos.map((v, idx) => {
+        const seen = isLoggedIn() && state.activeClient && state.watchedVideos.has(videoKeyFor(task, v, idx));
+        return `
+          <button class="playlist-pill ${idx === state.activeVideoIndex ? "active" : ""} ${seen ? "pill-watched" : ""}" data-vid-idx="${idx}" type="button" title="${escapeHtml(v.title || `Vídeo ${idx + 1}`)}">
+            ${seen ? "✓" : "▶"} ${idx + 1}. ${escapeHtml(v.title || `Tutorial ${idx + 1}`)}
+          </button>
+        `;
+      }).join("");
 
       elVideoPlaylistBar.querySelectorAll(".playlist-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -564,6 +1229,8 @@
       elVideoPlaylistBar.innerHTML = "";
     }
 
+    updateVideoModalWatchedUi();
+
     if (ytId) {
       elVideoIframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
     } else {
@@ -573,6 +1240,36 @@
     }
 
     elVideoModal.classList.remove("hidden");
+  }
+
+  function updateVideoModalWatchedUi() {
+    if (!elBtnToggleModalVideoWatched) return;
+    if (!isLoggedIn() || !state.activeClient || !state.activeVideoTaskId) {
+      elBtnToggleModalVideoWatched.classList.add("hidden");
+      return;
+    }
+    const found = findTaskById(state.activeVideoTaskId);
+    if (!found) return;
+    const videos = getTaskVideos(found.task);
+    const idx = state.activeVideoIndex;
+    if (!videos[idx]) return;
+    const seen = state.watchedVideos.has(videoKeyFor(found.task, videos[idx], idx));
+    elBtnToggleModalVideoWatched.classList.remove("hidden");
+    elBtnToggleModalVideoWatched.classList.toggle("is-watched", seen);
+    elBtnToggleModalVideoWatched.textContent = seen
+      ? "✓ Vídeo assistido (desmarcar)"
+      : "✓ Marcar este vídeo como assistido";
+
+    // Also refresh checkmarks on playlist pills if open
+    if (videos.length > 1 && elVideoPlaylistBar) {
+      elVideoPlaylistBar.querySelectorAll(".playlist-pill").forEach((pill) => {
+        const pIdx = Number(pill.dataset.vidIdx);
+        const pSeen = state.watchedVideos.has(videoKeyFor(found.task, videos[pIdx], pIdx));
+        pill.classList.toggle("pill-watched", pSeen);
+        const vTitle = videos[pIdx]?.title || `Tutorial ${pIdx + 1}`;
+        pill.textContent = `${pSeen ? "✓" : "▶"} ${pIdx + 1}. ${vTitle}`;
+      });
+    }
   }
 
   function closeVideoModal() {
@@ -1594,14 +2291,49 @@
   }
 
   if (elChkTreino2) {
-    elChkTreino2.addEventListener("change", (e) => {
+    elChkTreino2.addEventListener("change", async (e) => {
       state.includeTreino2 = e.target.checked;
       renderAll();
+      if (isLoggedIn() && isGpUser() && state.activeClient) {
+        try {
+          await window.JWAuth.rpc("jw_update_scope", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: state.activeClient.id,
+            p_include_treino2: state.includeTreino2
+          });
+          state.activeClient.include_treino2 = state.includeTreino2;
+        } catch (err) {
+          showToast(err.message || "Não foi possível salvar o escopo no servidor.");
+        }
+      }
       showToast(state.includeTreino2
         ? "Treinamento Essencial 2 (+ Replicação) incluído no cronograma."
         : "Treinamento Essencial 2 (+ Replicação) removido — dias recalculados.");
     });
   }
+
+  if (elBtnToggleModalVideoWatched) {
+    elBtnToggleModalVideoWatched.addEventListener("click", () => {
+      if (!state.activeVideoTaskId) return;
+      const found = findTaskById(state.activeVideoTaskId);
+      if (!found) return;
+      const videos = getTaskVideos(found.task);
+      const idx = state.activeVideoIndex;
+      if (!videos[idx]) return;
+      const seen = state.watchedVideos.has(videoKeyFor(found.task, videos[idx], idx));
+      toggleVideoWatched(state.activeVideoTaskId, idx, !seen);
+    });
+  }
+
+  if (elBtnAuthGateLogin) {
+    elBtnAuthGateLogin.addEventListener("click", () => {
+      if (window.JWAuth) window.JWAuth.openLoginModal();
+    });
+  }
+
+  window.addEventListener("jw:auth-changed", () => loadClientJourney());
+  window.addEventListener("jw:client-changed", () => loadClientJourney());
+  window.addEventListener("jw:clients-updated", () => loadClientJourney());
 
   elAuthForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1772,7 +2504,8 @@
     e.target.value = "";
   });
 
-  // Initial render & route check
+  // Initial render, journey sync & route check
   renderAll();
+  loadClientJourney();
   checkConsultantRoute();
 })();

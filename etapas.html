@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -31,7 +31,7 @@
 
       <nav class="nav-links">
         <a href="index.html" class="nav-link">Início</a>
-        <a href="etapas.html" class="nav-link nav-link-active">Etapas &amp; Atividades</a>
+        <a href="etapas.html" class="nav-link nav-link-active hidden">Etapas &amp; Atividades</a>
         <a href="dba.html" class="nav-link">DBA</a>
         <a href="arquivos.html" class="nav-link">Arquivos</a>
         <a href="links.html" class="nav-link">Links Úteis</a>
@@ -84,9 +84,27 @@
     </div>
   </section>
 
+  <!-- AUTH GATE WHEN LOGGED OUT -->
+  <section id="etapasAuthGate" class="section section-light hidden">
+    <div class="container">
+      <div class="auth-gate-card">
+        <div class="auth-gate-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Área Exclusiva da Jornada do Cliente</h2>
+        <p>Faça login com o usuário da sua empresa (ou conta de Gerente de Projetos) para acessar as etapas, marcar vídeos assistidos, registrar comentários e acompanhar a evolução em tempo real da sua implantação WinThor.</p>
+        <button type="button" id="btnAuthGateLogin" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">
+          Fazer Login na Jornada
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- INTERACTIVE PHASES & TASKS EXPLORER -->
   <section id="fases-projeto" class="section section-light">
     <div class="container">
+      <!-- CLIENT JOURNEY EVOLUTION DASHBOARD -->
+      <div id="journeyDashboardMount"></div>
       <!-- GLOBAL SEARCH & MULTI-SELECT FILTERS -->
       <div class="toolbar-card">
         <div class="search-box">
@@ -6109,10 +6127,15 @@ renderFlow();
         <iframe id="videoIframe" src="" title="Tutorial YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="modal-footer">
-        <p id="videoModalDesc" class="modal-desc"></p>
-        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-youtube-ext">
-          Abrir no YouTube ↗
-        </a>
+        <div class="video-modal-footer-left">
+          <p id="videoModalDesc" class="modal-desc"></p>
+        </div>
+        <div class="video-modal-footer-actions">
+          <button id="btnToggleModalVideoWatched" type="button" class="btn-mark-watched hidden"></button>
+          <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-youtube-ext">
+            Abrir no YouTube ↗
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -6176,7 +6199,8 @@ renderFlow();
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/cronograma.js?v=13"></script>
-  <script src="app.js?v=19"></script>
+  <script src="data/cronograma.js?v=14"></script>
+  <script src="auth.js?v=1"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

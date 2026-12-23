@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- TOP NAVBAR (TOTVS.COM INSPIRED) -->
@@ -32,7 +32,7 @@
 
       <nav class="nav-links">
         <a href="index.html" id="btnNavHome" class="nav-link nav-link-active">Início</a>
-        <a href="etapas.html" class="nav-link">Etapas &amp; Atividades</a>
+        <a href="etapas.html" class="nav-link hidden">Etapas &amp; Atividades</a>
         <a href="dba.html" class="nav-link">DBA</a>
         <a href="arquivos.html" class="nav-link">Arquivos</a>
         <a href="links.html" class="nav-link">Links Úteis</a>
@@ -128,6 +128,9 @@
   <!-- INTERACTIVE GANTT TIMELINE SECTION -->
   <section id="cronograma-grafico" class="section section-light">
     <div class="container">
+      <!-- CLIENT JOURNEY EVOLUTION DASHBOARD (VISIBLE WHEN LOGGED IN) -->
+      <div id="journeyDashboardMount"></div>
+
       <!-- METODOLOGIA MIT DIGITAL (PÁGINA 8) -->
       <div class="mit-digital-card" style="margin-bottom: 32px;">
         <img src="assets/mit-digital-metodologia.png" alt="MIT Digital — Metodologia de Projetos TOTVS" class="mit-digital-img" />
@@ -296,7 +299,8 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/cronograma.js?v=13"></script>
-  <script src="app.js?v=19"></script>
+  <script src="data/cronograma.js?v=14"></script>
+  <script src="auth.js?v=1"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
