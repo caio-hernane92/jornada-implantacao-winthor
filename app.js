@@ -325,12 +325,10 @@
               <strong>Nenhum cliente selecionado</strong>
               <p>Cadastre ou selecione um cliente no Painel do GP para acompanhar e homologar a jornada de implantação.</p>
             </div>
-            ${isGp ? `<button type="button" id="btnDashOpenGp" class="btn-primary-sm">Abrir Painel de Clientes (GP)</button>` : ""}
+            ${isGp ? `<a href="clientes.html" class="btn-primary-sm" style="text-decoration:none;">Ir para Gestão de Clientes (GP)</a>` : ""}
           </div>
         </div>
       `;
-      const btn = document.getElementById("btnDashOpenGp");
-      if (btn) btn.addEventListener("click", () => window.JWAuth.openGpPanelModal());
       return;
     }
 
@@ -354,7 +352,7 @@
                     </option>
                   `).join("")}
                 </select>
-                <button type="button" id="btnQuickManageClients" class="btn-gp-inline">+ Gerenciar Clientes</button>
+                <a href="clientes.html" class="btn-gp-inline" style="text-decoration:none;">Gestão de Clientes &amp; Usuários</a>
               ` : `
                 <h3 class="journey-company-name">${escapeHtml(client.company_name)}</h3>
                 ${client.project_code ? `<span class="gp-code-pill">${escapeHtml(client.project_code)}</span>` : ""}
@@ -404,10 +402,6 @@
       sel.addEventListener("change", (e) => {
         window.JWAuth.setSelectedClientId(e.target.value);
       });
-    }
-    const btnManage = document.getElementById("btnQuickManageClients");
-    if (btnManage) {
-      btnManage.addEventListener("click", () => window.JWAuth.openGpPanelModal());
     }
   }
 

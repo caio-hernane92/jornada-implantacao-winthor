@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Clientes &amp; Usuários (GP) | TOTVS Linha WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="totvs-logo" aria-label="TOTVS">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS" class="totvs-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="winthor-badge">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-icon" />
+          <div class="winthor-text">
+            <span class="winthor-line">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="etapas.html" class="nav-link hidden">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link">DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="contatos.html" class="nav-link">Contatos</a>
+        <a href="clientes.html" class="nav-link nav-link-active hidden" data-gp-only="true">Gestão de Clientes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-compact">
+    <div class="hero-glow hero-glow-cyan"></div>
+    <div class="hero-glow hero-glow-purple"></div>
+    <div class="container">
+      <h1 class="hero-title">
+        Gestão de Clientes &amp; <span class="text-gradient">Usuários</span>
+      </h1>
+      <p class="hero-desc">
+        Área exclusiva do <strong>Gerente de Projetos (GP)</strong> para cadastrar empresas em implantação, configurar escopo de treinamentos, gerenciar múltiplos usuários por cliente, redefinir senhas e acompanhar o progresso da carteira.
+      </p>
+      <div class="hero-cta-row" id="gpHeroActions">
+        <button type="button" id="btnHeroNewClient" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">
+          + Cadastrar Novo Cliente
+        </button>
+        <button type="button" id="btnHeroChangeGpPass" class="btn-outline" style="background:transparent;cursor:pointer;font-family:inherit;">
+          Alterar Minha Senha (GP)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS GATE FOR NON-GP -->
+  <section id="gpOnlyGate" class="section section-light hidden">
+    <div class="container">
+      <div class="auth-gate-card">
+        <div class="auth-gate-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Acesso Exclusivo do Gerente de Projetos (GP)</h2>
+        <p>Esta página de administração de clientes e usuários é restrita ao Gerente de Projetos TOTVS. Faça login com sua conta de GP para gerenciar os cadastros.</p>
+        <button type="button" id="btnGpGateLogin" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">
+          Entrar como GP
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GP MANAGEMENT MAIN CONTENT -->
+  <section id="gpAdminSection" class="section section-light hidden">
+    <div class="container">
+      <!-- KPI SUMMARY CARDS -->
+      <div class="gp-admin-kpis">
+        <div class="gp-kpi-box">
+          <span class="gp-kpi-val" id="kpiGpTotalClients">0</span>
+          <span class="gp-kpi-lbl">Clientes Cadastrados</span>
+        </div>
+        <div class="gp-kpi-box">
+          <span class="gp-kpi-val" id="kpiGpActiveClients">0</span>
+          <span class="gp-kpi-lbl">Projetos Ativos</span>
+        </div>
+        <div class="gp-kpi-box">
+          <span class="gp-kpi-val" id="kpiGpTotalUsers">0</span>
+          <span class="gp-kpi-lbl">Usuários de Clientes</span>
+        </div>
+        <div class="gp-kpi-box">
+          <span class="gp-kpi-val" id="kpiGpVideosDone">0</span>
+          <span class="gp-kpi-lbl">Vídeos Vistos na Carteira</span>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTERS TOOLBAR -->
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="gpSearchInput" type="text" placeholder="Buscar cliente por empresa, código, e-mail, contato ou login de usuário..." />
+          <button id="btnClearGpSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar">&times;</button>
+        </div>
+        <div class="filter-group" id="gpStatusFilters">
+          <button class="filter-chip active" data-status="ALL" type="button">Todos</button>
+          <button class="filter-chip" data-status="ACTIVE" type="button">Ativos</button>
+          <button class="filter-chip" data-status="INACTIVE" type="button">Inativos</button>
+          <button type="button" id="btnToolbarNewClient" class="btn-primary-sm">+ Novo Cliente</button>
+        </div>
+      </div>
+
+      <!-- CLIENTS DIRECTORY -->
+      <div id="gpClientsDirectory" class="gp-directory-grid">
+        <div class="empty-state">Carregando clientes...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS" class="footer-logo-img" />
+      </div>
+      <div class="footer-center">
+        Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Totvs Oeste</strong></a>
+      </div>
+      <div class="footer-note">
+        Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Caio Hernane Costa Lima</strong></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: CREATE / EDIT CLIENT COMPANY -->
+  <div id="clientEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clientEditorTitle">
+    <div class="modal-card modal-edit" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Cadastro de Empresa / Projeto</span>
+          <h3 id="clientEditorTitle" class="modal-title">Novo Cliente</h3>
+        </div>
+        <button id="btnCloseClientEditor" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="clientEditorForm" class="edit-form">
+        <input type="hidden" id="ceClientId" value="" />
+        <div class="gp-form-grid">
+          <div>
+            <label class="form-label" for="ceCompanyName">Nome da Empresa / Cliente *</label>
+            <input id="ceCompanyName" type="text" class="form-input form-input-sm" placeholder="Ex: Distribuidora Alvorada Ltda" required />
+          </div>
+          <div>
+            <label class="form-label" for="ceEmail">E-mail Principal do Cliente *</label>
+            <input id="ceEmail" type="email" class="form-input form-input-sm" placeholder="Ex: ti@alvorada.com.br" required />
+          </div>
+          <div>
+            <label class="form-label" for="ceContactName">Ponto Focal / Responsável</label>
+            <input id="ceContactName" type="text" class="form-input form-input-sm" placeholder="Ex: Carlos Mendes" />
+          </div>
+          <div>
+            <label class="form-label" for="ceProjectCode">Código do Projeto / Proposta</label>
+            <input id="ceProjectCode" type="text" class="form-input form-input-sm" placeholder="Ex: PRJ-2027-018" />
+          </div>
+          <div>
+            <label class="form-label" for="ceStartDate">Data de Início do Projeto</label>
+            <input id="ceStartDate" type="date" class="form-input form-input-sm" />
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+            <label class="gp-check-label">
+              <input id="ceActive" type="checkbox" checked />
+              <span>Projeto / Cliente <strong>Ativo</strong></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="gp-form-checks" style="margin-top:14px;">
+          <label class="gp-check-label">
+            <input id="ceIncludeTreino2" type="checkbox" checked />
+            <span>Incluir <strong>Treinamento Essencial 2 (+ Replicação · 65 dias)</strong> no escopo deste cliente</span>
+          </label>
+        </div>
+
+        <!-- OPTIONAL INITIAL USER ON NEW CLIENT CREATION -->
+        <div id="ceInitialUserSection" class="ce-init-user-box">
+          <div class="ce-init-user-title">Primeiro Usuário de Acesso (opcional — você pode cadastrar vários usuários depois)</div>
+          <div class="gp-form-grid">
+            <div>
+              <label class="form-label" for="ceInitUsername">Login do 1º Usuário</label>
+              <input id="ceInitUsername" type="text" class="form-input form-input-sm" placeholder="Ex: carlos.alvorada" />
+            </div>
+            <div>
+              <label class="form-label" for="ceInitPassword">Senha Inicial</label>
+              <input id="ceInitPassword" type="text" class="form-input form-input-sm" placeholder="Ex: Alvorada@2027" />
+            </div>
+          </div>
+        </div>
+
+        <p id="ceFormError" class="auth-error hidden"></p>
+
+        <div class="edit-form-actions" style="margin-top:18px;">
+          <button type="button" id="btnCancelClientEditor" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnSubmitClientEditor" class="btn-primary-sm">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CREATE / EDIT USER FOR A CLIENT (SUPPORTS MULTIPLE USERS PER CLIENT) -->
+  <div id="userEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userEditorTitle">
+    <div class="modal-card modal-edit" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <span id="userEditorBadge" class="modal-routine-badge">Gestão de Usuários do Cliente</span>
+          <h3 id="userEditorTitle" class="modal-title">Novo Usuário</h3>
+        </div>
+        <button id="btnCloseUserEditor" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="userEditorForm" class="edit-form">
+        <input type="hidden" id="ueUserId" value="" />
+        <input type="hidden" id="ueClientId" value="" />
+
+        <label class="form-label" for="ueContactName">Nome Completo do Usuário *</label>
+        <input id="ueContactName" type="text" class="form-input form-input-sm" placeholder="Ex: Maria Fernanda (Fiscal)" required />
+
+        <label class="form-label" for="ueEmail" style="margin-top:10px;">E-mail do Usuário *</label>
+        <input id="ueEmail" type="email" class="form-input form-input-sm" placeholder="Ex: maria.fiscal@empresa.com.br" required />
+
+        <label class="form-label" for="ueUsername" style="margin-top:10px;">Login de Acesso *</label>
+        <input id="ueUsername" type="text" class="form-input form-input-sm" placeholder="Ex: maria.alvorada" required />
+
+        <label class="form-label" for="uePassword" style="margin-top:10px;">Senha <span id="uePassHint">(obrigatória)</span></label>
+        <input id="uePassword" type="text" class="form-input form-input-sm" placeholder="Defina a senha de acesso" />
+
+        <div class="gp-form-checks" style="margin-top:12px;">
+          <label class="gp-check-label">
+            <input id="ueActive" type="checkbox" checked />
+            <span>Usuário com <strong>Acesso Ativo</strong></span>
+          </label>
+        </div>
+
+        <p id="ueFormError" class="auth-error hidden"></p>
+
+        <div class="edit-form-actions" style="margin-top:18px;">
+          <button type="button" id="btnCancelUserEditor" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnSubmitUserEditor" class="btn-primary-sm">Salvar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: QUICK PASSWORD CHANGE (FOR ANY CLIENT USER OR GP OWN ACCOUNT) -->
+  <div id="passEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passEditorTitle">
+    <div class="modal-card modal-edit" style="max-width: 440px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Segurança · Redefinição de Senha</span>
+          <h3 id="passEditorTitle" class="modal-title">Alterar Senha</h3>
+        </div>
+        <button id="btnClosePassEditor" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="passEditorForm" class="edit-form">
+        <input type="hidden" id="peUserId" value="" />
+        <p id="peUserLabel" style="margin:0 0 12px;font-size:13.5px;color:#334155;"></p>
+
+        <label class="form-label" for="peNewPassword">Nova Senha *</label>
+        <input id="peNewPassword" type="text" class="form-input" placeholder="Digite a nova senha (mín. 4 caracteres)" required minlength="4" />
+
+        <p id="peFormError" class="auth-error hidden"></p>
+
+        <div class="edit-form-actions" style="margin-top:18px;">
+          <button type="button" id="btnCancelPassEditor" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnSubmitPassEditor" class="btn-primary-sm">Atualizar Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="auth.js?v=2"></script>
+  <script>
+    (() => {
+      let clients = [];
+      let statusFilter = "ALL";
+
+      const elGate = document.getElementById("gpOnlyGate");
+      const elAdminSec = document.getElementById("gpAdminSection");
+      const elHeroActions = document.getElementById("gpHeroActions");
+      const elDirectory = document.getElementById("gpClientsDirectory");
+      const elSearch = document.getElementById("gpSearchInput");
+      const elBtnClearSearch = document.getElementById("btnClearGpSearch");
+      const elToast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.add("hidden"), 3400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncAccessView() {
+        const isGp = window.JWAuth && window.JWAuth.isGp();
+        elGate.classList.toggle("hidden", isGp);
+        elAdminSec.classList.toggle("hidden", !isGp);
+        elHeroActions.classList.toggle("hidden", !isGp);
+        if (isGp) {
+          loadClients();
+        }
+      }
+
+      async function loadClients() {
+        elDirectory.innerHTML = `<div class="empty-state">Carregando clientes e usuários...</div>`;
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_list_clients", {
+            p_token: window.JWAuth.getToken()
+          });
+          clients = Array.isArray(res) ? res : [];
+          updateKpis();
+          renderDirectory();
+        } catch (err) {
+          elDirectory.innerHTML = `<div class="empty-state">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function updateKpis() {
+        const totalClients = clients.length;
+        const activeClients = clients.filter((c) => c.active !== false).length;
+        const totalUsers = clients.reduce((acc, c) => acc + (Array.isArray(c.users) ? c.users.length : 0), 0);
+        const totalVideos = clients.reduce((acc, c) => acc + Number(c.videos_done || 0), 0);
+
+        document.getElementById("kpiGpTotalClients").textContent = totalClients;
+        document.getElementById("kpiGpActiveClients").textContent = activeClients;
+        document.getElementById("kpiGpTotalUsers").textContent = totalUsers;
+        document.getElementById("kpiGpVideosDone").textContent = totalVideos;
+      }
+
+      function renderDirectory() {
+        const q = (elSearch.value || "").trim().toLowerCase();
+        const selectedClientId = window.JWAuth.getSelectedClientId();
+
+        const filtered = clients.filter((c) => {
+          if (statusFilter === "ACTIVE" && c.active === false) return false;
+          if (statusFilter === "INACTIVE" && c.active !== false) return false;
+          if (!q) return true;
+          const usersBlob = (c.users || []).map((u) => `${u.username} ${u.email} ${u.contact_name}`).join(" ");
+          const hay = `${c.company_name} ${c.project_code} ${c.email} ${c.contact_name} ${usersBlob}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          elDirectory.innerHTML = `
+            <div class="empty-state">
+              Nenhum cliente encontrado. Clique em <strong>"+ Novo Cliente"</strong> para cadastrar.
+            </div>
+          `;
+          return;
+        }
+
+        elDirectory.innerHTML = filtered.map((c) => {
+          const users = Array.isArray(c.users) ? c.users : [];
+          const totalPhases = c.include_treino2 ? 13 : 11;
+          const startDateStr = c.start_date
+            ? new Date(c.start_date + "T12:00:00").toLocaleDateString("pt-BR")
+            : "—";
+          const isCurrent = c.id === selectedClientId;
+
+          return `
+            <article class="gp-company-card ${isCurrent ? "is-active-journey" : ""} ${c.active === false ? "is-company-inactive" : ""}">
+              <div class="gp-company-header">
+                <div class="gp-company-info">
+                  <div class="gp-company-title-line">
+                    <h2>${escapeHtml(c.company_name)}</h2>
+                    ${c.project_code ? `<span class="gp-code-pill">${escapeHtml(c.project_code)}</span>` : ""}
+                    <span class="gp-scope-pill">${c.include_treino2 ? "Essencial 1 + Essencial 2" : "Apenas Essencial 1"}</span>
+                    <span class="gp-status-pill ${c.active !== false ? "st-active" : "st-inactive"}">
+                      ${c.active !== false ? "● Ativo" : "○ Inativo"}
+                    </span>
+                  </div>
+
+                  <div class="gp-company-details">
+                    <span><strong>E-mail:</strong> ${c.email ? `<a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>` : "<em>Não informado</em>"}</span>
+                    <span>·</span>
+                    <span><strong>Ponto Focal:</strong> ${escapeHtml(c.contact_name || "—")}</span>
+                    <span>·</span>
+                    <span><strong>Início:</strong> ${startDateStr}</span>
+                  </div>
+
+                  <div class="gp-company-progress-strip">
+                    <span><strong>${c.phases_done || 0}/${totalPhases}</strong> etapas homologadas</span>
+                    <span><strong>${c.tasks_done || 0}</strong> atividades marcadas</span>
+                    <span><strong>${c.videos_done || 0}</strong> vídeos assistidos</span>
+                    <span><strong>${c.comments_count || 0}</strong> comentários</span>
+                  </div>
+                </div>
+
+                <div class="gp-company-actions">
+                  <button type="button" class="btn-primary-sm" data-open-journey="${c.id}">
+                    Abrir Jornada →
+                  </button>
+                  <button type="button" class="btn-secondary-light" data-edit-company="${c.id}">
+                    Editar Cliente
+                  </button>
+                  <button type="button" class="btn-remove-item" data-delete-company="${c.id}">
+                    Excluir Cliente
+                  </button>
+                </div>
+              </div>
+
+              <!-- USERS TABLE FOR THIS CLIENT -->
+              <div class="gp-users-section">
+                <div class="gp-users-header">
+                  <div>
+                    <strong>Usuários de Acesso deste Cliente (${users.length})</strong>
+                    <small>Todos os usuários abaixo acessam e compartilham a jornada da empresa ${escapeHtml(c.company_name)}.</small>
+                  </div>
+                  <button type="button" class="btn-add-user" data-add-user="${c.id}">
+                    + Adicionar Usuário
+                  </button>
+                </div>
+
+                ${users.length === 0 ? `
+                  <div class="gp-users-empty">
+                    Nenhum usuário vinculado ainda. Clique em <strong>"+ Adicionar Usuário"</strong> para liberar o acesso deste cliente.
+                  </div>
+                ` : `
+                  <div class="gp-users-table-wrap">
+                    <table class="gp-users-table">
+                      <thead>
+                        <tr>
+                          <th>Nome do Usuário</th>
+                          <th>E-mail</th>
+                          <th>Login de Acesso</th>
+                          <th>Status</th>
+                          <th style="text-align:right;">Ações do Usuário</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${users.map((u) => `
+                          <tr>
+                            <td><strong>${escapeHtml(u.contact_name || u.username)}</strong></td>
+                            <td>${u.email ? `<a href="mailto:${escapeHtml(u.email)}">${escapeHtml(u.email)}</a>` : "—"}</td>
+                            <td><code>${escapeHtml(u.username)}</code></td>
+                            <td>
+                              <span class="gp-status-pill ${u.active !== false ? "st-active" : "st-inactive"}">
+                                ${u.active !== false ? "Ativo" : "Bloqueado"}
+                              </span>
+                            </td>
+                            <td class="gp-user-row-actions">
+                              <button type="button" class="btn-user-act" data-pass-user="${u.id}" data-pass-label="${escapeHtml(u.contact_name || u.username)} (${escapeHtml(c.company_name)})">
+                                Alterar Senha
+                              </button>
+                              <button type="button" class="btn-user-act" data-edit-user="${u.id}" data-client-id="${c.id}">
+                                Editar
+                              </button>
+                              <button type="button" class="btn-user-act act-danger" data-delete-user="${u.id}" data-user-name="${escapeHtml(u.username)}">
+                                Excluir
+                              </button>
+                            </td>
+                          </tr>
+                        `).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        bindDirectoryActions();
+      }
+
+      function bindDirectoryActions() {
+        elDirectory.querySelectorAll("[data-open-journey]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.JWAuth.setSelectedClientId(btn.dataset.openJourney);
+            window.location.href = "etapas.html";
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-edit-company]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = clients.find((x) => x.id === btn.dataset.editCompany);
+            if (c) openClientModal(c);
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-delete-company]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const c = clients.find((x) => x.id === btn.dataset.deleteCompany);
+            if (!c) return;
+            if (!window.confirm(`Deseja realmente EXCLUIR o cliente "${c.company_name}", todos os seus usuários e o histórico de progresso?`)) return;
+            try {
+              await window.JWAuth.rpc("jw_gp_delete_client", {
+                p_token: window.JWAuth.getToken(),
+                p_client_id: c.id
+              });
+              if (window.JWAuth.getSelectedClientId() === c.id) {
+                window.JWAuth.setSelectedClientId(null);
+              }
+              showToast(`Cliente "${c.company_name}" excluído.`);
+              await loadClients();
+            } catch (err) {
+              showToast(err.message || "Erro ao excluir cliente.");
+            }
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-add-user]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = clients.find((x) => x.id === btn.dataset.addUser);
+            if (c) openUserModal(c, null);
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-edit-user]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = clients.find((x) => x.id === btn.dataset.clientId);
+            if (!c) return;
+            const u = (c.users || []).find((x) => x.id === btn.dataset.editUser);
+            if (u) openUserModal(c, u);
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-pass-user]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openPassModal(btn.dataset.passUser, `Usuário: ${btn.dataset.passLabel}`);
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-delete-user]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const uname = btn.dataset.userName;
+            if (!window.confirm(`Deseja excluir o usuário "${uname}"?`)) return;
+            try {
+              await window.JWAuth.rpc("jw_gp_delete_user", {
+                p_token: window.JWAuth.getToken(),
+                p_user_id: btn.dataset.deleteUser
+              });
+              showToast(`Usuário "${uname}" excluído.`);
+              await loadClients();
+            } catch (err) {
+              showToast(err.message || "Erro ao excluir usuário.");
+            }
+          });
+        });
+      }
+
+      // =========================================================
+      // CLIENT MODAL (CREATE / EDIT)
+      // =========================================================
+      const clientModal = document.getElementById("clientEditorModal");
+      function openClientModal(client = null) {
+        document.getElementById("ceFormError").classList.add("hidden");
+        const initBox = document.getElementById("ceInitialUserSection");
+        if (!client) {
+          document.getElementById("clientEditorTitle").textContent = "Cadastrar Novo Cliente";
+          document.getElementById("ceClientId").value = "";
+          document.getElementById("ceCompanyName").value = "";
+          document.getElementById("ceEmail").value = "";
+          document.getElementById("ceContactName").value = "";
+          document.getElementById("ceProjectCode").value = "";
+          document.getElementById("ceStartDate").value = new Date().toISOString().slice(0, 10);
+          document.getElementById("ceIncludeTreino2").checked = true;
+          document.getElementById("ceActive").checked = true;
+          document.getElementById("ceInitUsername").value = "";
+          document.getElementById("ceInitPassword").value = "";
+          initBox.classList.remove("hidden");
+        } else {
+          document.getElementById("clientEditorTitle").textContent = `Editar Cliente — ${client.company_name}`;
+          document.getElementById("ceClientId").value = client.id;
+          document.getElementById("ceCompanyName").value = client.company_name || "";
+          document.getElementById("ceEmail").value = client.email || "";
+          document.getElementById("ceContactName").value = client.contact_name || "";
+          document.getElementById("ceProjectCode").value = client.project_code || "";
+          document.getElementById("ceStartDate").value = (client.start_date || "").slice(0, 10);
+          document.getElementById("ceIncludeTreino2").checked = Boolean(client.include_treino2);
+          document.getElementById("ceActive").checked = client.active !== false;
+          document.getElementById("ceInitUsername").value = "";
+          document.getElementById("ceInitPassword").value = "";
+          initBox.classList.add("hidden");
+        }
+        clientModal.classList.remove("hidden");
+        setTimeout(() => document.getElementById("ceCompanyName").focus(), 50);
+      }
+
+      function closeClientModal() {
+        clientModal.classList.add("hidden");
+      }
+
+      document.getElementById("btnCloseClientEditor").addEventListener("click", closeClientModal);
+      document.getElementById("btnCancelClientEditor").addEventListener("click", closeClientModal);
+      clientModal.addEventListener("click", (e) => { if (e.target === clientModal) closeClientModal(); });
+
+      document.getElementById("clientEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("ceFormError");
+        const btn = document.getElementById("btnSubmitClientEditor");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+
+        try {
+          const cid = document.getElementById("ceClientId").value || null;
+          const saved = await window.JWAuth.rpc("jw_gp_save_client", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: cid,
+            p_company_name: document.getElementById("ceCompanyName").value.trim(),
+            p_email: document.getElementById("ceEmail").value.trim(),
+            p_contact_name: document.getElementById("ceContactName").value.trim(),
+            p_project_code: document.getElementById("ceProjectCode").value.trim(),
+            p_include_treino2: document.getElementById("ceIncludeTreino2").checked,
+            p_start_date: document.getElementById("ceStartDate").value || null,
+            p_active: document.getElementById("ceActive").checked,
+            p_init_username: cid ? "" : document.getElementById("ceInitUsername").value.trim(),
+            p_init_password: cid ? "" : document.getElementById("ceInitPassword").value
+          });
+          if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
+            window.JWAuth.setSelectedClientId(saved.id);
+          }
+          closeClientModal();
+          showToast(cid ? "Dados do cliente atualizados!" : "Novo cliente cadastrado com sucesso!");
+          await loadClients();
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao salvar cliente.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Salvar Cliente";
+        }
+      });
+
+      // =========================================================
+      // USER MODAL (CREATE / EDIT MULTIPLE USERS PER CLIENT)
+      // =========================================================
+      const userModal = document.getElementById("userEditorModal");
+      function openUserModal(client, user = null) {
+        document.getElementById("ueFormError").classList.add("hidden");
+        document.getElementById("ueClientId").value = client.id;
+        document.getElementById("userEditorBadge").textContent = `Cliente: ${client.company_name}`;
+
+        if (!user) {
+          document.getElementById("userEditorTitle").textContent = "Cadastrar Novo Usuário";
+          document.getElementById("ueUserId").value = "";
+          document.getElementById("ueContactName").value = "";
+          document.getElementById("ueEmail").value = client.email || "";
+          document.getElementById("ueUsername").value = "";
+          document.getElementById("uePassword").value = "";
+          document.getElementById("uePassHint").textContent = "(obrigatória)";
+          document.getElementById("ueActive").checked = true;
+        } else {
+          document.getElementById("userEditorTitle").textContent = `Editar Usuário — ${user.username}`;
+          document.getElementById("ueUserId").value = user.id;
+          document.getElementById("ueContactName").value = user.contact_name || "";
+          document.getElementById("ueEmail").value = user.email || "";
+          document.getElementById("ueUsername").value = user.username || "";
+          document.getElementById("uePassword").value = "";
+          document.getElementById("uePassHint").textContent = "(deixe em branco para manter a atual)";
+          document.getElementById("ueActive").checked = user.active !== false;
+        }
+        userModal.classList.remove("hidden");
+        setTimeout(() => document.getElementById("ueContactName").focus(), 50);
+      }
+
+      function closeUserModal() {
+        userModal.classList.add("hidden");
+      }
+
+      document.getElementById("btnCloseUserEditor").addEventListener("click", closeUserModal);
+      document.getElementById("btnCancelUserEditor").addEventListener("click", closeUserModal);
+      userModal.addEventListener("click", (e) => { if (e.target === userModal) closeUserModal(); });
+
+      document.getElementById("userEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("ueFormError");
+        const btn = document.getElementById("btnSubmitUserEditor");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+
+        try {
+          const uid = document.getElementById("ueUserId").value || null;
+          await window.JWAuth.rpc("jw_gp_save_user", {
+            p_token: window.JWAuth.getToken(),
+            p_user_id: uid,
+            p_client_id: document.getElementById("ueClientId").value,
+            p_contact_name: document.getElementById("ueContactName").value.trim(),
+            p_email: document.getElementById("ueEmail").value.trim(),
+            p_username: document.getElementById("ueUsername").value.trim(),
+            p_password: document.getElementById("uePassword").value,
+            p_active: document.getElementById("ueActive").checked
+          });
+          closeUserModal();
+          showToast(uid ? "Usuário atualizado com sucesso!" : "Novo usuário adicionado ao cliente!");
+          await loadClients();
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao salvar usuário.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Salvar Usuário";
+        }
+      });
+
+      // =========================================================
+      // QUICK PASSWORD MODAL
+      // =========================================================
+      const passModal = document.getElementById("passEditorModal");
+      function openPassModal(userId, labelText) {
+        document.getElementById("peFormError").classList.add("hidden");
+        document.getElementById("peUserId").value = userId || "";
+        document.getElementById("peUserLabel").textContent = labelText;
+        document.getElementById("peNewPassword").value = "";
+        passModal.classList.remove("hidden");
+        setTimeout(() => document.getElementById("peNewPassword").focus(), 50);
+      }
+
+      function closePassModal() {
+        passModal.classList.add("hidden");
+      }
+
+      document.getElementById("btnClosePassEditor").addEventListener("click", closePassModal);
+      document.getElementById("btnCancelPassEditor").addEventListener("click", closePassModal);
+      passModal.addEventListener("click", (e) => { if (e.target === passModal) closePassModal(); });
+
+      document.getElementById("passEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("peFormError");
+        const btn = document.getElementById("btnSubmitPassEditor");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Atualizando...";
+
+        try {
+          const uid = document.getElementById("peUserId").value || null;
+          await window.JWAuth.rpc("jw_change_password", {
+            p_token: window.JWAuth.getToken(),
+            p_target_user_id: uid,
+            p_new_password: document.getElementById("peNewPassword").value
+          });
+          closePassModal();
+          showToast("Senha alterada com sucesso!");
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao alterar senha.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Atualizar Senha";
+        }
+      });
+
+      // Top buttons & filters
+      document.getElementById("btnHeroNewClient").addEventListener("click", () => openClientModal(null));
+      document.getElementById("btnToolbarNewClient").addEventListener("click", () => openClientModal(null));
+      document.getElementById("btnHeroChangeGpPass").addEventListener("click", () => {
+        const acc = window.JWAuth.getAccount();
+        openPassModal(acc ? acc.id : null, `Sua conta de GP (${acc ? acc.username : "GP"})`);
+      });
+      document.getElementById("btnGpGateLogin").addEventListener("click", () => {
+        window.JWAuth.openLoginModal(null, "Entre com sua conta de Gerente de Projetos (GP) para gerenciar clientes e usuários.");
+      });
+
+      elSearch.addEventListener("input", () => {
+        elBtnClearSearch.classList.toggle("hidden", !elSearch.value);
+        renderDirectory();
+      });
+      elBtnClearSearch.addEventListener("click", () => {
+        elSearch.value = "";
+        elBtnClearSearch.classList.add("hidden");
+        renderDirectory();
+      });
+
+      document.querySelectorAll("#gpStatusFilters .filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          statusFilter = chip.dataset.status;
+          document.querySelectorAll("#gpStatusFilters .filter-chip").forEach((c) => {
+            c.classList.toggle("active", c.dataset.status === statusFilter);
+          });
+          renderDirectory();
+        });
+      });
+
+      window.addEventListener("jw:auth-changed", syncAccessView);
+      syncAccessView();
+    })();
+  </script>
+</body>
+</html>
