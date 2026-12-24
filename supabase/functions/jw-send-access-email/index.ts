@@ -143,7 +143,7 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
   );
   const waBtnHtml = waNumber
     ? `<div style="margin-top:12px;">
-         <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;">Falar no WhatsApp · ${esc(p.actor_phone)}</a>
+         <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;">Falar no WhatsApp</a>
        </div>`
     : "";
 
