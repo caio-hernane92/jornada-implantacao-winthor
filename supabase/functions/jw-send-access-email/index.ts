@@ -2,15 +2,18 @@
 // Edge Function: sends the access e-mail (login + password) to a newly registered
 // user (client or GP) or after a password reset done by the GP.
 //
-// Required secret:  RESEND_API_KEY
-// Optional secrets: RESEND_FROM  (e.g. "Jornada WinThor <acesso@seudominio.com.br>")
-//                   JW_SITE_URL  (defaults to the Vercel production URL)
+// Required secrets: GMAIL_USER         (e.g. "jornadawinthor@gmail.com")
+//                   GMAIL_APP_PASSWORD (16-char Google App Password)
+// Optional secrets: GMAIL_FROM_NAME    (defaults to "Jornada WinThor - TOTVS Oeste")
+//                   JW_SITE_URL        (defaults to the Vercel production URL)
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const SITE_URL = (Deno.env.get("JW_SITE_URL") || "https://jornada-implantacao-winthor.vercel.app").replace(/\/+$/, "");
-const FROM = Deno.env.get("RESEND_FROM") || "Jornada WinThor - TOTVS Oeste <onboarding@resend.dev>";
-const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") || "";
+const GMAIL_USER = (Deno.env.get("GMAIL_USER") || "").trim();
+const GMAIL_APP_PASSWORD = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(/\s+/g, "");
+const GMAIL_FROM_NAME = (Deno.env.get("GMAIL_FROM_NAME") || "Jornada WinThor - TOTVS Oeste").trim();
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -302,38 +305,38 @@ Deno.serve(async (req) => {
     return json({ ok: false, skipped: true, error: "Usuário sem e-mail cadastrado." });
   }
 
-  if (!RESEND_API_KEY) {
-    await log("failed", p.email, "RESEND_API_KEY não configurada.");
-    return json({ ok: false, error: "Envio de e-mail ainda não configurado (RESEND_API_KEY)." }, 500);
+  if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
+    await log("failed", p.email, "GMAIL_USER ou GMAIL_APP_PASSWORD não configurados.");
+    return json({ ok: false, error: "Envio de e-mail ainda não configurado (GMAIL_USER / GMAIL_APP_PASSWORD)." }, 500);
   }
 
   const { subject, html, text } = buildEmail(p, password, kind);
 
-  const resendRes = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: FROM,
-      to: [p.email],
-      reply_to: p.actor_email || undefined,
+  try {
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: GMAIL_USER,
+        pass: GMAIL_APP_PASSWORD,
+      },
+    });
+
+    const info = await transporter.sendMail({
+      from: `"${GMAIL_FROM_NAME}" <${GMAIL_USER}>`,
+      to: p.email,
+      replyTo: p.actor_email || GMAIL_USER,
       subject,
       html,
       text,
-      tags: [{ name: "kind", value: kind }],
-    }),
-  });
+    });
 
-  const resendBody = await resendRes.json().catch(() => ({}));
-
-  if (!resendRes.ok) {
-    const msg = (resendBody as { message?: string }).message || `Falha no envio (HTTP ${resendRes.status}).`;
+    await log("sent", p.email, String(info.messageId || ""));
+    return json({ ok: true, recipient: p.email, id: info.messageId || null });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Falha ao enviar e-mail via Gmail SMTP.";
     await log("failed", p.email, msg);
     return json({ ok: false, error: msg, recipient: p.email }, 502);
   }
-
-  await log("sent", p.email, String((resendBody as { id?: string }).id || ""));
-  return json({ ok: true, recipient: p.email, id: (resendBody as { id?: string }).id || null });
 });
