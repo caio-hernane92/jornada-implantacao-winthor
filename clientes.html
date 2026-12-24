@@ -242,7 +242,7 @@
 
         <!-- OPTIONAL INITIAL USER ON NEW CLIENT CREATION -->
         <div id="ceInitialUserSection" class="ce-init-user-box">
-          <div class="ce-init-user-title">Primeiro Usuário de Acesso (opcional — você pode cadastrar vários usuários depois)</div>
+          <div class="ce-init-user-title">Primeiro Usuário de Acesso (opcional — os dados serão enviados automaticamente por e-mail)</div>
           <div class="gp-form-grid">
             <div>
               <label class="form-label" for="ceInitUsername">Login do 1º Usuário</label>
@@ -299,6 +299,7 @@
         </div>
 
         <p id="ueFormError" class="auth-error hidden"></p>
+        <p style="margin:10px 0 0;font-size:12px;color:#0369A1;">Ao cadastrar ou definir uma nova senha, o e-mail de acesso será disparado automaticamente para o endereço acima.</p>
 
         <div class="edit-form-actions" style="margin-top:18px;">
           <button type="button" id="btnCancelUserEditor" class="btn-secondary-light">Cancelar</button>
@@ -326,6 +327,7 @@
         <input id="peNewPassword" type="text" class="form-input" placeholder="Digite a nova senha (mín. 4 caracteres)" required minlength="4" />
 
         <p id="peFormError" class="auth-error hidden"></p>
+        <p style="margin:10px 0 0;font-size:12px;color:#0369A1;">A nova senha será enviada automaticamente para o e-mail cadastrado deste usuário.</p>
 
         <div class="edit-form-actions" style="margin-top:18px;">
           <button type="button" id="btnCancelPassEditor" class="btn-secondary-light">Cancelar</button>
@@ -371,6 +373,7 @@
         </div>
 
         <p id="gueFormError" class="auth-error hidden"></p>
+        <p style="margin:10px 0 0;font-size:12px;color:#0369A1;">Ao cadastrar ou definir uma nova senha, os dados de acesso de GP serão enviados automaticamente para o e-mail corporativo acima.</p>
 
         <div class="edit-form-actions" style="margin-top:18px;">
           <button type="button" id="btnCancelGpUserEditor" class="btn-secondary-light">Cancelar</button>
@@ -384,7 +387,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=14"></script>
-  <script src="auth.js?v=2"></script>
+  <script src="auth.js?v=3"></script>
   <script>
     (() => {
       let clients = [];
@@ -759,6 +762,8 @@
 
         try {
           const cid = document.getElementById("ceClientId").value || null;
+          const initUser = cid ? "" : document.getElementById("ceInitUsername").value.trim();
+          const initPass = cid ? "" : document.getElementById("ceInitPassword").value;
           const saved = await window.JWAuth.rpc("jw_gp_save_client", {
             p_token: window.JWAuth.getToken(),
             p_client_id: cid,
@@ -769,14 +774,25 @@
             p_include_treino2: document.getElementById("ceIncludeTreino2").checked,
             p_start_date: document.getElementById("ceStartDate").value || null,
             p_active: document.getElementById("ceActive").checked,
-            p_init_username: cid ? "" : document.getElementById("ceInitUsername").value.trim(),
-            p_init_password: cid ? "" : document.getElementById("ceInitPassword").value
+            p_init_username: initUser,
+            p_init_password: initPass
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
           }
           closeClientModal();
-          showToast(cid ? "Dados do cliente atualizados!" : "Novo cliente cadastrado com sucesso!");
+          let toastMsg = cid ? "Dados do cliente atualizados!" : "Novo cliente cadastrado com sucesso!";
+          if (!cid && initUser && initPass) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUsername: initUser,
+              password: initPass,
+              kind: "welcome"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail de acesso enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          }
+          showToast(toastMsg);
           await loadClients();
           await loadAuditLogs();
         } catch (err) {
@@ -838,18 +854,30 @@
 
         try {
           const uid = document.getElementById("ueUserId").value || null;
-          await window.JWAuth.rpc("jw_gp_save_user", {
+          const rawPass = document.getElementById("uePassword").value;
+          const savedUser = await window.JWAuth.rpc("jw_gp_save_user", {
             p_token: window.JWAuth.getToken(),
             p_user_id: uid,
             p_client_id: document.getElementById("ueClientId").value,
             p_contact_name: document.getElementById("ueContactName").value.trim(),
             p_email: document.getElementById("ueEmail").value.trim(),
             p_username: document.getElementById("ueUsername").value.trim(),
-            p_password: document.getElementById("uePassword").value,
+            p_password: rawPass,
             p_active: document.getElementById("ueActive").checked
           });
           closeUserModal();
-          showToast(uid ? "Usuário atualizado com sucesso!" : "Novo usuário adicionado ao cliente!");
+          let toastMsg = uid ? "Usuário atualizado com sucesso!" : "Novo usuário adicionado ao cliente!";
+          if (rawPass && rawPass.trim()) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedUser && savedUser.id) || uid,
+              password: rawPass,
+              kind: uid ? "password_reset" : "welcome"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          }
+          showToast(toastMsg);
           await loadClients();
           await loadAuditLogs();
         } catch (err) {
@@ -892,13 +920,25 @@
 
         try {
           const uid = document.getElementById("peUserId").value || null;
+          const newPass = document.getElementById("peNewPassword").value;
           await window.JWAuth.rpc("jw_change_password", {
             p_token: window.JWAuth.getToken(),
             p_target_user_id: uid,
-            p_new_password: document.getElementById("peNewPassword").value
+            p_new_password: newPass
           });
           closePassModal();
-          showToast("Senha alterada com sucesso!");
+          const myAcc = window.JWAuth.getAccount();
+          const targetId = uid || (myAcc ? myAcc.id : null);
+          const mailRes = await window.JWAuth.sendAccessEmail({
+            targetUserId: targetId,
+            password: newPass,
+            kind: "password_reset"
+          });
+          showToast(
+            mailRes.ok
+              ? `Senha alterada e enviada para ${mailRes.recipient}!`
+              : `Senha alterada com sucesso! (E-mail não enviado: ${mailRes.error})`
+          );
           await loadAuditLogs();
         } catch (err) {
           errEl.textContent = err.message || "Erro ao alterar senha.";
@@ -1103,18 +1143,30 @@
 
         try {
           const uid = document.getElementById("gueUserId").value || null;
-          await window.JWAuth.rpc("jw_gp_save_gp_user", {
+          const rawPass = document.getElementById("guePassword").value;
+          const savedGp = await window.JWAuth.rpc("jw_gp_save_gp_user", {
             p_token: window.JWAuth.getToken(),
             p_user_id: uid,
             p_contact_name: document.getElementById("gueContactName").value.trim(),
             p_email: document.getElementById("gueEmail").value.trim(),
             p_username: document.getElementById("gueUsername").value.trim(),
-            p_password: document.getElementById("guePassword").value,
+            p_password: rawPass,
             p_company_name: document.getElementById("gueCompanyName").value.trim() || "TOTVS Oeste",
             p_active: document.getElementById("gueActive").checked
           });
           closeGpUserModal();
-          showToast(uid ? "Usuário GP atualizado com sucesso!" : "Novo usuário GP cadastrado com sucesso!");
+          let toastMsg = uid ? "Usuário GP atualizado com sucesso!" : "Novo usuário GP cadastrado com sucesso!";
+          if (rawPass && rawPass.trim()) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedGp && savedGp.id) || uid,
+              password: rawPass,
+              kind: uid ? "password_reset" : "welcome"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          }
+          showToast(toastMsg);
           await loadGpUsers();
           await loadAuditLogs();
         } catch (err) {
@@ -1156,6 +1208,10 @@
             return { label: "GP Editado", cls: "cat-user" };
           case "gp_user_deleted":
             return { label: "GP Excluído", cls: "is-uncheck" };
+          case "access_email_sent":
+            return { label: "✉ E-mail Enviado", cls: "cat-video" };
+          case "access_email_failed":
+            return { label: "⚠ Falha E-mail", cls: "is-uncheck" };
           case "video_watched":
             return { label: "✓ Vídeo Assistido", cls: "cat-video" };
           case "video_unwatched":

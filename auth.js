@@ -290,8 +290,39 @@
     }
   }
 
+  async function sendAccessEmail({ targetUserId = null, targetUsername = null, password, kind = "welcome" }) {
+    if (!currentToken || !password || (!targetUserId && !targetUsername)) {
+      return { ok: false, skipped: true, error: "Dados insuficientes para enviar o e-mail." };
+    }
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/jw-send-access-email`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({
+          token: currentToken,
+          target_user_id: targetUserId,
+          target_username: targetUsername,
+          password,
+          kind
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { ok: false, error: data.error || `Falha ao enviar e-mail (HTTP ${res.status}).`, recipient: data.recipient };
+      }
+      return data;
+    } catch (err) {
+      return { ok: false, error: (err && err.message) || "Erro de conexão ao enviar o e-mail." };
+    }
+  }
+
   window.JWAuth = {
     rpc,
+    sendAccessEmail,
     isLoggedIn: () => Boolean(currentToken && currentAccount),
     getToken: () => currentToken,
     getAccount: () => currentAccount,
