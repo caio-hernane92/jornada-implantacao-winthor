@@ -56,6 +56,9 @@
         <button type="button" id="btnHeroNewClient" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">
           + Cadastrar Novo Cliente
         </button>
+        <button type="button" id="btnHeroNewGpUser" class="btn-outline" style="background:transparent;cursor:pointer;font-family:inherit;">
+          + Novo Usuário GP
+        </button>
         <a href="#gpAuditLogsPanel" class="btn-outline" style="text-decoration:none;">
           Ver Logs de Auditoria
         </a>
@@ -123,6 +126,22 @@
       <!-- CLIENTS DIRECTORY -->
       <div id="gpClientsDirectory" class="gp-directory-grid">
         <div class="empty-state">Carregando clientes...</div>
+      </div>
+
+      <!-- GP USERS MANAGEMENT PANEL -->
+      <div id="gpTeamPanel" class="gp-logs-panel">
+        <div class="gp-logs-top">
+          <div>
+            <h2>Usuários GP (Gerentes de Projetos)</h2>
+            <p>Cadastre e gerencie contas de Gerentes de Projetos TOTVS com acesso total à gestão de clientes, homologação de etapas e auditoria.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="btnAddGpUser" class="btn-primary-sm">+ Cadastrar Usuário GP</button>
+          </div>
+        </div>
+        <div id="gpUsersTableContainer" class="gp-users-table-wrap">
+          <div class="empty-state">Carregando usuários GP...</div>
+        </div>
       </div>
 
       <!-- AUDIT LOGS PANEL -->
@@ -316,6 +335,51 @@
     </div>
   </div>
 
+  <!-- MODAL 4: CREATE / EDIT GP USER -->
+  <div id="gpUserEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gpUserEditorTitle">
+    <div class="modal-card modal-edit" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Administração · Perfil GP (TOTVS)</span>
+          <h3 id="gpUserEditorTitle" class="modal-title">Cadastrar Usuário GP</h3>
+        </div>
+        <button id="btnCloseGpUserEditor" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="gpUserEditorForm" class="edit-form">
+        <input type="hidden" id="gueUserId" value="" />
+
+        <label class="form-label" for="gueContactName">Nome Completo do GP *</label>
+        <input id="gueContactName" type="text" class="form-input form-input-sm" placeholder="Ex: João Silva (GP WinThor)" required />
+
+        <label class="form-label" for="gueEmail" style="margin-top:10px;">E-mail Corporativo *</label>
+        <input id="gueEmail" type="email" class="form-input form-input-sm" placeholder="Ex: joao.silva@totvs.com.br" required />
+
+        <label class="form-label" for="gueUsername" style="margin-top:10px;">Login de Acesso *</label>
+        <input id="gueUsername" type="text" class="form-input form-input-sm" placeholder="Ex: joao.silva" required />
+
+        <label class="form-label" for="gueCompanyName" style="margin-top:10px;">Unidade / Equipe</label>
+        <input id="gueCompanyName" type="text" class="form-input form-input-sm" value="TOTVS Oeste" placeholder="Ex: TOTVS Oeste" />
+
+        <label class="form-label" for="guePassword" style="margin-top:10px;">Senha <span id="guePassHint">(mín. 4 caracteres, obrigatória)</span></label>
+        <input id="guePassword" type="text" class="form-input form-input-sm" placeholder="Defina a senha de acesso do GP" />
+
+        <div class="gp-form-checks" style="margin-top:12px;">
+          <label class="gp-check-label">
+            <input id="gueActive" type="checkbox" checked />
+            <span>Usuário GP com <strong>Acesso Ativo</strong></span>
+          </label>
+        </div>
+
+        <p id="gueFormError" class="auth-error hidden"></p>
+
+        <div class="edit-form-actions" style="margin-top:18px;">
+          <button type="button" id="btnCancelGpUserEditor" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnSubmitGpUserEditor" class="btn-primary-sm">Salvar Usuário GP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
@@ -324,6 +388,7 @@
   <script>
     (() => {
       let clients = [];
+      let gpUsers = [];
       let statusFilter = "ALL";
       let auditLogs = [];
       let logCategoryFilter = "ALL";
@@ -377,6 +442,7 @@
         elHeroActions.classList.toggle("hidden", !isGp);
         if (isGp) {
           loadClients();
+          loadGpUsers();
           loadAuditLogs();
         }
       }
@@ -845,6 +911,8 @@
 
       // Top buttons & filters
       document.getElementById("btnHeroNewClient").addEventListener("click", () => openClientModal(null));
+      document.getElementById("btnHeroNewGpUser").addEventListener("click", () => openGpUserModal(null));
+      document.getElementById("btnAddGpUser").addEventListener("click", () => openGpUserModal(null));
       document.getElementById("btnToolbarNewClient").addEventListener("click", () => openClientModal(null));
       document.getElementById("btnHeroChangeGpPass").addEventListener("click", () => {
         const acc = window.JWAuth.getAccount();
@@ -875,6 +943,190 @@
       });
 
       // =========================================================
+      // GP USERS MANAGEMENT (ROLE = 'gp')
+      // =========================================================
+      const gpUserModal = document.getElementById("gpUserEditorModal");
+
+      async function loadGpUsers() {
+        const container = document.getElementById("gpUsersTableContainer");
+        if (!container || !window.JWAuth.isGp()) return;
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_list_gp_users", {
+            p_token: window.JWAuth.getToken()
+          });
+          gpUsers = Array.isArray(res) ? res : [];
+          renderGpUsers();
+        } catch (err) {
+          container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar usuários GP.")}</div>`;
+        }
+      }
+
+      function renderGpUsers() {
+        const container = document.getElementById("gpUsersTableContainer");
+        if (!container) return;
+        const myAcc = window.JWAuth.getAccount();
+
+        if (gpUsers.length === 0) {
+          container.innerHTML = `<div class="gp-users-empty">Nenhum usuário GP cadastrado.</div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <table class="gp-users-table">
+            <thead>
+              <tr>
+                <th>Nome do GP</th>
+                <th>E-mail</th>
+                <th>Login de Acesso</th>
+                <th>Unidade</th>
+                <th>Status</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${gpUsers.map((u) => {
+                const isSelf = myAcc && myAcc.id === u.id;
+                return `
+                  <tr>
+                    <td>
+                      <strong>${escapeHtml(u.contact_name || u.username)}</strong>
+                      ${isSelf ? `<span class="gp-scope-pill" style="margin-left:6px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;">Você</span>` : ""}
+                    </td>
+                    <td>${u.email ? `<a href="mailto:${escapeHtml(u.email)}">${escapeHtml(u.email)}</a>` : "—"}</td>
+                    <td><code>${escapeHtml(u.username)}</code></td>
+                    <td>${escapeHtml(u.company_name || "TOTVS Oeste")}</td>
+                    <td>
+                      <span class="gp-status-pill ${u.active !== false ? "st-active" : "st-inactive"}">
+                        ${u.active !== false ? "Ativo" : "Bloqueado"}
+                      </span>
+                    </td>
+                    <td class="gp-user-row-actions">
+                      <button type="button" class="btn-user-act" data-pass-gp="${u.id}" data-pass-label="${escapeHtml(u.contact_name || u.username)} (GP)">
+                        Alterar Senha
+                      </button>
+                      <button type="button" class="btn-user-act" data-edit-gp="${u.id}">
+                        Editar
+                      </button>
+                      ${isSelf ? "" : `
+                        <button type="button" class="btn-user-act act-danger" data-delete-gp="${u.id}" data-gp-name="${escapeHtml(u.username)}">
+                          Excluir
+                        </button>
+                      `}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+
+        container.querySelectorAll("[data-pass-gp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openPassModal(btn.dataset.passGp, `Usuário GP: ${btn.dataset.passLabel}`);
+          });
+        });
+
+        container.querySelectorAll("[data-edit-gp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const u = gpUsers.find((x) => x.id === btn.dataset.editGp);
+            if (u) openGpUserModal(u);
+          });
+        });
+
+        container.querySelectorAll("[data-delete-gp]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const uname = btn.dataset.gpName;
+            if (!window.confirm(`Deseja realmente excluir o usuário GP "${uname}"?`)) return;
+            try {
+              await window.JWAuth.rpc("jw_gp_delete_gp_user", {
+                p_token: window.JWAuth.getToken(),
+                p_user_id: btn.dataset.deleteGp
+              });
+              showToast(`Usuário GP "${uname}" excluído.`);
+              await loadGpUsers();
+              await loadAuditLogs();
+            } catch (err) {
+              showToast(err.message || "Erro ao excluir usuário GP.");
+            }
+          });
+        });
+      }
+
+      function openGpUserModal(gpUser = null) {
+        document.getElementById("gueFormError").classList.add("hidden");
+        const myAcc = window.JWAuth.getAccount();
+        const isSelf = gpUser && myAcc && myAcc.id === gpUser.id;
+        const activeChk = document.getElementById("gueActive");
+
+        if (!gpUser) {
+          document.getElementById("gpUserEditorTitle").textContent = "Cadastrar Novo Usuário GP";
+          document.getElementById("gueUserId").value = "";
+          document.getElementById("gueContactName").value = "";
+          document.getElementById("gueEmail").value = "";
+          document.getElementById("gueUsername").value = "";
+          document.getElementById("gueCompanyName").value = "TOTVS Oeste";
+          document.getElementById("guePassword").value = "";
+          document.getElementById("guePassHint").textContent = "(mín. 4 caracteres, obrigatória)";
+          activeChk.checked = true;
+          activeChk.disabled = false;
+        } else {
+          document.getElementById("gpUserEditorTitle").textContent = `Editar Usuário GP — ${gpUser.username}`;
+          document.getElementById("gueUserId").value = gpUser.id;
+          document.getElementById("gueContactName").value = gpUser.contact_name || "";
+          document.getElementById("gueEmail").value = gpUser.email || "";
+          document.getElementById("gueUsername").value = gpUser.username || "";
+          document.getElementById("gueCompanyName").value = gpUser.company_name || "TOTVS Oeste";
+          document.getElementById("guePassword").value = "";
+          document.getElementById("guePassHint").textContent = "(deixe em branco para manter a atual)";
+          activeChk.checked = gpUser.active !== false;
+          activeChk.disabled = Boolean(isSelf);
+        }
+        gpUserModal.classList.remove("hidden");
+        setTimeout(() => document.getElementById("gueContactName").focus(), 50);
+      }
+
+      function closeGpUserModal() {
+        gpUserModal.classList.add("hidden");
+      }
+
+      document.getElementById("btnCloseGpUserEditor").addEventListener("click", closeGpUserModal);
+      document.getElementById("btnCancelGpUserEditor").addEventListener("click", closeGpUserModal);
+      gpUserModal.addEventListener("click", (e) => { if (e.target === gpUserModal) closeGpUserModal(); });
+
+      document.getElementById("gpUserEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("gueFormError");
+        const btn = document.getElementById("btnSubmitGpUserEditor");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+
+        try {
+          const uid = document.getElementById("gueUserId").value || null;
+          await window.JWAuth.rpc("jw_gp_save_gp_user", {
+            p_token: window.JWAuth.getToken(),
+            p_user_id: uid,
+            p_contact_name: document.getElementById("gueContactName").value.trim(),
+            p_email: document.getElementById("gueEmail").value.trim(),
+            p_username: document.getElementById("gueUsername").value.trim(),
+            p_password: document.getElementById("guePassword").value,
+            p_company_name: document.getElementById("gueCompanyName").value.trim() || "TOTVS Oeste",
+            p_active: document.getElementById("gueActive").checked
+          });
+          closeGpUserModal();
+          showToast(uid ? "Usuário GP atualizado com sucesso!" : "Novo usuário GP cadastrado com sucesso!");
+          await loadGpUsers();
+          await loadAuditLogs();
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao salvar usuário GP.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Salvar Usuário GP";
+        }
+      });
+
+      // =========================================================
       // AUDIT LOGS VIEWER (USERS, TASKS, VIDEOS, PHASES)
       // =========================================================
       function populateLogClientSelect() {
@@ -898,6 +1150,12 @@
             return { label: "Senha Alterada", cls: "cat-user" };
           case "user_deleted":
             return { label: "Usuário Excluído", cls: "is-uncheck" };
+          case "gp_user_created":
+            return { label: "GP Criado", cls: "cat-user" };
+          case "gp_user_updated":
+            return { label: "GP Editado", cls: "cat-user" };
+          case "gp_user_deleted":
+            return { label: "GP Excluído", cls: "is-uncheck" };
           case "video_watched":
             return { label: "✓ Vídeo Assistido", cls: "cat-video" };
           case "video_unwatched":
