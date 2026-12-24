@@ -986,7 +986,8 @@
           p_item_type: "phase",
           p_item_key: phase.id,
           p_completed: targetCompleted,
-          p_confirmation_text: typed
+          p_confirmation_text: typed,
+          p_item_label: `Etapa ${phase.displayNumber} — ${phase.title}`
         });
 
         if (targetCompleted) {
@@ -1020,6 +1021,11 @@
     else state.completedTasks.delete(taskId);
     renderAll();
 
+    const found = findTaskById(taskId);
+    const taskLabel = found
+      ? `[Etapa ${found.phase.number}] ${found.task.routine ? `Rot. ${found.task.routine} — ` : ""}${found.task.title}`
+      : taskId;
+
     try {
       await window.JWAuth.rpc("jw_toggle_item", {
         p_token: window.JWAuth.getToken(),
@@ -1027,7 +1033,8 @@
         p_item_type: "task",
         p_item_key: taskId,
         p_completed: completed,
-        p_confirmation_text: ""
+        p_confirmation_text: "",
+        p_item_label: taskLabel
       });
     } catch (err) {
       if (completed) state.completedTasks.delete(taskId);
@@ -1050,6 +1057,9 @@
     renderAll();
     updateVideoModalWatchedUi();
 
+    const videoObj = videos[videoIdx];
+    const videoLabel = `[Etapa ${found.phase.number}] ${found.task.routine ? `Rot. ${found.task.routine} — ` : ""}${videoObj.title || found.task.title}`;
+
     try {
       await window.JWAuth.rpc("jw_toggle_item", {
         p_token: window.JWAuth.getToken(),
@@ -1057,7 +1067,8 @@
         p_item_type: "video",
         p_item_key: key,
         p_completed: watched,
-        p_confirmation_text: ""
+        p_confirmation_text: "",
+        p_item_label: videoLabel
       });
       showToast(watched ? "Vídeo marcado como assistido!" : "Marcação de vídeo removida.");
     } catch (err) {

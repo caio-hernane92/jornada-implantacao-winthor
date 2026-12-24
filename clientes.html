@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -56,6 +56,9 @@
         <button type="button" id="btnHeroNewClient" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">
           + Cadastrar Novo Cliente
         </button>
+        <a href="#gpAuditLogsPanel" class="btn-outline" style="text-decoration:none;">
+          Ver Logs de Auditoria
+        </a>
         <button type="button" id="btnHeroChangeGpPass" class="btn-outline" style="background:transparent;cursor:pointer;font-family:inherit;">
           Alterar Minha Senha (GP)
         </button>
@@ -120,6 +123,37 @@
       <!-- CLIENTS DIRECTORY -->
       <div id="gpClientsDirectory" class="gp-directory-grid">
         <div class="empty-state">Carregando clientes...</div>
+      </div>
+
+      <!-- AUDIT LOGS PANEL -->
+      <div id="gpAuditLogsPanel" class="gp-logs-panel">
+        <div class="gp-logs-top">
+          <div>
+            <h2>Histórico de Logs &amp; Auditoria</h2>
+            <p>Registros automáticos de criação/gestão de usuários, marcação de atividades, vídeos assistidos e homologação de etapas.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="btnRefreshLogs" class="btn-secondary-light">Atualizar Logs</button>
+          </div>
+        </div>
+
+        <div class="gp-logs-toolbar">
+          <select id="logClientFilter" class="gp-logs-select" aria-label="Filtrar logs por cliente">
+            <option value="">Todos os Clientes</option>
+          </select>
+
+          <div class="filter-group" id="logCategoryFilters">
+            <button type="button" class="filter-chip active" data-cat="ALL">Todos</button>
+            <button type="button" class="filter-chip" data-cat="user">Usuários</button>
+            <button type="button" class="filter-chip" data-cat="video">Vídeos Vistos</button>
+            <button type="button" class="filter-chip" data-cat="task">Atividades</button>
+            <button type="button" class="filter-chip" data-cat="phase">Etapas (GP)</button>
+          </div>
+        </div>
+
+        <div id="gpLogsTableContainer" class="gp-logs-table-wrap">
+          <div class="empty-state">Carregando registros de log...</div>
+        </div>
       </div>
     </div>
   </section>
@@ -285,11 +319,32 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
+  <script src="data/cronograma.js?v=14"></script>
   <script src="auth.js?v=2"></script>
   <script>
     (() => {
       let clients = [];
       let statusFilter = "ALL";
+      let auditLogs = [];
+      let logCategoryFilter = "ALL";
+
+      // Build quick lookup map for task & video labels when rendering historical keys
+      const itemLabelCatalog = new Map();
+      if (window.WINTHOR_CRONOGRAMA && Array.isArray(window.WINTHOR_CRONOGRAMA.phases)) {
+        for (const p of window.WINTHOR_CRONOGRAMA.phases) {
+          itemLabelCatalog.set(`phase:${p.id}`, `Etapa ${p.number} — ${p.title}`);
+          for (const t of (p.tasks || [])) {
+            const prefix = `[Etapa ${p.number}] ${t.routine ? `Rot. ${t.routine} — ` : ""}`;
+            itemLabelCatalog.set(`task:${t.id}`, `${prefix}${t.title}`);
+            const vids = Array.isArray(t.videos) ? t.videos : [];
+            vids.forEach((v, idx) => {
+              const m = String(v.url || "").match(/(?:v=|youtu\.be\/)([\w-]{11})/);
+              const vidKey = m ? `${t.id}::${m[1]}` : `${t.id}::v${idx}`;
+              itemLabelCatalog.set(`video:${vidKey}`, `${prefix}${v.title || t.title}`);
+            });
+          }
+        }
+      }
 
       const elGate = document.getElementById("gpOnlyGate");
       const elAdminSec = document.getElementById("gpAdminSection");
@@ -322,6 +377,7 @@
         elHeroActions.classList.toggle("hidden", !isGp);
         if (isGp) {
           loadClients();
+          loadAuditLogs();
         }
       }
 
@@ -333,6 +389,7 @@
           });
           clients = Array.isArray(res) ? res : [];
           updateKpis();
+          populateLogClientSelect();
           renderDirectory();
         } catch (err) {
           elDirectory.innerHTML = `<div class="empty-state">${escapeHtml(err.message)}</div>`;
@@ -413,6 +470,9 @@
                 <div class="gp-company-actions">
                   <button type="button" class="btn-primary-sm" data-open-journey="${c.id}">
                     Abrir Jornada →
+                  </button>
+                  <button type="button" class="btn-secondary-light" data-filter-logs="${c.id}">
+                    Ver Logs
                   </button>
                   <button type="button" class="btn-secondary-light" data-edit-company="${c.id}">
                     Editar Cliente
@@ -495,6 +555,18 @@
           });
         });
 
+        elDirectory.querySelectorAll("[data-filter-logs]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sel = document.getElementById("logClientFilter");
+            if (sel) {
+              sel.value = btn.dataset.filterLogs;
+              loadAuditLogs();
+            }
+            const panel = document.getElementById("gpAuditLogsPanel");
+            if (panel) panel.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
         elDirectory.querySelectorAll("[data-edit-company]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const c = clients.find((x) => x.id === btn.dataset.editCompany);
@@ -517,6 +589,7 @@
               }
               showToast(`Cliente "${c.company_name}" excluído.`);
               await loadClients();
+              await loadAuditLogs();
             } catch (err) {
               showToast(err.message || "Erro ao excluir cliente.");
             }
@@ -556,6 +629,7 @@
               });
               showToast(`Usuário "${uname}" excluído.`);
               await loadClients();
+              await loadAuditLogs();
             } catch (err) {
               showToast(err.message || "Erro ao excluir usuário.");
             }
@@ -638,6 +712,7 @@
           closeClientModal();
           showToast(cid ? "Dados do cliente atualizados!" : "Novo cliente cadastrado com sucesso!");
           await loadClients();
+          await loadAuditLogs();
         } catch (err) {
           errEl.textContent = err.message || "Erro ao salvar cliente.";
           errEl.classList.remove("hidden");
@@ -710,6 +785,7 @@
           closeUserModal();
           showToast(uid ? "Usuário atualizado com sucesso!" : "Novo usuário adicionado ao cliente!");
           await loadClients();
+          await loadAuditLogs();
         } catch (err) {
           errEl.textContent = err.message || "Erro ao salvar usuário.";
           errEl.classList.remove("hidden");
@@ -757,6 +833,7 @@
           });
           closePassModal();
           showToast("Senha alterada com sucesso!");
+          await loadAuditLogs();
         } catch (err) {
           errEl.textContent = err.message || "Erro ao alterar senha.";
           errEl.classList.remove("hidden");
@@ -794,6 +871,158 @@
             c.classList.toggle("active", c.dataset.status === statusFilter);
           });
           renderDirectory();
+        });
+      });
+
+      // =========================================================
+      // AUDIT LOGS VIEWER (USERS, TASKS, VIDEOS, PHASES)
+      // =========================================================
+      function populateLogClientSelect() {
+        const sel = document.getElementById("logClientFilter");
+        if (!sel) return;
+        const currentVal = sel.value;
+        sel.innerHTML = `<option value="">Todos os Clientes (${clients.length})</option>` +
+          clients.map((c) => `<option value="${c.id}">${escapeHtml(c.company_name)}</option>`).join("");
+        if (currentVal && clients.some((c) => c.id === currentVal)) {
+          sel.value = currentVal;
+        }
+      }
+
+      function describeLogEvent(log) {
+        switch (log.event_type) {
+          case "user_created":
+            return { label: "Usuário Criado", cls: "cat-user" };
+          case "user_updated":
+            return { label: "Usuário Editado", cls: "cat-user" };
+          case "user_password_changed":
+            return { label: "Senha Alterada", cls: "cat-user" };
+          case "user_deleted":
+            return { label: "Usuário Excluído", cls: "is-uncheck" };
+          case "video_watched":
+            return { label: "✓ Vídeo Assistido", cls: "cat-video" };
+          case "video_unwatched":
+            return { label: "Vídeo Desmarcado", cls: "is-uncheck" };
+          case "task_completed":
+            return { label: "✓ Atividade Marcada", cls: "cat-task" };
+          case "task_uncompleted":
+            return { label: "Atividade Desmarcada", cls: "is-uncheck" };
+          case "phase_completed":
+            return { label: "★ Etapa Homologada", cls: "cat-phase" };
+          case "phase_reopened":
+            return { label: "Etapa Reaberta", cls: "is-uncheck" };
+          case "client_created":
+            return { label: "Cliente Cadastrado", cls: "cat-client" };
+          default:
+            return { label: log.event_type || "Evento", cls: "cat-client" };
+        }
+      }
+
+      function resolveLogItemDisplay(log) {
+        if (log.category === "user") {
+          const uname = log.target_username || log.item_key || "—";
+          const displayName = log.item_label && log.item_label !== uname ? `${log.item_label} (${uname})` : uname;
+          const sub = log.target_email ? `E-mail: ${log.target_email}` : "Conta de acesso do cliente";
+          return { main: displayName, sub };
+        }
+        const catalogHit = itemLabelCatalog.get(`${log.category}:${log.item_key}`);
+        const rawLabel = (log.item_label && log.item_label !== log.item_key)
+          ? log.item_label
+          : (catalogHit || log.item_label || log.item_key || "—");
+        return {
+          main: rawLabel,
+          sub: log.item_key ? `Chave: ${log.item_key}` : ""
+        };
+      }
+
+      async function loadAuditLogs() {
+        const container = document.getElementById("gpLogsTableContainer");
+        if (!container || !window.JWAuth.isGp()) return;
+        const selClient = document.getElementById("logClientFilter");
+        const clientId = selClient && selClient.value ? selClient.value : null;
+
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_list_logs", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: clientId,
+            p_category: logCategoryFilter === "ALL" ? null : logCategoryFilter,
+            p_limit: 250
+          });
+          auditLogs = Array.isArray(res) ? res : [];
+          renderAuditLogs();
+        } catch (err) {
+          container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar logs.")}</div>`;
+        }
+      }
+
+      function renderAuditLogs() {
+        const container = document.getElementById("gpLogsTableContainer");
+        if (!container) return;
+
+        if (auditLogs.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="padding:28px;">
+              Nenhum registro de log encontrado para os filtros selecionados.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <table class="gp-logs-table">
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Evento</th>
+                <th>Cliente / Empresa</th>
+                <th>Executado Por</th>
+                <th>Detalhe (Usuário / Atividade / Vídeo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${auditLogs.map((log) => {
+                const dt = log.created_at
+                  ? new Date(log.created_at).toLocaleString("pt-BR", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit"
+                    })
+                  : "—";
+                const ev = describeLogEvent(log);
+                const item = resolveLogItemDisplay(log);
+                const actorRoleLabel = log.actor_role === "gp" ? "GP · TOTVS" : (log.actor_role === "client" ? "Cliente" : "");
+                return `
+                  <tr>
+                    <td style="white-space:nowrap;">${escapeHtml(dt)}</td>
+                    <td><span class="log-badge ${ev.cls}">${escapeHtml(ev.label)}</span></td>
+                    <td><strong>${escapeHtml(log.client_name || "—")}</strong></td>
+                    <td>
+                      <strong>${escapeHtml(log.actor_name || log.actor_username || "Sistema")}</strong>
+                      ${actorRoleLabel ? `<span class="log-actor-sub">${escapeHtml(actorRoleLabel)}${log.actor_username ? ` (${escapeHtml(log.actor_username)})` : ""}</span>` : ""}
+                    </td>
+                    <td>
+                      <strong>${escapeHtml(item.main)}</strong>
+                      ${item.sub ? `<span class="log-item-sub">${escapeHtml(item.sub)}</span>` : ""}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("btnRefreshLogs").addEventListener("click", loadAuditLogs);
+      document.getElementById("logClientFilter").addEventListener("change", loadAuditLogs);
+      document.querySelectorAll("#logCategoryFilters .filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          logCategoryFilter = chip.dataset.cat;
+          document.querySelectorAll("#logCategoryFilters .filter-chip").forEach((c) => {
+            c.classList.toggle("active", c.dataset.cat === logCategoryFilter);
+          });
+          loadAuditLogs();
         });
       });
 
