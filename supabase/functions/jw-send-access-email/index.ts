@@ -107,13 +107,13 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
 
   const steps = isGp
     ? [
-        "Acesse o portal pelo botão abaixo e clique em <strong>Login</strong> no menu superior.",
+        "Acesse o portal pelo botão acima e clique em <strong>Login</strong> no menu superior.",
         "Informe seu <strong>usuário</strong> (ou e-mail) e a <strong>senha</strong> acima.",
         "Use o menu <strong>Gestão de Clientes</strong> para cadastrar clientes, usuários e outros GPs.",
         "Em <strong>Etapas &amp; Atividades</strong>, selecione o cliente e homologue a conclusão das etapas.",
       ]
     : [
-        "Acesse o portal pelo botão abaixo e clique em <strong>Login</strong> no menu superior.",
+        "Acesse o portal pelo botão acima e clique em <strong>Login</strong> no menu superior.",
         "Informe seu <strong>usuário</strong> (ou e-mail) e a <strong>senha</strong> acima.",
         "Abra <strong>Etapas &amp; Atividades</strong> para ver o cronograma, as rotinas e os vídeos tutoriais.",
         "Marque os vídeos assistidos e as atividades concluídas: a evolução do projeto é calculada automaticamente.",
