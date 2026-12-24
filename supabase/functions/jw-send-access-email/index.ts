@@ -50,6 +50,7 @@ type Payload = {
   actor_id: string;
   actor_name: string;
   actor_email: string;
+  actor_phone: string;
 };
 
 function credentialRow(label: string, value: string, mono = false) {
@@ -133,6 +134,19 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
     ? `<strong>${esc(p.actor_name)}</strong> · <a href="mailto:${esc(p.actor_email)}" style="color:#0284C7;text-decoration:none;">${esc(p.actor_email)}</a>`
     : `<strong>${esc(p.actor_name)}</strong>`;
 
+  const rawDigits = String(p.actor_phone || "").replace(/\D+/g, "");
+  const waNumber = rawDigits
+    ? (rawDigits.length <= 11 && !rawDigits.startsWith("55") ? `55${rawDigits}` : rawDigits)
+    : "";
+  const waMsg = encodeURIComponent(
+    `Olá ${p.actor_name}, recebi o e-mail de acesso à Jornada de Implantação WinThor (${p.company_name || "Portal WinThor"}) e gostaria de falar com você.`
+  );
+  const waBtnHtml = waNumber
+    ? `<div style="margin-top:12px;">
+         <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#FFFFFF;font-size:13px;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;">Falar no WhatsApp · ${esc(p.actor_phone)}</a>
+       </div>`
+    : "";
+
   const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -185,7 +199,6 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
             ${credentialRow("Usuário", p.username, true)}
             ${p.email ? credentialRow("E-mail", p.email) : ""}
             ${credentialRow(isReset ? "Nova senha" : "Senha", password, true)}
-            ${credentialRow("Perfil", isGp ? "Gerente de Projetos (GP)" : "Cliente")}
           </table>
           <p style="margin:10px 2px 0;font-size:12px;color:#64748B;line-height:1.5;">O login pode ser feito com o <strong>usuário</strong> ou com o <strong>e-mail</strong>. Guarde esta senha em local seguro e não a compartilhe.</p>
         </td></tr>
@@ -207,7 +220,7 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
         <tr><td style="padding:0 32px 28px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;border-left:4px solid #00C8FF;border-radius:8px;">
             <tr><td style="padding:12px 16px;font-size:13px;color:#334155;line-height:1.6;">
-              ${isGp && !isReset ? "Cadastro realizado por" : "Dúvidas ou nova senha? Fale com seu Gerente de Projetos"}:<br/>${gpContact}
+              ${isGp && !isReset ? "Cadastro realizado por" : "Dúvidas ou nova senha? Fale com seu Gerente de Projetos"}:<br/>${gpContact}${waBtnHtml}
             </td></tr>
           </table>
         </td></tr>
@@ -237,11 +250,10 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
     `Usuário: ${p.username}`,
     p.email ? `E-mail: ${p.email}` : "",
     `${isReset ? "Nova senha" : "Senha"}: ${password}`,
-    `Perfil: ${isGp ? "Gerente de Projetos (GP)" : "Cliente"}`,
     !isGp && p.company_name ? `Empresa: ${p.company_name}` : "",
     "",
     "Clique em Login no menu superior do portal e informe seu usuário (ou e-mail) e senha.",
-    `Gerente de Projetos: ${p.actor_name}${p.actor_email ? ` (${p.actor_email})` : ""}`,
+    `Gerente de Projetos: ${p.actor_name}${p.actor_email ? ` (${p.actor_email})` : ""}${waNumber ? ` · WhatsApp: https://wa.me/${waNumber}` : ""}`,
     "",
     "Jornada de Implantação WinThor - Totvs Oeste",
     "Aplicação desenvolvida por Caio Hernane Costa Lima",

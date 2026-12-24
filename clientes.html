@@ -359,6 +359,9 @@
         <label class="form-label" for="gueUsername" style="margin-top:10px;">Login de Acesso *</label>
         <input id="gueUsername" type="text" class="form-input form-input-sm" placeholder="Ex: joao.silva" required />
 
+        <label class="form-label" for="guePhone" style="margin-top:10px;">Telefone / WhatsApp (exibido nos e-mails)</label>
+        <input id="guePhone" type="text" class="form-input form-input-sm" placeholder="Ex: (62) 98332-0415" />
+
         <label class="form-label" for="gueCompanyName" style="margin-top:10px;">Unidade / Equipe</label>
         <input id="gueCompanyName" type="text" class="form-input form-input-sm" value="TOTVS Oeste" placeholder="Ex: TOTVS Oeste" />
 
@@ -1017,6 +1020,7 @@
               <tr>
                 <th>Nome do GP</th>
                 <th>E-mail</th>
+                <th>WhatsApp</th>
                 <th>Login de Acesso</th>
                 <th>Unidade</th>
                 <th>Status</th>
@@ -1033,6 +1037,7 @@
                       ${isSelf ? `<span class="gp-scope-pill" style="margin-left:6px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;">Você</span>` : ""}
                     </td>
                     <td>${u.email ? `<a href="mailto:${escapeHtml(u.email)}">${escapeHtml(u.email)}</a>` : "—"}</td>
+                    <td style="white-space:nowrap;">${escapeHtml(u.phone || "—")}</td>
                     <td><code>${escapeHtml(u.username)}</code></td>
                     <td>${escapeHtml(u.company_name || "TOTVS Oeste")}</td>
                     <td>
@@ -1103,6 +1108,7 @@
           document.getElementById("gueUserId").value = "";
           document.getElementById("gueContactName").value = "";
           document.getElementById("gueEmail").value = "";
+          document.getElementById("guePhone").value = "";
           document.getElementById("gueUsername").value = "";
           document.getElementById("gueCompanyName").value = "TOTVS Oeste";
           document.getElementById("guePassword").value = "";
@@ -1114,6 +1120,7 @@
           document.getElementById("gueUserId").value = gpUser.id;
           document.getElementById("gueContactName").value = gpUser.contact_name || "";
           document.getElementById("gueEmail").value = gpUser.email || "";
+          document.getElementById("guePhone").value = gpUser.phone || "";
           document.getElementById("gueUsername").value = gpUser.username || "";
           document.getElementById("gueCompanyName").value = gpUser.company_name || "TOTVS Oeste";
           document.getElementById("guePassword").value = "";
@@ -1152,7 +1159,8 @@
             p_username: document.getElementById("gueUsername").value.trim(),
             p_password: rawPass,
             p_company_name: document.getElementById("gueCompanyName").value.trim() || "TOTVS Oeste",
-            p_active: document.getElementById("gueActive").checked
+            p_active: document.getElementById("gueActive").checked,
+            p_phone: document.getElementById("guePhone").value.trim()
           });
           closeGpUserModal();
           let toastMsg = uid ? "Usuário GP atualizado com sucesso!" : "Novo usuário GP cadastrado com sucesso!";
