@@ -14,6 +14,7 @@ const SITE_URL = (Deno.env.get("JW_SITE_URL") || "https://jornada-implantacao-wi
 const GMAIL_USER = (Deno.env.get("GMAIL_USER") || "").trim();
 const GMAIL_APP_PASSWORD = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(/\s+/g, "");
 const GMAIL_FROM_NAME = (Deno.env.get("GMAIL_FROM_NAME") || "Jornada WinThor - TOTVS Oeste").trim();
+const ACCESS_EMAIL_BCC = (Deno.env.get("JW_ACCESS_EMAIL_BCC") || "caio.hernane.c@totvs.com.br").trim();
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -335,17 +336,26 @@ Deno.serve(async (req) => {
       },
     });
 
+    const bccList = ACCESS_EMAIL_BCC
+      .split(",")
+      .map((addr) => addr.trim())
+      .filter((addr) => addr && addr.toLowerCase() !== p.email.trim().toLowerCase());
+
     const info = await transporter.sendMail({
       from: `"${GMAIL_FROM_NAME}" <${GMAIL_USER}>`,
       to: p.email,
+      ...(bccList.length > 0 ? { bcc: bccList.join(", ") } : {}),
       replyTo: p.actor_email || GMAIL_USER,
       subject,
       html,
       text,
     });
 
-    await log("sent", p.email, String(info.messageId || ""));
-    return json({ ok: true, recipient: p.email, id: info.messageId || null });
+    const logDetail = bccList.length > 0
+      ? `${info.messageId || ""} (BCC: ${bccList.join(", ")})`.trim()
+      : String(info.messageId || "");
+    await log("sent", p.email, logDetail);
+    return json({ ok: true, recipient: p.email, bcc: bccList, id: info.messageId || null });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Falha ao enviar e-mail via Gmail SMTP.";
     await log("failed", p.email, msg);
