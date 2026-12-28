@@ -42,7 +42,6 @@
   const elKpiDurationLabel = document.getElementById("kpiDurationLabel");
   const elKpiTasks = document.getElementById("kpiTasks");
   const elKpiVideos = document.getElementById("kpiVideos");
-  const elEstimatedGoLive = document.getElementById("estimatedGoLiveDate");
   const elGanttTotalPhasesText = document.getElementById("ganttTotalPhasesText");
   const elGanttTotalDurationText = document.getElementById("ganttTotalDurationText");
   const elGanttMonths = document.getElementById("ganttMonthsHeader");
@@ -514,20 +513,6 @@
     }
     if (elGanttTotalDurationText) {
       elGanttTotalDurationText.textContent = `${approxMonths} ${approxMonths === 1 ? "mês" : "meses"} (${totalDays} dias)`;
-    }
-
-    if (elEstimatedGoLive) {
-      const goLivePhase = activePhases.find((p) => p.number === 12);
-      const daysUntilGoLive = goLivePhase ? goLivePhase.calcEndDay : totalDays;
-      const baseDate = (state.activeClient && state.activeClient.start_date)
-        ? new Date(state.activeClient.start_date + "T12:00:00")
-        : new Date();
-      baseDate.setDate(baseDate.getDate() + daysUntilGoLive);
-      elEstimatedGoLive.textContent = baseDate.toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-      });
     }
 
     if (elChkTreino2) {
