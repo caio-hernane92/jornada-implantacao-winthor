@@ -5,8 +5,88 @@
   const TOKEN_KEY = "jw_session_token_v1";
   const ACCOUNT_KEY = "jw_session_account_v1";
   const SELECTED_CLIENT_KEY = "jw_gp_selected_client_v1";
+  const COOKIE_CONSENT_NAME = "jw_cookie_consent";
+  const SESSION_COOKIE_NAME = "jw_session_token";
 
-  let currentToken = localStorage.getItem(TOKEN_KEY) || "";
+  // =========================================================
+  // COOKIE SYSTEM (FIRST-PARTY SESSION & CONSENT COOKIES)
+  // =========================================================
+  function setCookie(name, value, days = 365) {
+    try {
+      const maxAge = Math.max(0, Math.round(days * 86400));
+      const secure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(String(value))}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
+    } catch {
+      // ignore cookie write errors
+    }
+  }
+
+  function getCookie(name) {
+    try {
+      const prefix = `${encodeURIComponent(name)}=`;
+      const parts = (document.cookie || "").split(";");
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i].trim();
+        if (part.startsWith(prefix)) {
+          return decodeURIComponent(part.slice(prefix.length));
+        }
+      }
+    } catch {
+      // ignore cookie read errors
+    }
+    return "";
+  }
+
+  function deleteCookie(name) {
+    try {
+      const secure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${encodeURIComponent(name)}=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
+    } catch {
+      // ignore
+    }
+  }
+
+  function hasCookieConsent() {
+    return getCookie(COOKIE_CONSENT_NAME) === "accepted" || localStorage.getItem(COOKIE_CONSENT_NAME) === "accepted";
+  }
+
+  function initCookieBanner() {
+    if (hasCookieConsent()) return;
+    if (document.getElementById("jwCookieBanner")) return;
+
+    const banner = document.createElement("div");
+    banner.id = "jwCookieBanner";
+    banner.className = "jw-cookie-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-live", "polite");
+    banner.setAttribute("aria-label", "Aviso de uso de cookies");
+    banner.innerHTML = `
+      <div class="jw-cookie-inner">
+        <div class="jw-cookie-text">
+          <strong>🍪 Este site utiliza cookies</strong>
+          <span>Utilizamos cookies essenciais para manter sua sessão ativa, salvar preferências de navegação e registrar com segurança o andamento da sua Jornada de Implantação WinThor.</span>
+        </div>
+        <button type="button" id="btnAcceptCookies" class="jw-cookie-btn">OK, entendi</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+
+    banner.querySelector("#btnAcceptCookies").addEventListener("click", () => {
+      setCookie(COOKIE_CONSENT_NAME, "accepted", 365);
+      try {
+        localStorage.setItem(COOKIE_CONSENT_NAME, "accepted");
+      } catch {
+        // ignore
+      }
+      if (currentToken) {
+        setCookie(SESSION_COOKIE_NAME, currentToken, 30);
+      }
+      banner.classList.add("is-hiding");
+      setTimeout(() => banner.remove(), 220);
+    });
+  }
+
+  let currentToken = localStorage.getItem(TOKEN_KEY) || getCookie(SESSION_COOKIE_NAME) || "";
   let currentAccount = loadJson(ACCOUNT_KEY);
   let gpClientsCache = [];
   let postLoginRedirect = null;
@@ -67,6 +147,7 @@
     if (currentToken && currentAccount) {
       localStorage.setItem(TOKEN_KEY, currentToken);
       localStorage.setItem(ACCOUNT_KEY, JSON.stringify(currentAccount));
+      setCookie(SESSION_COOKIE_NAME, currentToken, 30);
     } else {
       clearSessionLocal();
     }
@@ -77,6 +158,7 @@
     currentAccount = null;
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(ACCOUNT_KEY);
+    deleteCookie(SESSION_COOKIE_NAME);
   }
 
   function getSelectedClientId() {
@@ -276,6 +358,7 @@
   }
 
   async function verifySessionOnLoad() {
+    initCookieBanner();
     syncNavbar();
     if (!currentToken) return;
     try {
@@ -323,6 +406,7 @@
   window.JWAuth = {
     rpc,
     sendAccessEmail,
+    cookies: { set: setCookie, get: getCookie, remove: deleteCookie, hasConsent: hasCookieConsent },
     isLoggedIn: () => Boolean(currentToken && currentAccount),
     getToken: () => currentToken,
     getAccount: () => currentAccount,

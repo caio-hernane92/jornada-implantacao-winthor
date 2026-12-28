@@ -3400,3 +3400,707 @@ body {
   color: #64748B;
   margin-top: 2px;
 }
+
+/* =========================================================
+   COOKIE CONSENT BANNER (GLOBAL FOOTER, SHOWN ONCE)
+   ========================================================= */
+.jw-cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9990;
+  background: rgba(11, 31, 53, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(56, 211, 255, 0.35);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+  padding: 14px 20px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.jw-cookie-banner.is-hiding {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.jw-cookie-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.jw-cookie-text {
+  flex: 1 1 420px;
+  color: #E2E8F0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jw-cookie-text strong {
+  color: #FFFFFF;
+  margin-right: 8px;
+}
+
+.jw-cookie-btn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #00C8FF, #0284C7);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 200, 255, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.jw-cookie-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* =========================================================
+   GO-LIVE LOCK BANNER & LOCKED CHECKBOXES
+   ========================================================= */
+.golive-lock-banner {
+  margin: 16px 24px 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.golive-lock-banner strong {
+  color: #991B1B;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.golive-lock-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: #7F1D1D;
+  line-height: 1.5;
+}
+
+.task-check-wrap.is-locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-complete-phase:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+/* =========================================================
+   TERMO DE LIBERAÇÃO DE VIRADA & BANCOS HOMOLOGADOS (ETAPA 11)
+   ========================================================= */
+.termo-quadrant-card {
+  margin: 22px 24px 0;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.termo-quadrant-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 18px;
+}
+
+.termo-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0284C7;
+  margin-bottom: 4px;
+}
+
+.termo-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--totvs-navy);
+}
+
+.termo-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.termo-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.termo-progress-badge {
+  font-size: 12.5px;
+  color: #334155;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.termo-progress-badge.is-complete {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+
+.btn-emit-termo-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0B1F35, #0284C7);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-emit-termo-pdf:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.termo-gp-emit-note {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.termo-project-summary {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.termo-project-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--totvs-navy);
+}
+
+.termo-edit-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0284C7;
+  text-decoration: none;
+}
+
+.termo-edit-link:hover {
+  text-decoration: underline;
+}
+
+.termo-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+
+.termo-project-field {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.tpf-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+
+.tpf-val {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 2px;
+}
+
+.termo-contador-box {
+  background: #F0F9FF;
+  border: 1.5px solid #BAE6FD;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.termo-contador-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.termo-contador-head strong {
+  display: block;
+  font-size: 14px;
+  color: var(--totvs-navy);
+}
+
+.termo-contador-head small {
+  display: block;
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.termo-req-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #FEE2E2;
+  color: #B91C1C;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.termo-contador-status {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.termo-contador-status.is-ok {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.termo-contador-status.is-pending {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.termo-contador-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .termo-contador-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.termo-contador-btn-wrap {
+  padding-top: 24px;
+}
+
+.termo-help-text {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.termo-subgroup {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.termo-subgroup:last-child {
+  margin-bottom: 0;
+}
+
+.termo-subgroup-header {
+  background: #0B1F35;
+  color: #FFFFFF;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.termo-subgroup-header h5 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.termo-subgroup-header small {
+  display: block;
+  font-size: 11.5px;
+  color: #CBD5E1;
+  margin-top: 2px;
+}
+
+.termo-sub-count {
+  background: rgba(56, 211, 255, 0.2);
+  color: #38D3FF;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.termo-item-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 13px 16px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+
+.termo-item-row:last-child {
+  border-bottom: none;
+}
+
+.termo-item-row.is-answered {
+  background: #FAFFFD;
+}
+
+@media (max-width: 860px) {
+  .termo-item-row {
+    grid-template-columns: 32px 1fr;
+  }
+  .termo-item-controls {
+    grid-column: 1 / -1;
+  }
+}
+
+.termo-item-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: var(--totvs-navy);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.termo-item-text {
+  font-size: 13px;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+.termo-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.termo-item-meta.is-pending {
+  color: #94A3B8;
+  font-style: italic;
+}
+
+.termo-marked-tag {
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.termo-marked-tag.st-sim {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.termo-marked-tag.st-nao_aplicavel {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.termo-marked-tag.st-nao_executado {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.termo-lock-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  background: #F1F5F9;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.termo-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.termo-choice-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.termo-opt-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.termo-opt-btn:hover:not(:disabled) {
+  border-color: #0284C7;
+  color: #0369A1;
+  background: #F0F9FF;
+}
+
+.termo-opt-btn.opt-sim.is-selected {
+  background: #16A34A;
+  border-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.termo-opt-btn.opt-na.is-selected {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.termo-opt-btn.opt-ne.is-selected {
+  background: #D97706;
+  border-color: #D97706;
+  color: #FFFFFF;
+}
+
+.termo-opt-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.termo-opt-btn:disabled.is-selected {
+  opacity: 1;
+}
+
+.btn-termo-clear {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-termo-clear:hover {
+  background: #FEE2E2;
+}
+
+.termo-bancos-warning {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+.termo-warn-img {
+  width: 42px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.termo-bancos-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.termo-bancos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.termo-bancos-table th {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.termo-bancos-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.termo-bancos-table tr:last-child td {
+  border-bottom: none;
+}
+
+.btn-remove-banco {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-remove-banco:hover {
+  background: #FEE2E2;
+}
+
+/* =========================================================
+   IN-PAGE FULLSCREEN PDF PREVIEW OVERLAY (TERMO DE VIRADA)
+   ========================================================= */
+.termo-pdf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #1E293B;
+  display: flex;
+  flex-direction: column;
+}
+
+.termo-pdf-topbar {
+  background: #0B1F35;
+  color: #FFFFFF;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.termo-pdf-topbar-title strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.termo-pdf-topbar-title small {
+  display: block;
+  font-size: 11.5px;
+  color: #CBD5E1;
+  margin-top: 2px;
+}
+
+.termo-pdf-topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.termo-pdf-btn-print {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #00C8FF, #0284C7);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.termo-pdf-btn-close {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.termo-pdf-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #E5E7EB;
+}

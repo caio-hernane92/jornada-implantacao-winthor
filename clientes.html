@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -166,6 +166,7 @@
             <button type="button" class="filter-chip" data-cat="user">Usuários</button>
             <button type="button" class="filter-chip" data-cat="video">Vídeos Vistos</button>
             <button type="button" class="filter-chip" data-cat="task">Atividades</button>
+            <button type="button" class="filter-chip" data-cat="termo">Termo Virada</button>
             <button type="button" class="filter-chip" data-cat="phase">Etapas (GP)</button>
           </div>
         </div>
@@ -194,7 +195,7 @@
 
   <!-- MODAL 1: CREATE / EDIT CLIENT COMPANY -->
   <div id="clientEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clientEditorTitle">
-    <div class="modal-card modal-edit" style="max-width: 640px;">
+    <div class="modal-card modal-edit" style="max-width: 720px; max-height: 92vh; overflow-y: auto;">
       <div class="modal-header">
         <div>
           <span class="modal-routine-badge">Cadastro de Empresa / Projeto</span>
@@ -214,12 +215,36 @@
             <input id="ceEmail" type="email" class="form-input form-input-sm" placeholder="Ex: ti@alvorada.com.br" required />
           </div>
           <div>
-            <label class="form-label" for="ceContactName">Ponto Focal / Responsável</label>
-            <input id="ceContactName" type="text" class="form-input form-input-sm" placeholder="Ex: Carlos Mendes" />
+            <label class="form-label" for="ceProjectCode">Código do Projeto / Cliente</label>
+            <input id="ceProjectCode" type="text" class="form-input form-input-sm" placeholder="Ex: 10458 ou PRJ-2027-018" />
           </div>
           <div>
-            <label class="form-label" for="ceProjectCode">Código do Projeto / Proposta</label>
-            <input id="ceProjectCode" type="text" class="form-input form-input-sm" placeholder="Ex: PRJ-2027-018" />
+            <label class="form-label" for="ceCnpj">CNPJ</label>
+            <input id="ceCnpj" type="text" class="form-input form-input-sm" placeholder="Ex: 00.000.000/0001-00" />
+          </div>
+          <div>
+            <label class="form-label" for="ceRazaoSocial">Razão Social</label>
+            <input id="ceRazaoSocial" type="text" class="form-input form-input-sm" placeholder="Razão social completa (Termo de Virada)" />
+          </div>
+          <div>
+            <label class="form-label" for="ceNomeFantasia">Nome Fantasia</label>
+            <input id="ceNomeFantasia" type="text" class="form-input form-input-sm" placeholder="Nome fantasia da empresa" />
+          </div>
+          <div>
+            <label class="form-label" for="ceProprietario">Proprietário(a)</label>
+            <input id="ceProprietario" type="text" class="form-input form-input-sm" placeholder="Nome do proprietário (assinatura do Termo)" />
+          </div>
+          <div>
+            <label class="form-label" for="ceGpCliente">Gerente de Projeto do Cliente</label>
+            <input id="ceGpCliente" type="text" class="form-input form-input-sm" placeholder="Nome do GP do cliente (assinatura do Termo)" />
+          </div>
+          <div>
+            <label class="form-label" for="ceConsultor">Consultor de Implantação</label>
+            <input id="ceConsultor" type="text" class="form-input form-input-sm" placeholder="Nome do consultor (assinatura do Termo)" />
+          </div>
+          <div>
+            <label class="form-label" for="ceContactName">Ponto Focal / Responsável</label>
+            <input id="ceContactName" type="text" class="form-input form-input-sm" placeholder="Ex: Carlos Mendes" />
           </div>
           <div>
             <label class="form-label" for="ceStartDate">Data de Início do Projeto</label>
@@ -390,7 +415,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=14"></script>
-  <script src="auth.js?v=3"></script>
+  <script src="auth.js?v=4"></script>
   <script>
     (() => {
       let clients = [];
@@ -525,8 +550,10 @@
 
                   <div class="gp-company-details">
                     <span><strong>E-mail:</strong> ${c.email ? `<a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>` : "<em>Não informado</em>"}</span>
+                    ${c.cnpj ? `<span>·</span><span><strong>CNPJ:</strong> ${escapeHtml(c.cnpj)}</span>` : ""}
                     <span>·</span>
                     <span><strong>Ponto Focal:</strong> ${escapeHtml(c.contact_name || "—")}</span>
+                    ${c.consultor_implantacao ? `<span>·</span><span><strong>Consultor:</strong> ${escapeHtml(c.consultor_implantacao)}</span>` : ""}
                     <span>·</span>
                     <span><strong>Início:</strong> ${startDateStr}</span>
                   </div>
@@ -535,6 +562,7 @@
                     <span><strong>${c.phases_done || 0}/${totalPhases}</strong> etapas homologadas</span>
                     <span><strong>${c.tasks_done || 0}</strong> atividades marcadas</span>
                     <span><strong>${c.videos_done || 0}</strong> vídeos assistidos</span>
+                    <span><strong>${c.termo_done_count || 0}/21</strong> Termo Virada</span>
                     <span><strong>${c.comments_count || 0}</strong> comentários</span>
                   </div>
                 </div>
@@ -723,6 +751,12 @@
           document.getElementById("ceEmail").value = "";
           document.getElementById("ceContactName").value = "";
           document.getElementById("ceProjectCode").value = "";
+          document.getElementById("ceCnpj").value = "";
+          document.getElementById("ceRazaoSocial").value = "";
+          document.getElementById("ceNomeFantasia").value = "";
+          document.getElementById("ceProprietario").value = "";
+          document.getElementById("ceGpCliente").value = "";
+          document.getElementById("ceConsultor").value = "";
           document.getElementById("ceStartDate").value = new Date().toISOString().slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = true;
           document.getElementById("ceActive").checked = true;
@@ -736,6 +770,12 @@
           document.getElementById("ceEmail").value = client.email || "";
           document.getElementById("ceContactName").value = client.contact_name || "";
           document.getElementById("ceProjectCode").value = client.project_code || "";
+          document.getElementById("ceCnpj").value = client.cnpj || "";
+          document.getElementById("ceRazaoSocial").value = client.razao_social || "";
+          document.getElementById("ceNomeFantasia").value = client.nome_fantasia || "";
+          document.getElementById("ceProprietario").value = client.proprietario || "";
+          document.getElementById("ceGpCliente").value = client.gerente_projeto_cliente || "";
+          document.getElementById("ceConsultor").value = client.consultor_implantacao || "";
           document.getElementById("ceStartDate").value = (client.start_date || "").slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = Boolean(client.include_treino2);
           document.getElementById("ceActive").checked = client.active !== false;
@@ -778,7 +818,13 @@
             p_start_date: document.getElementById("ceStartDate").value || null,
             p_active: document.getElementById("ceActive").checked,
             p_init_username: initUser,
-            p_init_password: initPass
+            p_init_password: initPass,
+            p_cnpj: document.getElementById("ceCnpj").value.trim(),
+            p_razao_social: document.getElementById("ceRazaoSocial").value.trim(),
+            p_nome_fantasia: document.getElementById("ceNomeFantasia").value.trim(),
+            p_proprietario: document.getElementById("ceProprietario").value.trim(),
+            p_gerente_projeto_cliente: document.getElementById("ceGpCliente").value.trim(),
+            p_consultor_implantacao: document.getElementById("ceConsultor").value.trim()
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
@@ -1220,6 +1266,14 @@
             return { label: "✉ E-mail Enviado", cls: "cat-video" };
           case "access_email_failed":
             return { label: "⚠ Falha E-mail", cls: "is-uncheck" };
+          case "termo_item_marked":
+            return { label: "✓ Termo Marcado", cls: "cat-task" };
+          case "termo_item_cleared":
+            return { label: "Termo Desmarcado", cls: "is-uncheck" };
+          case "termo_contador_saved":
+            return { label: "Contador Salvo", cls: "cat-phase" };
+          case "termo_bancos_saved":
+            return { label: "Bancos Salvos", cls: "cat-video" };
           case "video_watched":
             return { label: "✓ Vídeo Assistido", cls: "cat-video" };
           case "video_unwatched":

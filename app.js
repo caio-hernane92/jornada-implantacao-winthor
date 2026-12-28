@@ -31,6 +31,8 @@
     completedTasks: new Set(),
     watchedVideos: new Set(),
     commentsByPhase: new Map(),
+    termoRespostas: new Map(),
+    termoLogs: [],
     journeyLoading: false
   };
 
@@ -229,10 +231,36 @@
     return `${task.id}::${ytId || idx}`;
   }
 
+  function getTermoStats() {
+    if (window.JWTermoVirada && typeof window.JWTermoVirada.getProgressStats === "function") {
+      return window.JWTermoVirada.getProgressStats(state.activeClient, state.termoRespostas);
+    }
+    const totalItems = 21;
+    const markedItems = state.termoRespostas ? state.termoRespostas.size : 0;
+    const contadorOk = Boolean(
+      state.activeClient &&
+      String(state.activeClient.contador_nome || "").trim() &&
+      String(state.activeClient.contador_crc_cpf || "").trim()
+    );
+    return {
+      totalItems,
+      markedItems,
+      contadorOk,
+      totalUnits: totalItems + 1,
+      doneUnits: markedItems + (contadorOk ? 1 : 0),
+      isComplete: markedItems >= totalItems && contadorOk
+    };
+  }
+
+  function isGoLiveBlocked() {
+    if (!isLoggedIn() || !state.activeClient) return false;
+    return !getTermoStats().isComplete;
+  }
+
   function computePhaseMetrics(phase) {
     const isPhaseDone = state.completedPhases.has(phase.id);
     const phaseDoneMeta = state.completedPhases.get(phase.id) || null;
-    const tasksTotal = phase.tasks.length;
+    let tasksTotal = phase.tasks.length;
     let tasksDone = 0;
     let videosTotal = 0;
     let videosDone = 0;
@@ -247,6 +275,13 @@
           if (state.watchedVideos.has(videoKeyFor(t, v, idx))) videosDone++;
         });
       }
+    }
+
+    // Include Termo de Liberação de Virada (21 items + mandatory accountant block) in Etapa 11 & overall project evolution
+    if (phase.id === "visita-inspecao") {
+      const ts = getTermoStats();
+      tasksTotal += ts.totalUnits;
+      tasksDone += ts.doneUnits;
     }
 
     let pct = 0;
@@ -622,9 +657,11 @@
          </button>`
       : "";
 
+    const goLiveTaskLocked = canTrack && String(task.id || "").startsWith("e12-") && isGoLiveBlocked();
+
     const checkCtrl = canTrack
-      ? `<label class="task-check-wrap" title="${isTaskDone ? "Atividade concluída (clique para desmarcar)" : "Marcar esta atividade como concluída"}">
-           <input type="checkbox" class="task-check-input" data-action="toggle-task" data-task-id="${task.id}" ${isTaskDone ? "checked" : ""} />
+      ? `<label class="task-check-wrap ${goLiveTaskLocked ? "is-locked" : ""}" title="${goLiveTaskLocked ? "Bloqueado: conclua 100% do Termo de Liberação de Virada na Etapa 11 (Visita de Inspeção) antes de marcar atividades de Go-Live." : (isTaskDone ? "Atividade concluída (clique para desmarcar)" : "Marcar esta atividade como concluída")}">
+           <input type="checkbox" class="task-check-input" data-action="toggle-task" data-task-id="${task.id}" ${isTaskDone ? "checked" : ""} ${goLiveTaskLocked ? "disabled" : ""} />
            <span class="task-check-box"></span>
          </label>`
       : "";
@@ -726,22 +763,46 @@
           </div>
         `;
       } else {
+        const blockGoLiveSignoff = phase.id === "go-live" && isGoLiveBlocked();
         stageSignoffHtml = `
           <div class="phase-signoff-bar">
             <div class="signoff-info">
               <span class="signoff-progress-pill">${pm.pct}% da etapa</span>
               <div>
                 <strong>${pm.tasksDone}/${pm.tasksTotal} atividades marcadas${pm.videosTotal > 0 ? ` · ${pm.videosDone}/${pm.videosTotal} vídeos vistos` : ""}</strong>
-                <small>${isGp ? "Como GP do projeto, você pode homologar oficialmente a conclusão desta etapa." : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
+                <small>${isGp ? (blockGoLiveSignoff ? "Homologação bloqueada até o Termo de Liberação de Virada (Etapa 11) estar 100% preenchido." : "Como GP do projeto, você pode homologar oficialmente a conclusão desta etapa.") : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
               </div>
             </div>
             ${isGp
-              ? `<button type="button" id="btnCompletePhase" class="btn-complete-phase">✓ Concluir Etapa (GP)</button>`
+              ? `<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${blockGoLiveSignoff ? "disabled title='Conclua 100% do Termo de Liberação de Virada na Etapa 11 primeiro.'" : ""}>✓ Concluir Etapa (GP)</button>`
               : `<span class="badge-gp-only">🔒 Homologação exclusiva do GP</span>`
             }
           </div>
         `;
       }
+    }
+
+    let goLiveGateHtml = "";
+    if (canTrack && phase.id === "go-live" && isGoLiveBlocked()) {
+      const ts = getTermoStats();
+      goLiveGateHtml = `
+        <div class="golive-lock-banner">
+          <div>
+            <strong>🔒 Etapa Go-Live bloqueada até a conclusão do Termo de Liberação de Virada</strong>
+            <p>Nenhuma atividade desta etapa pode ser marcada enquanto o <strong>Termo de Liberação de Virada</strong> (Etapa 11 — Visita de Inspeção) não estiver 100% preenchido. Status atual: <strong>${ts.markedItems}/${ts.totalItems} itens validados</strong> · Dados do Contador: <strong>${ts.contadorOk ? "Preenchido" : "Pendente"}</strong>.</p>
+          </div>
+          <button type="button" id="btnGoToVisitaInspecao" class="btn-primary-sm">Ir para Visita de Inspeção →</button>
+        </div>
+      `;
+    }
+
+    let termoQuadrantsHtml = "";
+    if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
+      termoQuadrantsHtml = window.JWTermoVirada.renderQuadrantsHtml({
+        client: state.activeClient,
+        termoMap: state.termoRespostas,
+        isGp
+      });
     }
 
     const commentsHtml = canTrack ? renderCommentsSectionHtml(phase) : "";
@@ -757,6 +818,7 @@
         <p class="detail-objective">${escapeHtml(phase.objective || phase.summary)}</p>
         ${stageSignoffHtml}
       </div>
+      ${goLiveGateHtml}
       <div class="tasks-container">
         ${groups.length === 0
           ? `<div class="empty-state">Nenhuma atividade corresponde aos filtros selecionados nesta etapa.</div>`
@@ -771,10 +833,30 @@
             `).join("")
         }
       </div>
+      ${termoQuadrantsHtml}
       ${commentsHtml}
     `;
 
     bindTaskActionButtons(phase);
+    const btnGoVisita = document.getElementById("btnGoToVisitaInspecao");
+    if (btnGoVisita) {
+      btnGoVisita.addEventListener("click", () => {
+        state.activePhaseId = "visita-inspecao";
+        renderAll();
+        const termoEl = document.getElementById("termoLiberacaoQuadrant");
+        if (termoEl) termoEl.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
+      window.JWTermoVirada.bindQuadrantEvents(elPhaseDetail, {
+        client: state.activeClient,
+        termoMap: state.termoRespostas,
+        termoLogs: state.termoLogs,
+        isGp,
+        onReload: loadClientJourney,
+        onToast: showToast
+      });
+    }
   }
 
   function renderCommentsSectionHtml(phase) {
@@ -1017,6 +1099,11 @@
 
   async function toggleTaskCompleted(taskId, completed) {
     if (!isLoggedIn() || !state.activeClient) return;
+    if (completed && String(taskId || "").startsWith("e12-") && isGoLiveBlocked()) {
+      showToast("Conclua 100% do Termo de Liberação de Virada (Etapa 11) antes de marcar atividades de Go-Live.");
+      renderAll();
+      return;
+    }
     if (completed) state.completedTasks.add(taskId);
     else state.completedTasks.delete(taskId);
     renderAll();
@@ -1089,6 +1176,8 @@
       state.completedTasks.clear();
       state.watchedVideos.clear();
       state.commentsByPhase.clear();
+      state.termoRespostas.clear();
+      state.termoLogs = [];
       renderAll();
       return;
     }
@@ -1114,9 +1203,17 @@
       state.completedTasks.clear();
       state.watchedVideos.clear();
       state.commentsByPhase.clear();
+      state.termoRespostas.clear();
+      state.termoLogs = Array.isArray(data.termo_logs) ? data.termo_logs : [];
 
       if (state.activeClient) {
         state.includeTreino2 = Boolean(state.activeClient.include_treino2);
+      }
+
+      for (const tr of (data.termo_respostas || [])) {
+        if (tr && tr.item_key) {
+          state.termoRespostas.set(tr.item_key, tr);
+        }
       }
 
       for (const item of (data.progress || [])) {
