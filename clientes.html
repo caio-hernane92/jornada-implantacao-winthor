@@ -35,6 +35,7 @@
         <a href="dba.html" class="nav-link">DBA</a>
         <a href="arquivos.html" class="nav-link">Arquivos</a>
         <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="tutorial.html" class="nav-link">Tutorial</a>
         <a href="contatos.html" class="nav-link">Contatos</a>
         <a href="clientes.html" class="nav-link nav-link-active hidden" data-gp-only="true">Gestão de Clientes</a>
       </nav>
@@ -277,6 +278,13 @@
               <label class="form-label" for="ceInitPassword">Senha Inicial</label>
               <input id="ceInitPassword" type="text" class="form-input form-input-sm" placeholder="Ex: Alvorada@2027" />
             </div>
+            <div style="grid-column: 1 / -1;">
+              <label class="form-label" for="ceInitUserProfile">Perfil do 1º Usuário</label>
+              <select id="ceInitUserProfile" class="form-input form-input-sm">
+                <option value="client">Usuário do Cliente</option>
+                <option value="consultant">Consultor do Projeto (acesso cliente + futuras abas exclusivas)</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -312,6 +320,12 @@
 
         <label class="form-label" for="ueUsername" style="margin-top:10px;">Login de Acesso *</label>
         <input id="ueUsername" type="text" class="form-input form-input-sm" placeholder="Ex: maria.alvorada" required />
+
+        <label class="form-label" for="ueUserProfile" style="margin-top:10px;">Perfil de Acesso *</label>
+        <select id="ueUserProfile" class="form-input form-input-sm">
+          <option value="client">Usuário do Cliente</option>
+          <option value="consultant">Consultor do Projeto (acesso cliente + futuras abas exclusivas)</option>
+        </select>
 
         <label class="form-label" for="uePassword" style="margin-top:10px;">Senha <span id="uePassHint">(obrigatória)</span></label>
         <input id="uePassword" type="text" class="form-input form-input-sm" placeholder="Defina a senha de acesso" />
@@ -605,6 +619,7 @@
                       <thead>
                         <tr>
                           <th>Nome do Usuário</th>
+                          <th>Perfil</th>
                           <th>E-mail</th>
                           <th>Login de Acesso</th>
                           <th>Status</th>
@@ -612,9 +627,16 @@
                         </tr>
                       </thead>
                       <tbody>
-                        ${users.map((u) => `
+                        ${users.map((u) => {
+                          const isCons = u.user_profile === "consultant";
+                          return `
                           <tr>
                             <td><strong>${escapeHtml(u.contact_name || u.username)}</strong></td>
+                            <td>
+                              <span class="gp-profile-pill ${isCons ? "prof-consultant" : "prof-client"}">
+                                ${isCons ? "Consultor" : "Cliente"}
+                              </span>
+                            </td>
                             <td>${u.email ? `<a href="mailto:${escapeHtml(u.email)}">${escapeHtml(u.email)}</a>` : "—"}</td>
                             <td><code>${escapeHtml(u.username)}</code></td>
                             <td>
@@ -634,7 +656,7 @@
                               </button>
                             </td>
                           </tr>
-                        `).join("")}
+                        `; }).join("")}
                       </tbody>
                     </table>
                   </div>
@@ -762,6 +784,7 @@
           document.getElementById("ceActive").checked = true;
           document.getElementById("ceInitUsername").value = "";
           document.getElementById("ceInitPassword").value = "";
+          document.getElementById("ceInitUserProfile").value = "client";
           initBox.classList.remove("hidden");
         } else {
           document.getElementById("clientEditorTitle").textContent = `Editar Cliente — ${client.company_name}`;
@@ -824,7 +847,8 @@
             p_nome_fantasia: document.getElementById("ceNomeFantasia").value.trim(),
             p_proprietario: document.getElementById("ceProprietario").value.trim(),
             p_gerente_projeto_cliente: document.getElementById("ceGpCliente").value.trim(),
-            p_consultor_implantacao: document.getElementById("ceConsultor").value.trim()
+            p_consultor_implantacao: document.getElementById("ceConsultor").value.trim(),
+            p_init_user_profile: document.getElementById("ceInitUserProfile").value || "client"
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
@@ -868,6 +892,7 @@
           document.getElementById("ueContactName").value = "";
           document.getElementById("ueEmail").value = client.email || "";
           document.getElementById("ueUsername").value = "";
+          document.getElementById("ueUserProfile").value = "client";
           document.getElementById("uePassword").value = "";
           document.getElementById("uePassHint").textContent = "(obrigatória)";
           document.getElementById("ueActive").checked = true;
@@ -877,6 +902,7 @@
           document.getElementById("ueContactName").value = user.contact_name || "";
           document.getElementById("ueEmail").value = user.email || "";
           document.getElementById("ueUsername").value = user.username || "";
+          document.getElementById("ueUserProfile").value = user.user_profile === "consultant" ? "consultant" : "client";
           document.getElementById("uePassword").value = "";
           document.getElementById("uePassHint").textContent = "(deixe em branco para manter a atual)";
           document.getElementById("ueActive").checked = user.active !== false;
@@ -912,7 +938,8 @@
             p_email: document.getElementById("ueEmail").value.trim(),
             p_username: document.getElementById("ueUsername").value.trim(),
             p_password: rawPass,
-            p_active: document.getElementById("ueActive").checked
+            p_active: document.getElementById("ueActive").checked,
+            p_user_profile: document.getElementById("ueUserProfile").value || "client"
           });
           closeUserModal();
           let toastMsg = uid ? "Usuário atualizado com sucesso!" : "Novo usuário adicionado ao cliente!";
@@ -924,6 +951,15 @@
             });
             toastMsg += mailRes.ok
               ? ` E-mail enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          } else if (uid) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedUser && savedUser.id) || uid,
+              password: "",
+              kind: "user_updated"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail de atualização (com links dos tutoriais) enviado para ${mailRes.recipient}.`
               : ` (E-mail não enviado: ${mailRes.error})`;
           }
           showToast(toastMsg);
@@ -1218,6 +1254,15 @@
             });
             toastMsg += mailRes.ok
               ? ` E-mail enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          } else if (uid) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedGp && savedGp.id) || uid,
+              password: "",
+              kind: "user_updated"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail de atualização (com links dos tutoriais) enviado para ${mailRes.recipient}.`
               : ` (E-mail não enviado: ${mailRes.error})`;
           }
           showToast(toastMsg);

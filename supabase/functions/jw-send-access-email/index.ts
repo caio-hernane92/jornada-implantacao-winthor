@@ -44,6 +44,7 @@ type Payload = {
   email: string;
   contact_name: string;
   role: "gp" | "client";
+  user_profile?: "client" | "consultant";
   company_name: string;
   project_code: string;
   start_date: string | null;
@@ -62,31 +63,77 @@ function credentialRow(label: string, value: string, mono = false) {
     </tr>`;
 }
 
-function buildEmail(p: Payload, password: string, kind: "welcome" | "password_reset") {
+function buildEmail(p: Payload, password: string, kind: "welcome" | "password_reset" | "user_updated") {
   const isGp = p.role === "gp";
+  const isConsultant = !isGp && p.user_profile === "consultant";
   const isReset = kind === "password_reset";
+  const isUpdate = kind === "user_updated";
   const firstName = (p.contact_name || p.username).split(" ")[0];
   const logoTotvs = `${SITE_URL}/assets/logo-totvs-white.png`;
   const logoWinthor = `${SITE_URL}/assets/winthor-symbol.png`;
   const year = new Date().getFullYear();
 
+  const TUTORIAL_VIDEOS = [
+    { num: "01", title: "Acesso ao Portal e Login", desc: "Primeiros passos, cronograma sugerido e acesso", url: `${SITE_URL}/tutorial.html#video-01` },
+    { num: "02", title: "Etapas e Atividades", desc: "Painel de evolução, filtros e rotinas", url: `${SITE_URL}/tutorial.html#video-02` },
+    { num: "03", title: "Como Marcar Atividades", desc: "Checklists, vídeos vistos e comentários", url: `${SITE_URL}/tutorial.html#video-03` },
+    { num: "04", title: "Visita de Inspeção e Termo de Virada", desc: "Preenchimento obrigatório para o Go-Live", url: `${SITE_URL}/tutorial.html#video-04` },
+    { num: "05", title: "Arquivos, Apostilas e Cronogramas", desc: "Essencial I, II, WMS e manuais TDN", url: `${SITE_URL}/tutorial.html#video-05` },
+    { num: "06", title: "Contatos e Links Úteis", desc: "TOTVS Oeste, suporte e portais oficiais", url: `${SITE_URL}/tutorial.html#video-06` },
+  ];
+
+  const tutorialsHtml = `
+    <tr><td style="padding:0 32px 22px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F0FDFD;border:1.5px solid #9CECEB;border-radius:12px;overflow:hidden;">
+        <tr><td style="background:#E6F8FA;padding:12px 16px;font-size:13px;font-weight:800;color:#0E7490;border-bottom:1px solid #9CECEB;">🎬 Tutoriais em Vídeo — Como usar o portal</td></tr>
+        <tr><td style="padding:10px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            ${TUTORIAL_VIDEOS.map((v) => `
+              <tr>
+                <td style="padding:6px 0;border-bottom:1px solid #E2F4F5;">
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" style="color:#0B1F35;text-decoration:none;font-size:13px;font-weight:800;">
+                    <span style="display:inline-block;background:#303030;color:#50D8D8;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px;">${v.num}</span>${esc(v.title)} ↗
+                  </a>
+                  <div style="font-size:11.5px;color:#475569;margin-top:2px;">${esc(v.desc)}</div>
+                </td>
+              </tr>`).join("")}
+          </table>
+          <div style="margin-top:12px;text-align:center;">
+            <a href="${SITE_URL}/tutorial.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#303030;color:#50D8D8;font-size:12.5px;font-weight:800;text-decoration:none;padding:9px 20px;border-radius:999px;">Ver todos os tutoriais no site →</a>
+          </div>
+        </td></tr>
+      </table>
+    </td></tr>`;
+
   const title = isReset
     ? `Sua senha de acesso foi <span style="color:#38D3FF;">redefinida</span>`
-    : isGp
-      ? `Bem-vindo(a) à equipe de <span style="color:#38D3FF;">Gestão WinThor</span>`
-      : `Seu acesso à <span style="color:#38D3FF;">Jornada de Implantação WinThor</span>`;
+    : isUpdate
+      ? `Seu cadastro foi <span style="color:#38D3FF;">atualizado</span>`
+      : isGp
+        ? `Bem-vindo(a) à equipe de <span style="color:#38D3FF;">Gestão WinThor</span>`
+        : isConsultant
+          ? `Seu acesso de <span style="color:#38D3FF;">Consultor do Projeto</span>`
+          : `Seu acesso à <span style="color:#38D3FF;">Jornada de Implantação WinThor</span>`;
 
   const intro = isReset
     ? `Olá, <strong>${esc(firstName)}</strong>! Sua senha de acesso ao portal <strong>Jornada de Implantação WinThor</strong> foi redefinida pelo Gerente de Projetos. Utilize os dados abaixo no seu próximo acesso.`
-    : isGp
-      ? `Olá, <strong>${esc(firstName)}</strong>! Você foi cadastrado(a) como <strong>Gerente de Projetos (GP)</strong> no portal <strong>Jornada de Implantação WinThor</strong>. Com este perfil você gerencia clientes e usuários, homologa a conclusão das etapas e acompanha o histórico de auditoria.`
-      : `Olá, <strong>${esc(firstName)}</strong>! A <strong>${esc(p.company_name)}</strong> já está com o acesso liberado ao portal <strong>Jornada de Implantação WinThor</strong>. Nele você acompanha o cronograma do projeto, as etapas e atividades, assiste aos vídeos tutoriais das rotinas e registra comentários com o seu Gerente de Projetos.`;
+    : isUpdate
+      ? `Olá, <strong>${esc(firstName)}</strong>! Seus dados cadastrais no portal <strong>Jornada de Implantação WinThor</strong>${p.company_name ? ` (<strong>${esc(p.company_name)}</strong>)` : ""} foram atualizados pelo Gerente de Projetos. Sua senha atual permanece a mesma.`
+      : isGp
+        ? `Olá, <strong>${esc(firstName)}</strong>! Você foi cadastrado(a) como <strong>Gerente de Projetos (GP)</strong> no portal <strong>Jornada de Implantação WinThor</strong>. Com este perfil você gerencia clientes e usuários, homologa a conclusão das etapas e acompanha o histórico de auditoria.`
+        : isConsultant
+          ? `Olá, <strong>${esc(firstName)}</strong>! Você foi cadastrado(a) com o perfil <strong>Consultor do Projeto</strong> para acompanhar a implantação da <strong>${esc(p.company_name)}</strong> na <strong>Jornada de Implantação WinThor</strong>. Você possui todo o acesso de acompanhamento da jornada e contará também com recursos exclusivos de consultoria.`
+          : `Olá, <strong>${esc(firstName)}</strong>! A <strong>${esc(p.company_name)}</strong> já está com o acesso liberado ao portal <strong>Jornada de Implantação WinThor</strong>. Nele você acompanha o cronograma do projeto, as etapas e atividades, assiste aos vídeos tutoriais das rotinas e registra comentários com o seu Gerente de Projetos.`;
 
   const subject = isReset
     ? "Sua senha da Jornada de Implantação WinThor foi redefinida"
-    : isGp
-      ? "Seu acesso de Gerente de Projetos à Jornada de Implantação WinThor"
-      : `Seu acesso à Jornada de Implantação WinThor${p.company_name ? ` — ${p.company_name}` : ""}`;
+    : isUpdate
+      ? `Seu acesso à Jornada de Implantação WinThor foi atualizado${p.company_name ? ` — ${p.company_name}` : ""}`
+      : isGp
+        ? "Seu acesso de Gerente de Projetos à Jornada de Implantação WinThor"
+        : isConsultant
+          ? `Acesso de Consultor do Projeto — Jornada WinThor${p.company_name ? ` (${p.company_name})` : ""}`
+          : `Seu acesso à Jornada de Implantação WinThor${p.company_name ? ` — ${p.company_name}` : ""}`;
 
   const startDate = p.start_date
     ? new Date(`${p.start_date}T12:00:00`).toLocaleDateString("pt-BR")
@@ -197,14 +244,18 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1.5px solid #BAE6FD;border-radius:12px;overflow:hidden;">
             <tr><td colspan="2" style="background:#F0F9FF;padding:12px 16px;font-size:13px;font-weight:800;color:#0369A1;border-bottom:1px solid #BAE6FD;">🔐 Seus dados de acesso</td></tr>
             ${credentialRow("Portal", SITE_URL.replace(/^https?:\/\//, ""))}
+            ${credentialRow("Perfil", isGp ? "Gerente de Projetos (GP)" : (isConsultant ? "Consultor do Projeto" : "Usuário do Cliente"))}
             ${credentialRow("Usuário", p.username, true)}
             ${p.email ? credentialRow("E-mail", p.email) : ""}
-            ${credentialRow(isReset ? "Nova senha" : "Senha", password, true)}
+            ${password ? credentialRow(isReset ? "Nova senha" : "Senha", password, true) : credentialRow("Senha", "Mantida (use sua senha atual)")}
           </table>
           <p style="margin:10px 2px 0;font-size:12px;color:#64748B;line-height:1.5;">O login pode ser feito com o <strong>usuário</strong> ou com o <strong>e-mail</strong>. Guarde esta senha em local seguro e não a compartilhe.</p>
         </td></tr>
 
         ${projectRows}
+
+        <!-- TUTORIAL VIDEOS -->
+        ${tutorialsHtml}
 
         <!-- CTA -->
         <tr><td align="center" style="padding:14px 32px 22px;">
@@ -248,10 +299,14 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
     `Olá, ${firstName}!`,
     "",
     `Portal: ${SITE_URL}/`,
+    `Perfil: ${isGp ? "Gerente de Projetos (GP)" : (isConsultant ? "Consultor do Projeto" : "Usuário do Cliente")}`,
     `Usuário: ${p.username}`,
     p.email ? `E-mail: ${p.email}` : "",
-    `${isReset ? "Nova senha" : "Senha"}: ${password}`,
+    password ? `${isReset ? "Nova senha" : "Senha"}: ${password}` : "Senha: Mantida (use sua senha atual)",
     !isGp && p.company_name ? `Empresa: ${p.company_name}` : "",
+    "",
+    "Tutoriais em vídeo (acesse no site):",
+    ...TUTORIAL_VIDEOS.map((v) => `${v.num}. ${v.title}: ${v.url}`),
     "",
     "Clique em Login no menu superior do portal e informe seu usuário (ou e-mail) e senha.",
     `Gerente de Projetos: ${p.actor_name}${p.actor_email ? ` (${p.actor_email})` : ""}${waNumber ? ` · WhatsApp: https://wa.me/${waNumber}` : ""}`,
@@ -276,11 +331,12 @@ Deno.serve(async (req) => {
 
   const token = String(body.token || "");
   const password = String(body.password || "");
-  const kind = body.kind === "password_reset" ? "password_reset" : "welcome";
+  const kind: "welcome" | "password_reset" | "user_updated" =
+    body.kind === "password_reset" ? "password_reset" : (body.kind === "user_updated" ? "user_updated" : "welcome");
   const targetUserId = body.target_user_id ? String(body.target_user_id) : null;
   const targetUsername = body.target_username ? String(body.target_username) : null;
 
-  if (!token || !password || (!targetUserId && !targetUsername)) {
+  if (!token || (!password && kind !== "user_updated") || (!targetUserId && !targetUsername)) {
     return json({ ok: false, error: "Dados insuficientes para enviar o e-mail." }, 400);
   }
 
@@ -289,12 +345,49 @@ Deno.serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data, error } = await admin.rpc("jw_email_access_payload", {
-    p_token: token,
-    p_target_user_id: targetUserId,
-    p_target_username: targetUsername,
-    p_password: password,
-  });
+  let data: unknown = null;
+  let error: { message?: string } | null = null;
+  if (kind === "user_updated" && !password) {
+    // Allow profile/email update notifications (with tutorial links) without exposing password
+    const { data: authData, error: authErr } = await admin.rpc("jw_me", { p_token: token });
+    if (authErr || !authData || (authData as Record<string, unknown>).role !== "gp") {
+      return json({ ok: false, error: "Acesso restrito ao Gerente de Projetos (GP)." }, 403);
+    }
+    const actor = authData as Record<string, unknown>;
+    const { data: actorRow } = await admin.from("jw_accounts").select("phone,email,contact_name").eq("id", String(actor.id || "")).single();
+    const q = admin.from("jw_accounts").select("id,username,email,contact_name,role,user_profile,active,client_id,company_name");
+    const { data: uRow, error: uErr } = targetUserId
+      ? await q.eq("id", targetUserId).single()
+      : await q.ilike("username", targetUsername || "").single();
+    if (uErr || !uRow) {
+      return json({ ok: false, error: "Usuário não encontrado." }, 404);
+    }
+    let cl: Record<string, unknown> | null = null;
+    if (uRow.client_id) {
+      const { data: cRow } = await admin.from("jw_clients").select("company_name,project_code,start_date,include_treino2,email").eq("id", uRow.client_id).single();
+      cl = cRow;
+    }
+    data = {
+      user_id: uRow.id, username: uRow.username, email: uRow.email || "",
+      contact_name: (uRow.contact_name || "").trim() || uRow.username,
+      role: uRow.role, user_profile: uRow.user_profile || "client",
+      company_name: String((cl && cl.company_name) || uRow.company_name || ""),
+      project_code: String((cl && cl.project_code) || ""),
+      start_date: (cl && cl.start_date) || null,
+      include_treino2: cl ? Boolean(cl.include_treino2) : true,
+      actor_id: String(actor.id || ""), actor_name: String((actorRow && actorRow.contact_name) || actor.contact_name || actor.username || "GP TOTVS"),
+      actor_email: String((actorRow && actorRow.email) || actor.email || ""), actor_phone: String((actorRow && actorRow.phone) || ""),
+    };
+  } else {
+    const res = await admin.rpc("jw_email_access_payload", {
+      p_token: token,
+      p_target_user_id: targetUserId,
+      p_target_username: targetUsername,
+      p_password: password,
+    });
+    data = res.data;
+    error = res.error;
+  }
 
   if (error || !data) {
     return json({ ok: false, error: error?.message || "Não foi possível validar o envio." }, 403);

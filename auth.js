@@ -195,6 +195,12 @@
       link.classList.toggle("hidden", !isGp);
     });
 
+    // 2b. Consultant-only tabs (accessible by Consultor do Projeto or GP)
+    const isConsultantOrGp = Boolean(loggedIn && (isGp || currentAccount.user_profile === "consultant"));
+    document.querySelectorAll('.nav-links [data-consultant-only="true"]').forEach((link) => {
+      link.classList.toggle("hidden", !isConsultantOrGp);
+    });
+
     // 3. Inject or update Login / User badge in .nav-links
     const nav = document.querySelector(".nav-links");
     if (!nav) return;
@@ -216,14 +222,17 @@
       `;
       authSlot.querySelector("#btnOpenLoginModal").addEventListener("click", () => openLoginModal());
     } else {
+      const isConsultant = !isGp && currentAccount.user_profile === "consultant";
       const displayLabel = isGp
         ? (currentAccount.contact_name || "GP TOTVS").split(" ").slice(0, 2).join(" ")
-        : currentAccount.company_name;
+        : (isConsultant ? (currentAccount.contact_name || currentAccount.username) : currentAccount.company_name);
+      const roleTagClass = isGp ? "tag-gp" : (isConsultant ? "tag-consultant" : "tag-client");
+      const roleTagText = isGp ? "GP" : (isConsultant ? "CONSULTOR" : "CLIENTE");
 
       authSlot.innerHTML = `
         <div class="jw-user-bar">
           <span class="jw-user-pill" title="${escapeHtml(currentAccount.company_name)} (${escapeHtml(currentAccount.username)})">
-            <span class="jw-role-tag ${isGp ? "tag-gp" : "tag-client"}">${isGp ? "GP" : "CLIENTE"}</span>
+            <span class="jw-role-tag ${roleTagClass}">${roleTagText}</span>
             <span class="jw-user-name">${escapeHtml(displayLabel)}</span>
           </span>
           <button type="button" id="btnNavLogout" class="btn-nav-logout" title="Sair da conta">Sair</button>
@@ -373,8 +382,8 @@
     }
   }
 
-  async function sendAccessEmail({ targetUserId = null, targetUsername = null, password, kind = "welcome" }) {
-    if (!currentToken || !password || (!targetUserId && !targetUsername)) {
+  async function sendAccessEmail({ targetUserId = null, targetUsername = null, password = "", kind = "welcome" }) {
+    if (!currentToken || (!password && kind !== "user_updated") || (!targetUserId && !targetUsername)) {
       return { ok: false, skipped: true, error: "Dados insuficientes para enviar o e-mail." };
     }
     try {
@@ -411,6 +420,8 @@
     getToken: () => currentToken,
     getAccount: () => currentAccount,
     isGp: () => Boolean(currentAccount && currentAccount.role === "gp"),
+    isConsultant: () => Boolean(currentAccount && currentAccount.user_profile === "consultant"),
+    getProfile: () => (!currentAccount ? null : (currentAccount.role === "gp" ? "gp" : (currentAccount.user_profile === "consultant" ? "consultant" : "client"))),
     getSelectedClientId,
     setSelectedClientId,
     openLoginModal,

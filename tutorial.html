@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial | TOTVS Distribuição e Varejo – Linha WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=27" />
+  <style>
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+    }
+    .tutorial-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tutorial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #93D5EA;
+    }
+    .tutorial-card:target {
+      border-color: #00B8D4;
+      box-shadow: 0 0 0 3px rgba(0, 184, 212, 0.25), var(--shadow-md);
+    }
+    .tutorial-player-wrap {
+      position: relative;
+      background: #1D1F20;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .tutorial-player-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #1D1F20;
+    }
+    .tutorial-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .tutorial-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tutorial-num-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #E6F8FA;
+      color: #006F7A;
+      border: 1px solid #B5ECEF;
+    }
+    .tutorial-dur {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .tutorial-title {
+      margin: 2px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .tutorial-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .tutorial-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #EDF2F7;
+    }
+    .btn-tutorial-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #00587A;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+    }
+    .btn-tutorial-dl:hover {
+      background: #E0F2FE;
+    }
+    .tutorial-tip {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: #F0FDFD;
+      border: 1px solid #9CECEB;
+      border-left: 4px solid #2AC9C9;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #164E63;
+      line-height: 1.5;
+    }
+    @media (max-width: 520px) {
+      .tutorial-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="totvs-logo" aria-label="TOTVS">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS" class="totvs-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="winthor-badge">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-icon" />
+          <div class="winthor-text">
+            <span class="winthor-line">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="etapas.html" class="nav-link hidden">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link">DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="tutorial.html" class="nav-link nav-link-active">Tutorial</a>
+        <a href="contatos.html" class="nav-link">Contatos</a>
+        <a href="clientes.html" class="nav-link hidden" data-gp-only="true">Gestão de Clientes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-compact">
+    <div class="hero-glow hero-glow-cyan"></div>
+    <div class="hero-glow hero-glow-purple"></div>
+    <div class="container">
+      <h1 class="hero-title">
+        Tutoriais em <span class="text-gradient">Vídeo</span>
+      </h1>
+      <p class="hero-desc">
+        Aprenda passo a passo como utilizar o portal da <strong>Jornada de Implantação WinThor</strong>. São <strong>6 vídeos curtos</strong> (menos de 1 minuto cada) em sequência lógica — disponíveis para todos, sem necessidade de login.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#lista-tutoriais" class="btn-primary">Assistir à Série Completa</a>
+        <a href="arquivos.html" class="btn-outline">Apostilas &amp; Cronogramas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS GRID SECTION -->
+  <section id="lista-tutoriais" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">GUIA RÁPIDO · ACESSO LIVRE</span>
+          <h2 class="section-title">Série Completa de Uso do Portal</h2>
+          <p class="section-subtitle">
+            Assista na ordem abaixo para dominar desde o primeiro login até o preenchimento obrigatório do Termo de Liberação de Virada.
+          </p>
+        </div>
+      </div>
+
+      <div class="tutorial-grid">
+        <article class="tutorial-card" id="video-01">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/01.jpg" src="tutoriais-video/01-acesso-e-login.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 01</span>
+              <span class="tutorial-dur">⏱ 0:46</span>
+            </div>
+            <h3 class="tutorial-title">Acesso ao Portal e Login</h3>
+            <p class="tutorial-desc">Como acessar o link recebido por e-mail, entender o cronograma sugerido (dependente das entregas do cliente), aceitar cookies e entrar com usuário e senha.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Primeiros passos</span>
+              <a href="tutoriais-video/01-acesso-e-login.mp4" download="01-acesso-e-login.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tutorial-card" id="video-02">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/02.jpg" src="tutoriais-video/02-etapas-e-atividades.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 02</span>
+              <span class="tutorial-dur">⏱ 0:45</span>
+            </div>
+            <h3 class="tutorial-title">Etapas e Atividades</h3>
+            <p class="tutorial-desc">Painel de evolução da empresa, navegação pelas 13 etapas, filtros por responsável (TOTVS, Cliente ou ambos), busca por rotina (ex.: 1301) e Fluxo Operacional Interativo.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Navegação</span>
+              <a href="tutoriais-video/02-etapas-e-atividades.mp4" download="02-etapas-e-atividades.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tutorial-card" id="video-03">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/03.jpg" src="tutoriais-video/03-marcando-atividades.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 03</span>
+              <span class="tutorial-dur">⏱ 0:41</span>
+            </div>
+            <h3 class="tutorial-title">Como Marcar Atividades</h3>
+            <p class="tutorial-desc">Como concluir rotinas, assistir aos tutoriais em vídeo, marcar <strong>Vídeo visto</strong>, registrar comentários com o GP e entender o bloqueio sequencial entre etapas.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Acompanhamento</span>
+              <a href="tutoriais-video/03-marcando-atividades.mp4" download="03-marcando-atividades.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tutorial-card" id="video-04">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/04.jpg" src="tutoriais-video/04-visita-inspecao-termo.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 04</span>
+              <span class="tutorial-dur">⏱ 0:52</span>
+            </div>
+            <h3 class="tutorial-title">Visita de Inspeção e Termo de Virada</h3>
+            <p class="tutorial-desc">Preenchimento obrigatório para liberar o <strong>Go-Live</strong>: Dados do Contador (CRC/CPF), 21 itens (Processos e Fiscal), confirmação com <strong>CONTINUAR</strong> e Bancos Homologados.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:#B45309;font-weight:700;">Obrigatório p/ Go-Live</span>
+              <a href="tutoriais-video/04-visita-inspecao-termo.mp4" download="04-visita-inspecao-termo.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tutorial-card" id="video-05">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/05.jpg" src="tutoriais-video/05-arquivos-e-manuais.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 05</span>
+              <span class="tutorial-dur">⏱ 0:43</span>
+            </div>
+            <h3 class="tutorial-title">Arquivos, Apostilas e Cronogramas</h3>
+            <p class="tutorial-desc">Onde baixar as apostilas em PDF, os cronogramas dos treinamentos Essencial I, Essencial II e WMS, manuais oficiais TDN e arquivos de Carga de Dados.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Documentação</span>
+              <a href="tutoriais-video/05-arquivos-e-manuais.mp4" download="05-arquivos-e-manuais.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tutorial-card" id="video-06">
+          <div class="tutorial-player-wrap">
+            <video controls preload="metadata" playsinline poster="tutoriais-video/thumbs/06.jpg" src="tutoriais-video/06-contatos-e-suporte.mp4"></video>
+          </div>
+          <div class="tutorial-body">
+            <div class="tutorial-meta">
+              <span class="tutorial-num-badge">Vídeo 06</span>
+              <span class="tutorial-dur">⏱ 0:41</span>
+            </div>
+            <h3 class="tutorial-title">Contatos e Links Úteis</h3>
+            <p class="tutorial-desc">Como buscar e filtrar contatos da equipe TOTVS Oeste, Suporte, Cloud e P&amp;D, e acessar o TCLOUD, Portal de Chamados, CCW, TDN/FAQ e playlists no YouTube.</p>
+            <div class="tutorial-actions">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Apoio e suporte</span>
+              <a href="tutoriais-video/06-contatos-e-suporte.mp4" download="06-contatos-e-suporte.mp4" class="btn-tutorial-dl">Baixar MP4 ↓</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="tutorial-tip">
+        <strong>Dica:</strong> Caso ainda não tenha recebido seu login ou senha, entre em contato com o seu Gerente de Projetos através da aba <a href="contatos.html" style="color:#0E7490;font-weight:700;">Contatos</a> ou pelo botão de WhatsApp na página inicial.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS" class="footer-logo-img" />
+      </div>
+      <div class="footer-center">
+        Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Totvs Oeste</strong></a>
+      </div>
+      <div class="footer-note">
+        Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-author-link"><strong>Caio Hernane Costa Lima</strong></a>
+      </div>
+    </div>
+  </footer>
+  <script src="auth.js?v=5"></script>
+</body>
+</html>

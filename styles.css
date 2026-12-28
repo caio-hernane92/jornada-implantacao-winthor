@@ -4364,3 +4364,29 @@ body {
   background: #0F766E;
   color: #FFFFFF;
 }
+
+/* Perfil Consultor do Projeto */
+.jw-role-tag.tag-consultant {
+  background: rgba(80, 216, 216, 0.22);
+  color: #7CF2F2;
+  border: 1px solid rgba(80, 216, 216, 0.55);
+}
+.gp-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.gp-profile-pill.prof-client {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+.gp-profile-pill.prof-consultant {
+  background: #E6F8FA;
+  color: #0E7490;
+  border: 1px solid #67E8F9;
+}
