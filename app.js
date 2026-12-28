@@ -817,6 +817,15 @@
 
     let stageSignoffHtml = "";
     if (canTrack && pm) {
+      const remainingPhaseTasks = phase.tasks.filter((t) => !state.completedTasks.has(t.id));
+      const blockGoLiveSignoff = phase.id === "go-live" && isGoLiveBlocked();
+      const visitaDisplayNum = getStageDisplayNumber("visita-inspecao", 11);
+      const markAllTasksBtnHtml = isGp && phase.tasks.length > 0
+        ? (remainingPhaseTasks.length === 0
+            ? `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" disabled title="Todas as atividades desta etapa já estão concluídas.">✓ Todas Concluídas</button>`
+            : `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" ${blockGoLiveSignoff ? `disabled title="Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro."` : `title="Marcar todas as ${remainingPhaseTasks.length} atividades pendentes desta etapa como concluídas (exclusivo GP)."`}>✓ Marcar Todas (${remainingPhaseTasks.length})</button>`)
+        : "";
+
       if (pm.isPhaseDone) {
         const doneDate = pm.phaseDoneMeta && pm.phaseDoneMeta.updatedAt
           ? new Date(pm.phaseDoneMeta.updatedAt).toLocaleDateString("pt-BR")
@@ -830,23 +839,21 @@
                 <small>Confirmada por ${escapeHtml(pm.phaseDoneMeta?.byName || "Gerente de Projetos")}${doneDate ? ` em ${doneDate}` : ""}</small>
               </div>
             </div>
-            ${isGp ? `<button type="button" id="btnReopenPhase" class="btn-reopen-phase">Reabrir Etapa</button>` : ""}
+            ${isGp ? `<div class="signoff-actions">${remainingPhaseTasks.length > 0 ? markAllTasksBtnHtml : ""}<button type="button" id="btnReopenPhase" class="btn-reopen-phase">Reabrir Etapa</button></div>` : ""}
           </div>
         `;
       } else {
-        const blockGoLiveSignoff = phase.id === "go-live" && isGoLiveBlocked();
-        const visitaDisplayNum = getStageDisplayNumber("visita-inspecao", 11);
         stageSignoffHtml = `
           <div class="phase-signoff-bar">
             <div class="signoff-info">
               <span class="signoff-progress-pill">${pm.pct}% da etapa</span>
               <div>
                 <strong>${pm.tasksDone}/${pm.tasksTotal} atividades marcadas${pm.videosTotal > 0 ? ` · ${pm.videosDone}/${pm.videosTotal} vídeos vistos` : ""}</strong>
-                <small>${isGp ? (blockGoLiveSignoff ? `Homologação bloqueada até o Termo de Liberação de Virada (Etapa ${visitaDisplayNum} — Visita de Inspeção) estar 100% preenchido.` : "Como GP do projeto, você pode homologar oficialmente a conclusão desta etapa.") : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
+                <small>${isGp ? (blockGoLiveSignoff ? `Homologação bloqueada até o Termo de Liberação de Virada (Etapa ${visitaDisplayNum} — Visita de Inspeção) estar 100% preenchido.` : "Como GP do projeto, você pode marcar todas as atividades ou homologar oficialmente a conclusão desta etapa.") : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
               </div>
             </div>
             ${isGp
-              ? `<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${blockGoLiveSignoff ? `disabled title="Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro."` : ""}>✓ Concluir Etapa (GP)</button>`
+              ? `<div class="signoff-actions">${markAllTasksBtnHtml}<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${blockGoLiveSignoff ? `disabled title="Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro."` : ""}>✓ Concluir Etapa (GP)</button></div>`
               : `<span class="badge-gp-only">🔒 Homologação exclusiva do GP</span>`
             }
           </div>
@@ -1035,6 +1042,10 @@
       });
     });
 
+    const btnCompleteAllTasks = document.getElementById("btnCompleteAllTasks");
+    if (btnCompleteAllTasks && currentPhase) {
+      btnCompleteAllTasks.addEventListener("click", () => completeAllPhaseTasks(currentPhase));
+    }
     const btnCompletePhase = document.getElementById("btnCompletePhase");
     if (btnCompletePhase && currentPhase) {
       btnCompletePhase.addEventListener("click", () => openPhaseConfirmModal(currentPhase, true));
@@ -1194,6 +1205,54 @@
     });
 
     setTimeout(() => input.focus(), 50);
+  }
+
+  async function completeAllPhaseTasks(phase) {
+    if (!isLoggedIn() || !isGpUser() || !state.activeClient || !phase) return;
+    if (phase.id === "go-live" && isGoLiveBlocked()) {
+      const vNum = getStageDisplayNumber("visita-inspecao", 11);
+      showToast(`Conclua 100% do Termo de Liberação de Virada (Etapa ${vNum} — Visita de Inspeção) antes de marcar atividades de Go-Live.`);
+      return;
+    }
+    const pendingTasks = phase.tasks.filter((t) => !state.completedTasks.has(t.id));
+    if (pendingTasks.length === 0) {
+      showToast("Todas as atividades desta etapa já estão concluídas.");
+      return;
+    }
+    const ok = window.confirm(
+      `Marcar todas as ${pendingTasks.length} atividades pendentes da etapa "${phase.displayNumber}. ${phase.title}" como concluídas para "${state.activeClient.company_name}"?`
+    );
+    if (!ok) return;
+
+    const btn = document.getElementById("btnCompleteAllTasks");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Marcando...";
+    }
+
+    const itemsPayload = pendingTasks.map((t) => ({
+      key: t.id,
+      label: `[Etapa ${phase.number}] ${t.routine ? `Rot. ${t.routine} — ` : ""}${t.title}`
+    }));
+
+    const prevSnapshot = new Set(state.completedTasks);
+    pendingTasks.forEach((t) => state.completedTasks.add(t.id));
+    renderAll();
+
+    try {
+      const res = await window.JWAuth.rpc("jw_gp_complete_phase_tasks", {
+        p_token: window.JWAuth.getToken(),
+        p_client_id: state.activeClient.id,
+        p_items: itemsPayload,
+        p_phase_label: `Etapa ${phase.displayNumber} — ${phase.title}`
+      });
+      const count = res && typeof res.updated_count === "number" ? res.updated_count : pendingTasks.length;
+      showToast(`${count} ${count === 1 ? "atividade marcada" : "atividades marcadas"} como concluídas!`);
+    } catch (err) {
+      state.completedTasks = prevSnapshot;
+      renderAll();
+      showToast(err.message || "Erro ao marcar todas as atividades.");
+    }
   }
 
   async function toggleTaskCompleted(taskId, completed) {

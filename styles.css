@@ -2582,6 +2582,41 @@ body {
   white-space: nowrap;
 }
 
+.signoff-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-mark-all-tasks {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #0284C7;
+  background: #E0F2FE;
+  color: #0369A1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, transform 0.16s, color 0.16s;
+}
+
+.btn-mark-all-tasks:hover:not(:disabled) {
+  background: #0284C7;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-mark-all-tasks:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #CBD5E1;
+  background: #F1F5F9;
+  color: #64748B;
+}
+
 .btn-complete-phase {
   padding: 9px 18px;
   border-radius: 999px;
