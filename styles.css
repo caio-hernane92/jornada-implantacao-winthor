@@ -71,7 +71,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .brand-group {
@@ -142,20 +142,53 @@ body {
   font-size: 11px;
   color: #8CA8BA;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brand-group {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 13px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .nav-link {
   color: #D2E4EF;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.2s;
+}
+
+.jw-nav-auth-slot,
+.jw-user-bar,
+.jw-user-pill,
+.jw-user-name,
+.btn-nav-logout {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1320px) {
+  .navbar-inner {
+    gap: 12px;
+  }
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-link {
+    font-size: 12.5px;
+  }
+  .winthor-sub {
+    display: none;
+  }
 }
 
 .nav-link:hover,
