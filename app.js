@@ -625,7 +625,7 @@
     return true;
   }
 
-  function renderTaskRow(task, phasePrefix = "", allowVideos = true) {
+  function renderTaskRow(task, phasePrefix = "", allowVideos = true, keepActionsCol = false) {
     const videos = allowVideos ? getTaskVideos(task) : [];
     const count = videos.length;
     const rCls = respClass(task.responsible);
@@ -719,7 +719,7 @@
          </label>`
       : "";
 
-    const showActionsCol = allowVideos || Boolean(customAction);
+    const showActionsCol = keepActionsCol || allowVideos || Boolean(customAction);
 
     return `
       <div class="task-row ${showActionsCol ? "" : "no-video-col"} ${isTaskDone ? "task-row-done" : ""}">
@@ -769,7 +769,7 @@
                    <span>Resultados encontrados</span>
                    <span class="group-count">${matches.length} itens</span>
                  </div>
-                 ${matches.map(({ phase, task }) => renderTaskRow(task, `Etapa ${phase.displayNumber}`, isVideoEnabledForTask(phase.number, task))).join("")}
+                 ${matches.map(({ phase, task }) => renderTaskRow(task, `Etapa ${phase.displayNumber}`, isVideoEnabledForTask(phase.number, task), true)).join("")}
                </div>`
           }
         </div>
@@ -887,7 +887,7 @@
                   <span>${escapeHtml(g.name)}</span>
                   <span class="group-count">${g.items.length} ${g.items.length === 1 ? "item" : "itens"}</span>
                 </div>
-                ${g.items.map((t) => renderTaskRow(t, "", isVideoEnabledForTask(phase.number, t))).join("")}
+                ${g.items.map((t) => renderTaskRow(t, "", isVideoEnabledForTask(phase.number, t), VIDEO_ENABLED_PHASES.has(phase.number))).join("")}
               </div>
             `).join("")
         }
