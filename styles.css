@@ -2407,6 +2407,16 @@ body {
   background: #E2E8F0;
 }
 
+.btn-gp-edit-inline {
+  border-color: #0284C7;
+  background: #FFFFFF;
+  color: #0369A1;
+}
+
+.btn-gp-edit-inline:hover {
+  background: #E0F2FE;
+}
+
 .journey-client-meta {
   display: flex;
   gap: 8px;

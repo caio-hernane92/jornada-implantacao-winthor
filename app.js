@@ -435,6 +435,7 @@
                   `).join("")}
                 </select>
                 <a href="clientes.html" class="btn-gp-inline" style="text-decoration:none;">Gestão de Clientes &amp; Usuários</a>
+                <button type="button" id="btnQuickEditClient" class="btn-gp-inline btn-gp-edit-inline" title="Editar dados cadastrais deste cliente">Editar Cliente</button>
               ` : `
                 <h3 class="journey-company-name">${escapeHtml(client.company_name)}</h3>
                 ${client.project_code ? `<span class="gp-code-pill">${escapeHtml(client.project_code)}</span>` : ""}
@@ -484,6 +485,10 @@
       sel.addEventListener("change", (e) => {
         window.JWAuth.setSelectedClientId(e.target.value);
       });
+    }
+    const btnQuickEdit = document.getElementById("btnQuickEditClient");
+    if (btnQuickEdit && isGp && state.activeClient) {
+      btnQuickEdit.addEventListener("click", () => openQuickEditClientModal(state.activeClient));
     }
   }
 
@@ -1194,6 +1199,149 @@
         }
       });
     });
+  }
+
+  // =========================================================
+  // QUICK EDIT CLIENT MODAL (GP ONLY — ETAPAS & ATIVIDADES)
+  // =========================================================
+  function openQuickEditClientModal(client) {
+    if (!isGpUser() || !client) return;
+
+    let modal = document.getElementById("quickEditClientModal");
+    if (modal) modal.remove();
+
+    modal = document.createElement("div");
+    modal.id = "quickEditClientModal";
+    modal.className = "modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "quickEditClientTitle");
+    modal.innerHTML = `
+      <div class="modal-card modal-edit" style="max-width: 720px; max-height: 92vh; overflow-y: auto;">
+        <div class="modal-header">
+          <div>
+            <span class="modal-routine-badge">Cadastro de Empresa / Projeto · GP</span>
+            <h3 id="quickEditClientTitle" class="modal-title">Editar Cliente</h3>
+          </div>
+          <button type="button" class="modal-close" id="btnCloseQuickEditClient" aria-label="Fechar">&times;</button>
+        </div>
+        <form id="quickEditClientForm" class="edit-form">
+          <div class="gp-form-grid">
+            <div>
+              <label class="form-label" for="qeCompanyName">Nome da Empresa / Cliente *</label>
+              <input id="qeCompanyName" type="text" class="form-input form-input-sm" value="${escapeHtml(client.company_name || "")}" placeholder="Ex: Distribuidora Alvorada Ltda" required />
+            </div>
+            <div>
+              <label class="form-label" for="qeEmail">E-mail Principal do Cliente</label>
+              <input id="qeEmail" type="email" class="form-input form-input-sm" value="${escapeHtml(client.email || "")}" placeholder="Ex: ti@alvorada.com.br" />
+            </div>
+            <div>
+              <label class="form-label" for="qeProjectCode">Código do Projeto / Cliente</label>
+              <input id="qeProjectCode" type="text" class="form-input form-input-sm" value="${escapeHtml(client.project_code || "")}" placeholder="Ex: 10458 ou PRJ-2027-018" />
+            </div>
+            <div>
+              <label class="form-label" for="qeCnpj">CNPJ</label>
+              <input id="qeCnpj" type="text" class="form-input form-input-sm" value="${escapeHtml(client.cnpj || "")}" placeholder="Ex: 00.000.000/0001-00" />
+            </div>
+            <div>
+              <label class="form-label" for="qeRazaoSocial">Razão Social</label>
+              <input id="qeRazaoSocial" type="text" class="form-input form-input-sm" value="${escapeHtml(client.razao_social || "")}" placeholder="Razão social completa (Termo de Virada)" />
+            </div>
+            <div>
+              <label class="form-label" for="qeNomeFantasia">Nome Fantasia</label>
+              <input id="qeNomeFantasia" type="text" class="form-input form-input-sm" value="${escapeHtml(client.nome_fantasia || "")}" placeholder="Nome fantasia da empresa" />
+            </div>
+            <div>
+              <label class="form-label" for="qeProprietario">Proprietário(a)</label>
+              <input id="qeProprietario" type="text" class="form-input form-input-sm" value="${escapeHtml(client.proprietario || "")}" placeholder="Nome do proprietário (assinatura do Termo)" />
+            </div>
+            <div>
+              <label class="form-label" for="qeGpCliente">Gerente de Projeto do Cliente</label>
+              <input id="qeGpCliente" type="text" class="form-input form-input-sm" value="${escapeHtml(client.gerente_projeto_cliente || "")}" placeholder="Se vazio, replica o nome do proprietário" />
+            </div>
+            <div>
+              <label class="form-label" for="qeConsultor">Consultor de Implantação</label>
+              <input id="qeConsultor" type="text" class="form-input form-input-sm" value="${escapeHtml(client.consultor_implantacao || "")}" placeholder="Nome do consultor (assinatura do Termo)" />
+            </div>
+            <div>
+              <label class="form-label" for="qeContactName">Ponto Focal / Responsável</label>
+              <input id="qeContactName" type="text" class="form-input form-input-sm" value="${escapeHtml(client.contact_name || "")}" placeholder="Ex: Carlos Mendes" />
+            </div>
+            <div>
+              <label class="form-label" for="qeStartDate">Data de Início do Projeto</label>
+              <input id="qeStartDate" type="date" class="form-input form-input-sm" value="${escapeHtml(client.start_date || "")}" />
+            </div>
+            <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+              <label class="gp-check-label">
+                <input id="qeActive" type="checkbox" ${client.active !== false ? "checked" : ""} />
+                <span>Projeto / Cliente <strong>Ativo</strong></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="gp-form-checks" style="margin-top:14px;">
+            <label class="gp-check-label">
+              <input id="qeIncludeTreino2" type="checkbox" ${client.include_treino2 !== false ? "checked" : ""} />
+              <span>Incluir <strong>Treinamento Essencial 2 (+ Replicação · 65 dias)</strong> no escopo deste cliente</span>
+            </label>
+          </div>
+
+          <p id="qeFormError" class="auth-error hidden"></p>
+
+          <div class="edit-form-actions" style="margin-top:18px;">
+            <button type="button" id="btnCancelQuickEditClient" class="btn-secondary-light">Cancelar</button>
+            <button type="submit" id="btnSubmitQuickEditClient" class="btn-primary-sm">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelector("#btnCloseQuickEditClient").addEventListener("click", close);
+    modal.querySelector("#btnCancelQuickEditClient").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+    modal.querySelector("#quickEditClientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = modal.querySelector("#qeFormError");
+      const btn = modal.querySelector("#btnSubmitQuickEditClient");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      try {
+        await window.JWAuth.rpc("jw_gp_save_client", {
+          p_token: window.JWAuth.getToken(),
+          p_client_id: client.id,
+          p_company_name: modal.querySelector("#qeCompanyName").value.trim(),
+          p_email: modal.querySelector("#qeEmail").value.trim(),
+          p_contact_name: modal.querySelector("#qeContactName").value.trim(),
+          p_project_code: modal.querySelector("#qeProjectCode").value.trim(),
+          p_include_treino2: modal.querySelector("#qeIncludeTreino2").checked,
+          p_start_date: modal.querySelector("#qeStartDate").value || null,
+          p_active: modal.querySelector("#qeActive").checked,
+          p_init_username: "",
+          p_init_password: "",
+          p_cnpj: modal.querySelector("#qeCnpj").value.trim(),
+          p_razao_social: modal.querySelector("#qeRazaoSocial").value.trim(),
+          p_nome_fantasia: modal.querySelector("#qeNomeFantasia").value.trim(),
+          p_proprietario: modal.querySelector("#qeProprietario").value.trim(),
+          p_gerente_projeto_cliente: modal.querySelector("#qeGpCliente").value.trim(),
+          p_consultor_implantacao: modal.querySelector("#qeConsultor").value.trim()
+        });
+        close();
+        await loadClientJourney();
+        showToast("Dados do cliente atualizados!");
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao salvar alterações do cliente.";
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Salvar Alterações";
+      }
+    });
+
+    setTimeout(() => modal.querySelector("#qeCompanyName").focus(), 50);
   }
 
   // =========================================================
