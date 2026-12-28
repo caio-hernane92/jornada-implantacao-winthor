@@ -178,14 +178,42 @@
   function getProgressStats(client, termoMap) {
     const totalItems = ALL_ITEMS.length; // 21
     let markedItems = 0;
+    let procTotal = 0;
+    let procMarked = 0;
+    let fiscTotal = 0;
+    let fiscMarked = 0;
     for (const item of ALL_ITEMS) {
-      if (termoMap && termoMap.has(item.key)) markedItems++;
+      const hasMark = Boolean(termoMap && termoMap.has(item.key));
+      if (hasMark) markedItems++;
+      if (item.section === "fiscal") {
+        fiscTotal++;
+        if (hasMark) fiscMarked++;
+      } else {
+        procTotal++;
+        if (hasMark) procMarked++;
+      }
     }
-    const contadorOk = hasContadorFilled(client);
+    const contadorNomeOk = Boolean(client && String(client.contador_nome || "").trim());
+    const contadorCrcOk = Boolean(client && String(client.contador_crc_cpf || "").trim());
+    const contadorOk = contadorNomeOk && contadorCrcOk;
     const totalUnits = totalItems + 1; // 21 items + mandatory accountant block
     const doneUnits = markedItems + (contadorOk ? 1 : 0);
     const isComplete = markedItems === totalItems && contadorOk;
-    return { totalItems, markedItems, contadorOk, totalUnits, doneUnits, isComplete };
+    return {
+      totalItems,
+      markedItems,
+      pendingItemsCount: totalItems - markedItems,
+      procTotal,
+      procMarked,
+      fiscTotal,
+      fiscMarked,
+      contadorNomeOk,
+      contadorCrcOk,
+      contadorOk,
+      totalUnits,
+      doneUnits,
+      isComplete
+    };
   }
 
   // =========================================================

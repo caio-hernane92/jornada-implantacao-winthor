@@ -236,15 +236,31 @@
       return window.JWTermoVirada.getProgressStats(state.activeClient, state.termoRespostas);
     }
     const totalItems = 21;
-    const markedItems = state.termoRespostas ? state.termoRespostas.size : 0;
-    const contadorOk = Boolean(
-      state.activeClient &&
-      String(state.activeClient.contador_nome || "").trim() &&
-      String(state.activeClient.contador_crc_cpf || "").trim()
-    );
+    const procTotal = 10;
+    const fiscTotal = 11;
+    let markedItems = 0;
+    let procMarked = 0;
+    let fiscMarked = 0;
+    if (state.termoRespostas && typeof state.termoRespostas.forEach === "function") {
+      state.termoRespostas.forEach((_val, key) => {
+        markedItems++;
+        if (String(key).startsWith("termo_fisc_")) fiscMarked++;
+        else procMarked++;
+      });
+    }
+    const contadorNomeOk = Boolean(state.activeClient && String(state.activeClient.contador_nome || "").trim());
+    const contadorCrcOk = Boolean(state.activeClient && String(state.activeClient.contador_crc_cpf || "").trim());
+    const contadorOk = contadorNomeOk && contadorCrcOk;
     return {
       totalItems,
       markedItems,
+      pendingItemsCount: Math.max(0, totalItems - markedItems),
+      procTotal,
+      procMarked,
+      fiscTotal,
+      fiscMarked,
+      contadorNomeOk,
+      contadorCrcOk,
       contadorOk,
       totalUnits: totalItems + 1,
       doneUnits: markedItems + (contadorOk ? 1 : 0),
@@ -842,11 +858,30 @@
     if (canTrack && phase.id === "go-live" && isGoLiveBlocked()) {
       const ts = getTermoStats();
       const visitaDisplayNum = getStageDisplayNumber("visita-inspecao", 11);
+      const missingContadorFields = [];
+      if (!ts.contadorNomeOk) missingContadorFields.push("Nome do Contador");
+      if (!ts.contadorCrcOk) missingContadorFields.push("Número CRC ou CPF");
+      const contadorDetail = ts.contadorOk
+        ? "Preenchido"
+        : `Pendente (falta preencher: ${missingContadorFields.join(" e ")})`;
+      const procMissing = Math.max(0, (ts.procTotal || 10) - (ts.procMarked || 0));
+      const fiscMissing = Math.max(0, (ts.fiscTotal || 11) - (ts.fiscMarked || 0));
       goLiveGateHtml = `
         <div class="golive-lock-banner">
-          <div>
-            <strong>🔒 Etapa Go-Live bloqueada até a conclusão do Termo de Liberação de Virada</strong>
-            <p>Nenhuma atividade desta etapa pode ser marcada enquanto o <strong>Termo de Liberação de Virada</strong> (Etapa ${visitaDisplayNum} — Visita de Inspeção) não estiver 100% preenchido. Status atual: <strong>${ts.markedItems}/${ts.totalItems} itens validados</strong> · Dados do Contador: <strong>${ts.contadorOk ? "Preenchido" : "Pendente"}</strong>.</p>
+          <div class="golive-lock-content">
+            <strong class="golive-lock-title">🔒 Etapa Go-Live bloqueada até a conclusão do Termo de Liberação de Virada</strong>
+            <p>Nenhuma atividade desta etapa pode ser marcada enquanto o <strong>Termo de Liberação de Virada</strong> (Etapa ${visitaDisplayNum} — Visita de Inspeção) não estiver 100% preenchido.</p>
+            <ul class="golive-lock-pending-list">
+              <li class="${procMissing === 0 ? "is-ok" : "is-pending"}">
+                <strong>Validações de Processos:</strong> ${ts.procMarked || 0}/${ts.procTotal || 10} — ${procMissing === 0 ? "OK" : `Pendente (${procMissing} ${procMissing === 1 ? "item restante" : "itens restantes"})`}
+              </li>
+              <li class="${fiscMissing === 0 ? "is-ok" : "is-pending"}">
+                <strong>Responsabilidade Fiscal/Tributária:</strong> ${ts.fiscMarked || 0}/${ts.fiscTotal || 11} — ${fiscMissing === 0 ? "OK" : `Pendente (${fiscMissing} ${fiscMissing === 1 ? "item restante" : "itens restantes"})`}
+              </li>
+              <li class="${ts.contadorOk ? "is-ok" : "is-pending"}">
+                <strong>Dados do Contador:</strong> ${escapeHtml(contadorDetail)}
+              </li>
+            </ul>
           </div>
           <button type="button" id="btnGoToVisitaInspecao" class="btn-primary-sm">Ir para Etapa ${visitaDisplayNum} — Visita de Inspeção →</button>
         </div>
