@@ -182,7 +182,7 @@
   // =========================================================
   // RENDER INTERACTIVE QUADRANTS INSIDE ETAPA 11 (VISITA DE INSPEÇÃO)
   // =========================================================
-  function renderQuadrantsHtml({ client, termoMap, isGp }) {
+  function renderQuadrantsHtml({ client, termoMap, isGp, visitaNumber = 11, goLiveNumber = 12 }) {
     if (!client) return "";
     const stats = getProgressStats(client, termoMap);
     const bancos = Array.isArray(client.termo_bancos) ? client.termo_bancos : [];
@@ -245,10 +245,10 @@
       <section class="termo-quadrant-card" id="termoLiberacaoQuadrant">
         <div class="termo-quadrant-header">
           <div>
-            <span class="termo-eyebrow">DOCUMENTO OFICIAL DE CERTIFICAÇÃO · ETAPA 11</span>
+            <span class="termo-eyebrow">DOCUMENTO OFICIAL DE CERTIFICAÇÃO · ETAPA ${visitaNumber} — VISITA DE INSPEÇÃO</span>
             <h4 class="termo-title">Termo de Liberação de Virada</h4>
             <p class="termo-subtitle">
-              Preencha os dados obrigatórios do contador e valide todos os 21 itens abaixo. O preenchimento completo é obrigatório para liberar a etapa <strong>12. Go-Live</strong> e compõe a evolução geral do projeto.
+              Preencha os dados obrigatórios do contador e valide todos os 21 itens abaixo. O preenchimento completo é obrigatório para liberar a etapa <strong>${goLiveNumber}. Go-Live</strong> e compõe a evolução geral do projeto.
             </p>
           </div>
           <div class="termo-header-right">
