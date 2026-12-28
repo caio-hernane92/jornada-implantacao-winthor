@@ -584,6 +584,15 @@
         elGlobalSearch.value = "";
         elBtnClearSearch.classList.add("hidden");
         renderAll();
+        // UX fix: smoothly return viewport to the top of the stage section when switching stages
+        const fasesSec = document.getElementById("fases-projeto");
+        if (fasesSec) {
+          const rect = fasesSec.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > 180) {
+            const targetTop = Math.max(0, window.scrollY + rect.top - 84);
+            window.scrollTo({ top: targetTop, behavior: "smooth" });
+          }
+        }
       });
     });
   }
@@ -631,15 +640,52 @@
       });
     }
 
-    const watchBtn = allowVideos && count > 0
+    const MIGRATION_TASK_ACTIONS = {
+      "e4-t96": {
+        label: "Manual Carga de Dados ↗",
+        url: "https://tdn.totvs.com/download/attachments/1047364347/MA072%20-%20Manual%20Carga%20de%20Dados%20v3.3.pdf?version=1&modificationDate=1779042535940&api=v2",
+        title: "Baixar layout de migração (Manual Carga de Dados v3.3 — MA072)",
+        isDownload: true
+      },
+      "e5-t95": {
+        label: "Manual Carga de Dados ↗",
+        url: "https://tdn.totvs.com/download/attachments/1047364347/MA072%20-%20Manual%20Carga%20de%20Dados%20v3.3.pdf?version=1&modificationDate=1779042535940&api=v2",
+        title: "Baixar layout de migração (Manual Carga de Dados v3.3 — MA072)",
+        isDownload: true
+      },
+      "e4-t97": {
+        label: "Validar TXT (TDN) ↗",
+        url: "https://tdn.totvs.com/display/SVGIW/Carga+de+Dados",
+        title: "Abrir página oficial Carga de Dados no TDN TOTVS",
+        isDownload: false
+      },
+      "e5-t96": {
+        label: "Validar TXT (TDN) ↗",
+        url: "https://tdn.totvs.com/display/SVGIW/Carga+de+Dados",
+        title: "Abrir página oficial Carga de Dados no TDN TOTVS",
+        isDownload: false
+      }
+    };
+    const customAction = MIGRATION_TASK_ACTIONS[task.id] || null;
+
+    const customActionBtn = customAction
+      ? `<a href="${customAction.url}" target="_blank" rel="noopener noreferrer" class="btn-migration-link ${customAction.isDownload ? "is-download" : ""}" title="${escapeHtml(customAction.title)}">
+           ${customAction.isDownload
+             ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
+             : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`}
+           <span>${escapeHtml(customAction.label)}</span>
+         </a>`
+      : "";
+
+    const watchBtn = !customAction && allowVideos && count > 0
       ? `<button class="btn-watch-yt" data-action="watch" data-task-id="${task.id}" type="button">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
            ${count === 1 ? "Tutorial" : `${count} Tutoriais`}
          </button>`
-      : (allowVideos && !state.consultantMode ? `<span class="badge-no-video">Tutorial em breve</span>` : "");
+      : (!customAction && allowVideos && !state.consultantMode ? `<span class="badge-no-video">Tutorial em breve</span>` : "");
 
     let watchedCtrl = "";
-    if (canTrack && allowVideos && count > 0) {
+    if (!customAction && canTrack && allowVideos && count > 0) {
       if (count === 1) {
         const seen = watchedInTask === 1;
         watchedCtrl = `
@@ -673,8 +719,10 @@
          </label>`
       : "";
 
+    const showActionsCol = allowVideos || Boolean(customAction);
+
     return `
-      <div class="task-row ${allowVideos ? "" : "no-video-col"} ${isTaskDone ? "task-row-done" : ""}">
+      <div class="task-row ${showActionsCol ? "" : "no-video-col"} ${isTaskDone ? "task-row-done" : ""}">
         <div class="task-left-cell">
           ${checkCtrl}
           <div class="task-routine ${task.routine ? "" : "empty"}" title="${task.routine ? "Rotina WinThor " + escapeHtml(task.routine) : "Atividade"}">
@@ -688,7 +736,7 @@
         <div>
           <span class="task-resp-badge resp-${rCls}">${escapeHtml(rLabel)}</span>
         </div>
-        ${allowVideos ? `<div class="task-actions">${watchBtn}${watchedCtrl}${editBtn}</div>` : ""}
+        ${showActionsCol ? `<div class="task-actions">${customActionBtn}${watchBtn}${watchedCtrl}${editBtn}</div>` : ""}
       </div>
     `;
   }
@@ -865,7 +913,12 @@
         termoLogs: state.termoLogs,
         isGp,
         onReload: loadClientJourney,
-        onToast: showToast
+        onToast: showToast,
+        onDraftChange: () => {
+          const prevScroll = window.scrollY;
+          renderAll();
+          window.scrollTo({ top: prevScroll });
+        }
       });
     }
   }

@@ -139,6 +139,15 @@
     NAO_EXECUTADO: "Não Executado"
   };
 
+  // Unsaved draft selections keyed by `${clientId}` -> Map<itemKey, status>
+  const draftByClient = new Map();
+
+  function getClientDraft(clientId) {
+    if (!clientId) return new Map();
+    if (!draftByClient.has(clientId)) draftByClient.set(clientId, new Map());
+    return draftByClient.get(clientId);
+  }
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -190,21 +199,32 @@
       ? bancos
       : [{ codigo: "", nome_banco: "", boleto: "NÃO", tipo: "REGISTRADA", custodia: "NÃO" }];
 
+    const draft = getClientDraft(client.id);
+
     const renderGroupRows = (items) =>
       items.map((item) => {
         const resp = termoMap.get(item.key);
+        const draftVal = draft.get(item.key);
         const lockedForUser = Boolean(resp && !isGp);
-        const statusVal = resp ? resp.status : "";
-        const metaLine = resp
-          ? `<div class="termo-item-meta">
-               <span class="termo-marked-tag st-${statusVal.toLowerCase()}">✓ ${esc(STATUS_LABELS[statusVal] || statusVal)}</span>
+        const effectiveStatus = draftVal || (resp ? resp.status : "");
+        const hasPendingDraft = Boolean(draftVal && (!resp || resp.status !== draftVal));
+
+        let metaLine = `<div class="termo-item-meta is-pending">Aguardando marcação</div>`;
+        if (hasPendingDraft) {
+          metaLine = `<div class="termo-item-meta">
+               <span class="termo-draft-tag">● Pendente de salvar: ${esc(STATUS_LABELS[draftVal] || draftVal)}</span>
+               <span>Clique em <strong>Salvar Marcações</strong> abaixo para confirmar.</span>
+             </div>`;
+        } else if (resp) {
+          metaLine = `<div class="termo-item-meta">
+               <span class="termo-marked-tag st-${resp.status.toLowerCase()}">✓ ${esc(STATUS_LABELS[resp.status] || resp.status)}</span>
                <span>Marcado por <strong>${esc(resp.marked_by_name || resp.marked_by_username)}</strong> em ${esc(formatDateTimeBr(resp.marked_at))}</span>
                ${lockedForUser ? `<span class="termo-lock-pill">🔒 Somente o GP pode desmarcar</span>` : ""}
-             </div>`
-          : `<div class="termo-item-meta is-pending">Aguardando marcação</div>`;
+             </div>`;
+        }
 
         return `
-          <div class="termo-item-row ${resp ? "is-answered" : ""}" data-termo-key="${item.key}">
+          <div class="termo-item-row ${resp ? "is-answered" : ""} ${hasPendingDraft ? "is-draft" : ""}" data-termo-key="${item.key}">
             <div class="termo-item-num">${item.number}</div>
             <div class="termo-item-body">
               <div class="termo-item-text">${esc(item.text)}</div>
@@ -212,13 +232,13 @@
             </div>
             <div class="termo-item-controls">
               <div class="termo-choice-group" role="group" aria-label="Item ${item.number}">
-                <button type="button" class="termo-opt-btn opt-sim ${statusVal === "SIM" ? "is-selected" : ""}"
+                <button type="button" class="termo-opt-btn opt-sim ${effectiveStatus === "SIM" ? "is-selected" : ""}"
                   data-termo-choose="${item.key}" data-termo-section="${item.section}" data-termo-num="${item.number}" data-termo-status="SIM"
                   ${lockedForUser ? "disabled" : ""}>Sim</button>
-                <button type="button" class="termo-opt-btn opt-na ${statusVal === "NAO_APLICAVEL" ? "is-selected" : ""}"
+                <button type="button" class="termo-opt-btn opt-na ${effectiveStatus === "NAO_APLICAVEL" ? "is-selected" : ""}"
                   data-termo-choose="${item.key}" data-termo-section="${item.section}" data-termo-num="${item.number}" data-termo-status="NAO_APLICAVEL"
                   ${lockedForUser ? "disabled" : ""}>Não Aplicável</button>
-                <button type="button" class="termo-opt-btn opt-ne ${statusVal === "NAO_EXECUTADO" ? "is-selected" : ""}"
+                <button type="button" class="termo-opt-btn opt-ne ${effectiveStatus === "NAO_EXECUTADO" ? "is-selected" : ""}"
                   data-termo-choose="${item.key}" data-termo-section="${item.section}" data-termo-num="${item.number}" data-termo-status="NAO_EXECUTADO"
                   ${lockedForUser ? "disabled" : ""}>Não Executado</button>
               </div>
@@ -229,6 +249,29 @@
           </div>
         `;
       }).join("");
+
+    const renderSubgroupFooter = (section, items) => {
+      const pendingCount = items.filter((i) => draft.has(i.key)).length;
+      const savedCount = items.filter((i) => termoMap.has(i.key)).length;
+      const canClear = pendingCount > 0 || (isGp && savedCount > 0);
+      return `
+        <div class="termo-subgroup-footer">
+          <div class="termo-subgroup-footer-info">
+            ${pendingCount > 0
+              ? `<strong>${pendingCount} marcação(ões) pendente(s)</strong> — clique em <strong>Salvar Marcações</strong> para confirmar com a palavra <strong>CONTINUAR</strong>.`
+              : `<span>${savedCount}/${items.length} item(ns) salvo(s) neste quadrante. Selecione as opções acima e clique em <strong>Salvar Marcações</strong>.</span>`}
+          </div>
+          <div class="termo-subgroup-footer-actions">
+            <button type="button" class="btn-secondary-light btn-clear-section" data-clear-section="${section}" ${canClear ? "" : "disabled"}>
+              Limpar Marcações
+            </button>
+            <button type="button" class="btn-primary-sm btn-save-section" data-save-section="${section}">
+              ${pendingCount > 0 ? `Salvar Marcações (${pendingCount})` : "Salvar Marcações"}
+            </button>
+          </div>
+        </div>
+      `;
+    };
 
     const projectInfoFields = [
       { label: "Código", val: client.project_code || "—" },
@@ -310,31 +353,33 @@
         </form>
 
         <!-- SUBGRUPO 1: VALIDAÇÕES DE PROCESSOS (TERMO DE ACEITE DA IMPLANTAÇÃO) -->
-        <div class="termo-subgroup">
+        <div class="termo-subgroup" data-termo-subgroup="processos">
           <div class="termo-subgroup-header">
             <div>
               <h5>1. Validações de Processos — Termo de Aceite da Implantação</h5>
-              <small>Selecione Sim, Não Aplicável ou Não Executado para cada item. Após confirmado com a palavra CONTINUAR, somente o GP pode desmarcar.</small>
+              <small>Selecione Sim, Não Aplicável ou Não Executado nos itens e depois clique em <strong>Salvar Marcações</strong> para confirmar tudo de uma vez.</small>
             </div>
             <span class="termo-sub-count">${PROCESSOS_ITEMS.filter((i) => termoMap.has(i.key)).length}/${PROCESSOS_ITEMS.length}</span>
           </div>
           <div class="termo-items-list">
             ${renderGroupRows(PROCESSOS_ITEMS)}
           </div>
+          ${renderSubgroupFooter("processos", PROCESSOS_ITEMS)}
         </div>
 
         <!-- SUBGRUPO 2: TERMO DE RESPONSABILIDADE FISCAL E TRIBUTÁRIA -->
-        <div class="termo-subgroup">
+        <div class="termo-subgroup" data-termo-subgroup="fiscal">
           <div class="termo-subgroup-header">
             <div>
               <h5>2. Termo de Responsabilidade Fiscal e Tributária</h5>
-              <small>Validações fiscais e tributárias acompanhadas pelo contador ou responsável fiscal da empresa.</small>
+              <small>Validações fiscais e tributárias acompanhadas pelo contador ou responsável fiscal da empresa. Clique em <strong>Salvar Marcações</strong> ao final.</small>
             </div>
             <span class="termo-sub-count">${FISCAL_ITEMS.filter((i) => termoMap.has(i.key)).length}/${FISCAL_ITEMS.length}</span>
           </div>
           <div class="termo-items-list">
             ${renderGroupRows(FISCAL_ITEMS)}
           </div>
+          ${renderSubgroupFooter("fiscal", FISCAL_ITEMS)}
         </div>
       </section>
 
@@ -417,16 +462,15 @@
   }
 
   // =========================================================
-  // CONFIRMATION MODAL (TYPE "CONTINUAR" TO CONFIRM MARKING)
+  // CONFIRMATION MODAL (TYPE "CONTINUAR" TO SAVE SUBGROUP)
   // =========================================================
-  function openTermoConfirmModal({ item, status, client, onConfirm }) {
+  function openTermoSaveModal({ section, pendingItems, client, onConfirm }) {
     const existing = document.getElementById("termoConfirmModal");
     if (existing) existing.remove();
 
-    const statusLabel = STATUS_LABELS[status] || status;
-    const sectionLabel = item.section === "processos"
-      ? "Validações de Processos (Termo de Aceite)"
-      : "Termo de Responsabilidade Fiscal/Tributária";
+    const sectionLabel = section === "processos"
+      ? "1. Validações de Processos (Termo de Aceite)"
+      : "2. Termo de Responsabilidade Fiscal/Tributária";
 
     const modal = document.createElement("div");
     modal.id = "termoConfirmModal";
@@ -435,30 +479,32 @@
       <div class="modal-card modal-edit" style="max-width: 520px;">
         <div class="modal-header">
           <div>
-            <span class="modal-routine-badge">${esc(sectionLabel)} · Item ${item.number}</span>
-            <h3 class="modal-title">Confirmar Marcação no Termo?</h3>
+            <span class="modal-routine-badge">${esc(sectionLabel)}</span>
+            <h3 class="modal-title">Confirmar e Salvar Marcações?</h3>
           </div>
           <button type="button" class="modal-close" id="btnCloseTermoConfirm">&times;</button>
         </div>
-        <form id="termoConfirmForm" class="edit-form">
+        <form id="termoConfirmForm" class="edit-form" novalidate>
           <div class="phase-confirm-alert">
-            <strong>Tem certeza que está marcando este item como <u>${esc(statusLabel.toUpperCase())}</u>?</strong>
-            <div style="margin-top:8px;font-size:12.5px;color:#334155;line-height:1.45;">"${esc(item.text)}"</div>
+            <strong>Você está salvando ${pendingItems.length} marcação(ões) no quadrante <u>${esc(sectionLabel)}</u>:</strong>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:12px;color:#334155;max-height:140px;overflow-y:auto;">
+              ${pendingItems.map((it) => `<li><strong>Item ${it.item_number}:</strong> ${esc(STATUS_LABELS[it.status] || it.status)}</li>`).join("")}
+            </ul>
             <div style="margin-top:8px;font-size:12px;color:#991B1B;font-weight:700;">
-              Atenção: após confirmar, esta marcação ficará registrada em log com seu nome e horário e somente o Gerente de Projetos (GP) poderá desmarcá-la.
+              Atenção: após salvar, todas as marcações ficarão registradas em log com seu nome e horário e somente o Gerente de Projetos (GP) poderá desmarcá-las.
             </div>
           </div>
 
           <label for="inputTermoContinuar" class="form-label" style="margin-top:14px;">
-            Digite a palavra <strong>CONTINUAR</strong> abaixo para confirmar a marcação:
+            Digite a palavra <strong>CONTINUAR</strong> abaixo para confirmar o salvamento:
           </label>
-          <input id="inputTermoContinuar" type="text" class="form-input" placeholder="Digite CONTINUAR para habilitar..." autocomplete="off" required />
+          <input id="inputTermoContinuar" type="text" class="form-input" placeholder="Digite CONTINUAR para confirmar..." autocomplete="off" />
           <p id="termoConfirmErr" class="auth-error hidden"></p>
 
           <div class="edit-form-actions" style="margin-top:18px;">
             <button type="button" id="btnCancelTermoConfirm" class="btn-secondary-light">Cancelar</button>
-            <button type="submit" id="btnSubmitTermoConfirm" class="btn-primary-sm" disabled>
-              Confirmar como ${esc(statusLabel)}
+            <button type="submit" id="btnSubmitTermoConfirm" class="btn-primary-sm">
+              Confirmar e Salvar
             </button>
           </div>
         </form>
@@ -476,25 +522,33 @@
     modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 
     input.addEventListener("input", () => {
-      submitBtn.disabled = input.value.trim().toUpperCase() !== "CONTINUAR";
+      if (!errEl.classList.contains("hidden")) errEl.classList.add("hidden");
     });
 
     modal.querySelector("#termoConfirmForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const typed = input.value.trim().toUpperCase();
-      if (typed !== "CONTINUAR") return;
+      if (typed !== "CONTINUAR") {
+        errEl.textContent = typed === ""
+          ? "Por favor, digite a palavra CONTINUAR no campo acima antes de confirmar."
+          : "Palavra incorreta. Digite exatamente CONTINUAR para confirmar o salvamento.";
+        errEl.classList.remove("hidden");
+        input.focus();
+        return;
+      }
+
       submitBtn.disabled = true;
-      submitBtn.textContent = "Gravando...";
+      submitBtn.textContent = "Salvando...";
       errEl.classList.add("hidden");
 
       try {
         await onConfirm(typed);
         close();
       } catch (err) {
-        errEl.textContent = (err && err.message) || "Erro ao registrar marcação.";
+        errEl.textContent = (err && err.message) || "Erro ao registrar marcações.";
         errEl.classList.remove("hidden");
         submitBtn.disabled = false;
-        submitBtn.textContent = `Confirmar como ${statusLabel}`;
+        submitBtn.textContent = "Confirmar e Salvar";
       }
     });
 
@@ -504,41 +558,125 @@
   // =========================================================
   // BIND INTERACTIVE EVENTS ON VISITA DE INSPEÇÃO
   // =========================================================
-  function bindQuadrantEvents(rootEl, { client, termoMap, termoLogs, isGp, onReload, onToast }) {
+  function bindQuadrantEvents(rootEl, { client, termoMap, termoLogs, isGp, onReload, onToast, onDraftChange }) {
     if (!rootEl || !client) return;
+    const draft = getClientDraft(client.id);
 
-    // 1. Mark any item (Sim / Não Aplicável / Não Executado) -> open CONTINUAR modal
+    const rerenderSelf = () => {
+      if (typeof onDraftChange === "function") onDraftChange();
+    };
+
+    // 1. Stage item choice locally (NO confirmation modal per item)
     rootEl.querySelectorAll("[data-termo-choose]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.termoChoose;
         const status = btn.dataset.termoStatus;
-        const item = ALL_ITEMS.find((x) => x.key === key);
-        if (!item) return;
+        const resp = termoMap.get(key);
+        if (resp && !isGp) return;
 
-        openTermoConfirmModal({
-          item,
-          status,
+        // Toggle draft: clicking the already-staged draft removes it; clicking a value stages it
+        if (draft.get(key) === status) {
+          draft.delete(key);
+        } else if (resp && resp.status === status) {
+          draft.delete(key);
+        } else {
+          draft.set(key, status);
+        }
+        rerenderSelf();
+      });
+    });
+
+    // 2. Save subgroup button -> opens CONTINUAR modal with validation
+    rootEl.querySelectorAll("[data-save-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const section = btn.dataset.saveSection;
+        const items = section === "processos" ? PROCESSOS_ITEMS : FISCAL_ITEMS;
+        const groupShort = section === "processos" ? "Termo Aceite" : "Termo Fiscal";
+
+        const pendingItems = items
+          .filter((it) => draft.has(it.key))
+          .map((it) => ({
+            item_key: it.key,
+            item_number: it.number,
+            item_label: `[${groupShort}] Item ${it.number}: ${it.text.slice(0, 90)}`,
+            status: draft.get(it.key)
+          }));
+
+        if (pendingItems.length === 0) {
+          onToast("Nenhuma marcação nova ou alterada neste quadrante para salvar.");
+          return;
+        }
+
+        openTermoSaveModal({
+          section,
+          pendingItems,
           client,
           onConfirm: async (typedWord) => {
-            const groupShort = item.section === "processos" ? "Termo Aceite" : "Termo Fiscal";
-            await window.JWAuth.rpc("jw_save_termo_item", {
+            await window.JWAuth.rpc("jw_save_termo_batch", {
               p_token: window.JWAuth.getToken(),
               p_client_id: client.id,
-              p_section: item.section,
-              p_item_key: item.key,
-              p_item_number: item.number,
-              p_item_label: `[${groupShort}] Item ${item.number}: ${item.text.slice(0, 90)}`,
-              p_status: status,
+              p_section: section,
+              p_items: pendingItems,
               p_confirmation_text: typedWord
             });
-            onToast(`Item ${item.number} marcado como ${STATUS_LABELS[status]}!`);
+            pendingItems.forEach((it) => draft.delete(it.item_key));
+            onToast(`${pendingItems.length} marcação(ões) salva(s) com sucesso!`);
             await onReload();
           }
         });
       });
     });
 
-    // 2. Unmark item (GP ONLY)
+    // 3. Clear subgroup button (clears drafts for Client; clears drafts + saved DB rows for GP)
+    rootEl.querySelectorAll("[data-clear-section]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const section = btn.dataset.clearSection;
+        const items = section === "processos" ? PROCESSOS_ITEMS : FISCAL_ITEMS;
+        const pendingCount = items.filter((it) => draft.has(it.key)).length;
+        const savedCount = items.filter((it) => termoMap.has(it.key)).length;
+
+        if (!isGp) {
+          if (pendingCount === 0) {
+            onToast("Somente o Gerente de Projetos (GP) pode limpar marcações já salvas.");
+            return;
+          }
+          items.forEach((it) => draft.delete(it.key));
+          onToast("Rascunhos pendentes deste quadrante foram limpos.");
+          rerenderSelf();
+          return;
+        }
+
+        const label = section === "processos"
+          ? "1. Validações de Processos (Termo de Aceite)"
+          : "2. Termo de Responsabilidade Fiscal e Tributária";
+
+        if (savedCount === 0 && pendingCount > 0) {
+          items.forEach((it) => draft.delete(it.key));
+          onToast("Rascunhos pendentes deste quadrante foram limpos.");
+          rerenderSelf();
+          return;
+        }
+
+        if (!window.confirm(`Deseja realmente LIMPAR TODAS as marcações do quadrante "${label}"?`)) return;
+
+        items.forEach((it) => draft.delete(it.key));
+        try {
+          if (savedCount > 0) {
+            await window.JWAuth.rpc("jw_clear_termo_section", {
+              p_token: window.JWAuth.getToken(),
+              p_client_id: client.id,
+              p_section: section
+            });
+          }
+          onToast(`Todas as marcações do quadrante foram limpas.`);
+          await onReload();
+        } catch (err) {
+          onToast(err.message || "Erro ao limpar marcações do quadrante.");
+        }
+      });
+    });
+
+    // 4. Unmark individual item (GP ONLY)
     rootEl.querySelectorAll("[data-termo-clear]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         if (!isGp) return;
@@ -547,6 +685,7 @@
         if (!item) return;
         if (!window.confirm(`Deseja realmente DESMARCAR o Item ${item.number} do Termo de Liberação de Virada?`)) return;
 
+        draft.delete(key);
         try {
           const groupShort = item.section === "processos" ? "Termo Aceite" : "Termo Fiscal";
           await window.JWAuth.rpc("jw_save_termo_item", {
