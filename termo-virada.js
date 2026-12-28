@@ -307,7 +307,7 @@
       { label: "Razão Social", val: client.razao_social || client.company_name || "—" },
       { label: "Nome Fantasia", val: client.nome_fantasia || client.company_name || "—" },
       { label: "Proprietário", val: client.proprietario || "—" },
-      { label: "Gerente Projeto Cliente", val: client.gerente_projeto_cliente || client.contact_name || "—" },
+      { label: "Gerente Projeto Cliente", val: client.gerente_projeto_cliente || client.proprietario || client.contact_name || "—" },
       { label: "Consultor de Implantação", val: client.consultor_implantacao || "—" }
     ];
 
@@ -856,7 +856,7 @@
     const razaoSocial = client.razao_social || client.company_name || "";
     const nomeFantasia = client.nome_fantasia || client.company_name || "";
     const proprietario = client.proprietario || "";
-    const gpCliente = client.gerente_projeto_cliente || client.contact_name || "";
+    const gpCliente = client.gerente_projeto_cliente || client.proprietario || client.contact_name || "";
     const contador = client.contador_nome || "";
     const contadorCrc = client.contador_crc_cpf || "";
     const consultor = client.consultor_implantacao || "";
