@@ -279,6 +279,31 @@
     return !getTermoStats().isComplete;
   }
 
+  function isPhaseFullyChecked(phase) {
+    if (!phase) return true;
+    const pm = computePhaseMetrics(phase);
+    const total = pm.tasksTotal + pm.videosTotal;
+    if (total === 0) return true;
+    return pm.tasksDone >= pm.tasksTotal && pm.videosDone >= pm.videosTotal;
+  }
+
+  function getPreviousStageBlocker(phase, activePhases) {
+    if (!isLoggedIn() || !state.activeClient || !phase) return null;
+    const list = activePhases || getActivePhases();
+    const idx = list.findIndex((p) => p.id === phase.id);
+    if (idx <= 0) return null;
+    const prev = list[idx - 1];
+    if (state.completedPhases.has(prev.id) || isPhaseFullyChecked(prev)) {
+      return null;
+    }
+    const pm = computePhaseMetrics(prev);
+    return {
+      prevPhase: prev,
+      pm,
+      message: `Bloqueado: conclua 100% da Etapa ${prev.displayNumber} — ${prev.title} (ou aguarde homologação do GP) antes de marcar esta etapa.`
+    };
+  }
+
   function computePhaseMetrics(phase) {
     const isPhaseDone = state.completedPhases.has(phase.id);
     const phaseDoneMeta = state.completedPhases.get(phase.id) || null;
@@ -574,13 +599,16 @@
       const isActive = phase.id === state.activePhaseId && !state.searchQuery;
       const vidCount = countVideosInPhase(phase);
       const pm = hasClient ? computePhaseMetrics(phase) : null;
+      const prevBlocker = hasClient ? getPreviousStageBlocker(phase, activePhases) : null;
+      const isLockedByPrev = Boolean(prevBlocker && !(pm && pm.isPhaseDone));
       const cmCount = hasClient ? (state.commentsByPhase.get(phase.id)?.length || 0) : 0;
       return `
-        <button class="phase-nav-btn ${isActive ? "active" : ""} ${pm && pm.isPhaseDone ? "phase-done" : ""}" data-phase-id="${phase.id}" type="button">
+        <button class="phase-nav-btn ${isActive ? "active" : ""} ${pm && pm.isPhaseDone ? "phase-done" : ""} ${isLockedByPrev ? "phase-locked" : ""}" data-phase-id="${phase.id}" type="button" ${isLockedByPrev ? `title="${escapeHtml(prevBlocker.message)}"` : ""}>
           <span class="phase-nav-num ${pm && pm.isPhaseDone ? "num-done" : ""}">${pm && pm.isPhaseDone ? "✓" : phase.displayNumber}</span>
           <span class="phase-nav-info">
             <span class="phase-nav-title-row">
               <span class="phase-nav-title">${escapeHtml(phase.title)}</span>
+              ${isLockedByPrev ? `<span class="phase-nav-lock" aria-label="Etapa bloqueada">🔒</span>` : ""}
               ${pm ? `<span class="phase-mini-pct ${pm.isPhaseDone ? "pct-done" : ""}">${pm.pct}%</span>` : ""}
             </span>
             <span class="phase-nav-meta">
@@ -641,13 +669,15 @@
     return true;
   }
 
-  function renderTaskRow(task, phasePrefix = "", allowVideos = true, keepActionsCol = false) {
+  function renderTaskRow(task, phasePrefix = "", allowVideos = true, keepActionsCol = false, phaseObj = null) {
     const videos = allowVideos ? getTaskVideos(task) : [];
     const count = videos.length;
     const rCls = respClass(task.responsible);
     const rLabel = normalizeResp(task.responsible);
     const canTrack = isLoggedIn() && Boolean(state.activeClient);
     const isTaskDone = canTrack && state.completedTasks.has(task.id);
+    const resolvedPhase = phaseObj || (canTrack ? (findTaskById(task.id)?.phase || null) : null);
+    const prevBlocker = canTrack && resolvedPhase ? getPreviousStageBlocker(resolvedPhase) : null;
 
     let watchedInTask = 0;
     if (canTrack && count > 0) {
@@ -704,8 +734,9 @@
     if (!customAction && canTrack && allowVideos && count > 0) {
       if (count === 1) {
         const seen = watchedInTask === 1;
+        const vidLocked = Boolean(prevBlocker && !seen);
         watchedCtrl = `
-          <button type="button" class="btn-watched-chip ${seen ? "is-watched" : ""}" data-action="toggle-video" data-task-id="${task.id}" data-video-idx="0" title="${seen ? "Desmarcar vídeo assistido" : "Marcar que já assistiu a este vídeo"}">
+          <button type="button" class="btn-watched-chip ${seen ? "is-watched" : ""} ${vidLocked ? "is-locked" : ""}" data-action="toggle-video" data-task-id="${task.id}" data-video-idx="0" ${vidLocked ? `disabled title="${escapeHtml(prevBlocker.message)}"` : `title="${seen ? "Desmarcar vídeo assistido" : "Marcar que já assistiu a este vídeo"}"`}>
             ${seen ? "✓ Vídeo visto" : "Marcar visto"}
           </button>
         `;
@@ -727,10 +758,15 @@
 
     const goLiveTaskLocked = canTrack && String(task.id || "").startsWith("e12-") && isGoLiveBlocked();
     const visitaNum = goLiveTaskLocked ? getStageDisplayNumber("visita-inspecao", 11) : 11;
+    const prevTaskLocked = Boolean(prevBlocker && !isTaskDone);
+    const taskLocked = goLiveTaskLocked || prevTaskLocked;
+    const lockTooltip = goLiveTaskLocked
+      ? `Bloqueado: conclua 100% do Termo de Liberação de Virada na Etapa ${visitaNum} (Visita de Inspeção) antes de marcar atividades de Go-Live.`
+      : (prevTaskLocked ? prevBlocker.message : (isTaskDone ? "Atividade concluída (clique para desmarcar)" : "Marcar esta atividade como concluída"));
 
     const checkCtrl = canTrack
-      ? `<label class="task-check-wrap ${goLiveTaskLocked ? "is-locked" : ""}" title="${goLiveTaskLocked ? `Bloqueado: conclua 100% do Termo de Liberação de Virada na Etapa ${visitaNum} (Visita de Inspeção) antes de marcar atividades de Go-Live.` : (isTaskDone ? "Atividade concluída (clique para desmarcar)" : "Marcar esta atividade como concluída")}">
-           <input type="checkbox" class="task-check-input" data-action="toggle-task" data-task-id="${task.id}" ${isTaskDone ? "checked" : ""} ${goLiveTaskLocked ? "disabled" : ""} />
+      ? `<label class="task-check-wrap ${taskLocked ? "is-locked" : ""}" title="${escapeHtml(lockTooltip)}">
+           <input type="checkbox" class="task-check-input" data-action="toggle-task" data-task-id="${task.id}" ${isTaskDone ? "checked" : ""} ${taskLocked ? "disabled" : ""} />
            <span class="task-check-box"></span>
          </label>`
       : "";
@@ -785,7 +821,7 @@
                    <span>Resultados encontrados</span>
                    <span class="group-count">${matches.length} itens</span>
                  </div>
-                 ${matches.map(({ phase, task }) => renderTaskRow(task, `Etapa ${phase.displayNumber}`, isVideoEnabledForTask(phase.number, task), true)).join("")}
+                 ${matches.map(({ phase, task }) => renderTaskRow(task, `Etapa ${phase.displayNumber}`, isVideoEnabledForTask(phase.number, task), true, phase)).join("")}
                </div>`
           }
         </div>
@@ -816,14 +852,20 @@
     const pm = canTrack ? computePhaseMetrics(phase) : null;
 
     let stageSignoffHtml = "";
+    const prevBlocker = canTrack ? getPreviousStageBlocker(phase, activePhases) : null;
     if (canTrack && pm) {
       const remainingPhaseTasks = phase.tasks.filter((t) => !state.completedTasks.has(t.id));
       const blockGoLiveSignoff = phase.id === "go-live" && isGoLiveBlocked();
+      const blockByPrevStage = Boolean(prevBlocker);
+      const isActionLocked = blockGoLiveSignoff || blockByPrevStage;
       const visitaDisplayNum = getStageDisplayNumber("visita-inspecao", 11);
+      const lockReasonMsg = blockByPrevStage
+        ? prevBlocker.message
+        : `Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro.`;
       const markAllTasksBtnHtml = isGp && phase.tasks.length > 0
         ? (remainingPhaseTasks.length === 0
             ? `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" disabled title="Todas as atividades desta etapa já estão concluídas.">✓ Todas Concluídas</button>`
-            : `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" ${blockGoLiveSignoff ? `disabled title="Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro."` : `title="Marcar todas as ${remainingPhaseTasks.length} atividades pendentes desta etapa como concluídas (exclusivo GP)."`}>✓ Marcar Todas (${remainingPhaseTasks.length})</button>`)
+            : `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : `title="Marcar todas as ${remainingPhaseTasks.length} atividades pendentes desta etapa como concluídas (exclusivo GP)."`}>✓ Marcar Todas (${remainingPhaseTasks.length})</button>`)
         : "";
 
       if (pm.isPhaseDone) {
@@ -843,22 +885,49 @@
           </div>
         `;
       } else {
+        const gpHint = blockByPrevStage
+          ? `Etapa bloqueada: conclua 100% da Etapa ${prevBlocker.prevPhase.displayNumber} (${prevBlocker.prevPhase.title}) ou homologue-a como concluída.`
+          : (blockGoLiveSignoff
+              ? `Homologação bloqueada até o Termo de Liberação de Virada (Etapa ${visitaDisplayNum} — Visita de Inspeção) estar 100% preenchido.`
+              : "Como GP do projeto, você pode marcar todas as atividades ou homologar oficialmente a conclusão desta etapa.");
+        const clientHint = blockByPrevStage
+          ? `Aguardando conclusão de 100% (ou homologação do GP) da Etapa ${prevBlocker.prevPhase.displayNumber} — ${prevBlocker.prevPhase.title}.`
+          : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP.";
         stageSignoffHtml = `
           <div class="phase-signoff-bar">
             <div class="signoff-info">
               <span class="signoff-progress-pill">${pm.pct}% da etapa</span>
               <div>
                 <strong>${pm.tasksDone}/${pm.tasksTotal} atividades marcadas${pm.videosTotal > 0 ? ` · ${pm.videosDone}/${pm.videosTotal} vídeos vistos` : ""}</strong>
-                <small>${isGp ? (blockGoLiveSignoff ? `Homologação bloqueada até o Termo de Liberação de Virada (Etapa ${visitaDisplayNum} — Visita de Inspeção) estar 100% preenchido.` : "Como GP do projeto, você pode marcar todas as atividades ou homologar oficialmente a conclusão desta etapa.") : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP."}</small>
+                <small>${escapeHtml(isGp ? gpHint : clientHint)}</small>
               </div>
             </div>
             ${isGp
-              ? `<div class="signoff-actions">${markAllTasksBtnHtml}<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${blockGoLiveSignoff ? `disabled title="Conclua 100% do Termo de Liberação de Virada na Etapa ${visitaDisplayNum} (Visita de Inspeção) primeiro."` : ""}>✓ Concluir Etapa (GP)</button></div>`
+              ? `<div class="signoff-actions">${markAllTasksBtnHtml}<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : ""}>✓ Concluir Etapa (GP)</button></div>`
               : `<span class="badge-gp-only">🔒 Homologação exclusiva do GP</span>`
             }
           </div>
         `;
       }
+    }
+
+    let prevStageLockBannerHtml = "";
+    const showSeparatePrevBanner = canTrack && prevBlocker && !(phase.id === "go-live" && isGoLiveBlocked());
+    if (showSeparatePrevBanner) {
+      const pPrev = prevBlocker.prevPhase;
+      const pmPrev = prevBlocker.pm;
+      prevStageLockBannerHtml = `
+        <div class="stage-lock-banner">
+          <div class="stage-lock-content">
+            <strong class="stage-lock-title">🔒 Etapa bloqueada até a conclusão da Etapa ${pPrev.displayNumber} — ${escapeHtml(pPrev.title)}</strong>
+            <p>Para marcar atividades, vídeos ou homologar esta etapa, conclua 100% da etapa anterior ou solicite que o GP a marque como concluída.</p>
+            <div class="stage-lock-meta">
+              <span>Status da Etapa ${pPrev.displayNumber}: <strong>${pmPrev.tasksDone}/${pmPrev.tasksTotal} atividades</strong>${pmPrev.videosTotal > 0 ? ` · <strong>${pmPrev.videosDone}/${pmPrev.videosTotal} vídeos</strong>` : ""}</span>
+            </div>
+          </div>
+          <button type="button" id="btnGoToPrevStage" class="btn-primary-sm" data-prev-phase-id="${pPrev.id}">Ir para Etapa ${pPrev.displayNumber} — ${escapeHtml(pPrev.title)} →</button>
+        </div>
+      `;
     }
 
     let goLiveGateHtml = "";
@@ -873,6 +942,11 @@
         : `Pendente (falta preencher: ${missingContadorFields.join(" e ")})`;
       const procMissing = Math.max(0, (ts.procTotal || 10) - (ts.procMarked || 0));
       const fiscMissing = Math.max(0, (ts.fiscTotal || 11) - (ts.fiscMarked || 0));
+      const visitaPhaseObj = activePhases.find((p) => p.id === "visita-inspecao");
+      const visitaPm = visitaPhaseObj ? computePhaseMetrics(visitaPhaseObj) : null;
+      const visitaPendingNote = prevBlocker && prevBlocker.prevPhase.id === "visita-inspecao" && visitaPm
+        ? `<li class="is-pending"><strong>Etapa ${visitaDisplayNum} completa (ou homologada pelo GP):</strong> ${visitaPm.tasksDone}/${visitaPm.tasksTotal} itens concluídos</li>`
+        : "";
       goLiveGateHtml = `
         <div class="golive-lock-banner">
           <div class="golive-lock-content">
@@ -888,6 +962,7 @@
               <li class="${ts.contadorOk ? "is-ok" : "is-pending"}">
                 <strong>Dados do Contador:</strong> ${escapeHtml(contadorDetail)}
               </li>
+              ${visitaPendingNote}
             </ul>
           </div>
           <button type="button" id="btnGoToVisitaInspecao" class="btn-primary-sm">Ir para Etapa ${visitaDisplayNum} — Visita de Inspeção →</button>
@@ -919,6 +994,7 @@
         <p class="detail-objective">${escapeHtml(phase.objective || phase.summary)}</p>
         ${stageSignoffHtml}
       </div>
+      ${prevStageLockBannerHtml}
       ${goLiveGateHtml}
       <div class="tasks-container">
         ${groups.length === 0
@@ -929,7 +1005,7 @@
                   <span>${escapeHtml(g.name)}</span>
                   <span class="group-count">${g.items.length} ${g.items.length === 1 ? "item" : "itens"}</span>
                 </div>
-                ${g.items.map((t) => renderTaskRow(t, "", isVideoEnabledForTask(phase.number, t), VIDEO_ENABLED_PHASES.has(phase.number))).join("")}
+                ${g.items.map((t) => renderTaskRow(t, "", isVideoEnabledForTask(phase.number, t), VIDEO_ENABLED_PHASES.has(phase.number), phase)).join("")}
               </div>
             `).join("")
         }
@@ -939,6 +1015,20 @@
     `;
 
     bindTaskActionButtons(phase);
+    const btnGoPrev = document.getElementById("btnGoToPrevStage");
+    if (btnGoPrev) {
+      btnGoPrev.addEventListener("click", () => {
+        const pid = btnGoPrev.dataset.prevPhaseId;
+        if (!pid) return;
+        state.activePhaseId = pid;
+        renderAll();
+        const fasesSec = document.getElementById("fases-projeto");
+        if (fasesSec) {
+          const targetTop = Math.max(0, window.scrollY + fasesSec.getBoundingClientRect().top - 84);
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+      });
+    }
     const btnGoVisita = document.getElementById("btnGoToVisitaInspecao");
     if (btnGoVisita) {
       btnGoVisita.addEventListener("click", () => {
@@ -1111,6 +1201,18 @@
   // =========================================================
   function openPhaseConfirmModal(phase, targetCompleted) {
     if (!state.activeClient) return;
+    if (targetCompleted) {
+      const prevBlocker = getPreviousStageBlocker(phase);
+      if (prevBlocker) {
+        showToast(prevBlocker.message);
+        return;
+      }
+      if (phase.id === "go-live" && isGoLiveBlocked()) {
+        const vNum = getStageDisplayNumber("visita-inspecao", 11);
+        showToast(`Conclua 100% do Termo de Liberação de Virada (Etapa ${vNum} — Visita de Inspeção) antes de concluir o Go-Live.`);
+        return;
+      }
+    }
     const expectedWord = targetCompleted ? "CONFIRMAR" : "REABRIR";
 
     let modal = document.getElementById("phaseConfirmModal");
@@ -1209,6 +1311,11 @@
 
   async function completeAllPhaseTasks(phase) {
     if (!isLoggedIn() || !isGpUser() || !state.activeClient || !phase) return;
+    const prevBlocker = getPreviousStageBlocker(phase);
+    if (prevBlocker) {
+      showToast(prevBlocker.message);
+      return;
+    }
     if (phase.id === "go-live" && isGoLiveBlocked()) {
       const vNum = getStageDisplayNumber("visita-inspecao", 11);
       showToast(`Conclua 100% do Termo de Liberação de Virada (Etapa ${vNum} — Visita de Inspeção) antes de marcar atividades de Go-Live.`);
@@ -1257,6 +1364,15 @@
 
   async function toggleTaskCompleted(taskId, completed) {
     if (!isLoggedIn() || !state.activeClient) return;
+    const found = findTaskById(taskId);
+    if (completed && found) {
+      const prevBlocker = getPreviousStageBlocker(found.phase);
+      if (prevBlocker) {
+        showToast(prevBlocker.message);
+        renderAll();
+        return;
+      }
+    }
     if (completed && String(taskId || "").startsWith("e12-") && isGoLiveBlocked()) {
       const vNum = getStageDisplayNumber("visita-inspecao", 11);
       showToast(`Conclua 100% do Termo de Liberação de Virada (Etapa ${vNum} — Visita de Inspeção) antes de marcar atividades de Go-Live.`);
@@ -1267,7 +1383,6 @@
     else state.completedTasks.delete(taskId);
     renderAll();
 
-    const found = findTaskById(taskId);
     const taskLabel = found
       ? `[Etapa ${found.phase.number}] ${found.task.routine ? `Rot. ${found.task.routine} — ` : ""}${found.task.title}`
       : taskId;
@@ -1294,6 +1409,15 @@
     if (!isLoggedIn() || !state.activeClient) return;
     const found = findTaskById(taskId);
     if (!found) return;
+    if (watched) {
+      const prevBlocker = getPreviousStageBlocker(found.phase);
+      if (prevBlocker) {
+        showToast(prevBlocker.message);
+        renderAll();
+        updateVideoModalWatchedUi();
+        return;
+      }
+    }
     const videos = getTaskVideos(found.task);
     if (!videos[videoIdx]) return;
     const key = videoKeyFor(found.task, videos[videoIdx], videoIdx);
@@ -1515,11 +1639,15 @@
     const idx = state.activeVideoIndex;
     if (!videos[idx]) return;
     const seen = state.watchedVideos.has(videoKeyFor(found.task, videos[idx], idx));
+    const prevBlocker = getPreviousStageBlocker(found.phase);
+    const locked = Boolean(prevBlocker && !seen);
     elBtnToggleModalVideoWatched.classList.remove("hidden");
     elBtnToggleModalVideoWatched.classList.toggle("is-watched", seen);
+    elBtnToggleModalVideoWatched.disabled = locked;
+    elBtnToggleModalVideoWatched.title = locked ? prevBlocker.message : "";
     elBtnToggleModalVideoWatched.textContent = seen
       ? "✓ Vídeo assistido (desmarcar)"
-      : "✓ Marcar este vídeo como assistido";
+      : (locked ? `🔒 Conclua Etapa ${prevBlocker.prevPhase.displayNumber} primeiro` : "✓ Marcar este vídeo como assistido");
 
     // Also refresh checkmarks on playlist pills if open
     if (videos.length > 1 && elVideoPlaylistBar) {

@@ -2491,6 +2491,76 @@ body {
   gap: 6px;
 }
 
+.phase-nav-lock {
+  font-size: 11px;
+  line-height: 1;
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.phase-nav-btn.phase-locked {
+  opacity: 0.78;
+}
+
+.phase-nav-btn.phase-locked.active {
+  opacity: 1;
+}
+
+.stage-lock-banner {
+  margin: 16px 24px 0;
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stage-lock-content {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.stage-lock-banner .stage-lock-title {
+  color: #92400E;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stage-lock-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+.stage-lock-meta {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #92400E;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 5px 10px;
+  display: inline-block;
+}
+
+.stage-lock-meta strong {
+  display: inline;
+  font-weight: 700;
+}
+
+.btn-watched-chip.is-locked,
+.btn-watched-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .phase-mini-pct {
   font-size: 11px;
   font-weight: 800;
