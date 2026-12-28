@@ -1923,12 +1923,6 @@
     const today = new Date();
     const todayStr = today.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-    const goLivePhase = activePhases.find((p) => p.number === 12);
-    const daysUntilGoLive = goLivePhase ? goLivePhase.calcEndDay : totalDays;
-    const goLiveDate = new Date(today);
-    goLiveDate.setDate(goLiveDate.getDate() + daysUntilGoLive);
-    const goLiveStr = goLiveDate.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
-
     const scopeLabel = state.includeTreino2
       ? "Treinamento Essencial 1 + Essencial 2"
       : "Treinamento Essencial 1 (Sem Essencial 2)";
@@ -2269,7 +2263,7 @@
     /* KPI SUMMARY GRID */
     .rpt-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -2553,11 +2547,6 @@
           <span class="rpt-kpi-label">Tempo Médio Total</span>
           <span class="rpt-kpi-val">~${approxMonths} ${approxMonths === 1 ? "mês" : "meses"}</span>
           <span class="rpt-kpi-sub">${totalDays} dias estimados</span>
-        </div>
-        <div class="rpt-kpi-card highlight">
-          <span class="rpt-kpi-label">Go-Live Estimado</span>
-          <span class="rpt-kpi-val">${goLiveStr}</span>
-          <span class="rpt-kpi-sub">Iniciando em ${todayStr}</span>
         </div>
         <div class="rpt-kpi-card">
           <span class="rpt-kpi-label">Escopo de Treinamento</span>
