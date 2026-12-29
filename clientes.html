@@ -298,10 +298,14 @@
           </div>
         </div>
 
-        <div class="gp-form-checks" style="margin-top:14px;">
+        <div class="gp-form-checks" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
           <label class="gp-check-label">
             <input id="ceIncludeTreino2" type="checkbox" checked />
             <span>Incluir <strong>Treinamento Essencial 2 (+ Replicação · 65 dias)</strong> no escopo deste cliente</span>
+          </label>
+          <label class="gp-check-label">
+            <input id="ceIncludeWms" type="checkbox" />
+            <span>Incluir <strong>Módulo WMS (Parametrização · 1 mês)</strong> no escopo deste cliente</span>
           </label>
         </div>
 
@@ -524,7 +528,7 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/cronograma.js?v=15"></script>
+  <script src="data/cronograma.js?v=16"></script>
   <script src="auth.js?v=3"></script>
   <script>
     (() => {
@@ -641,7 +645,8 @@
 
         elDirectory.innerHTML = filtered.map((c) => {
           const users = Array.isArray(c.users) ? c.users : [];
-          const totalPhases = c.include_treino2 ? 13 : 11;
+          const totalPhases = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 1 : 0);
+          const scopeBadge = (c.include_treino2 ? "Essencial 1 + Essencial 2" : "Apenas Essencial 1") + (c.include_wms ? " + WMS" : "");
           const startDateStr = c.start_date
             ? new Date(c.start_date + "T12:00:00").toLocaleDateString("pt-BR")
             : "—";
@@ -654,7 +659,7 @@
                   <div class="gp-company-title-line">
                     <h2>${escapeHtml(c.company_name)}</h2>
                     ${c.project_code ? `<span class="gp-code-pill">${escapeHtml(c.project_code)}</span>` : ""}
-                    <span class="gp-scope-pill">${c.include_treino2 ? "Essencial 1 + Essencial 2" : "Apenas Essencial 1"}</span>
+                    <span class="gp-scope-pill">${scopeBadge}</span>
                     <span class="gp-status-pill ${c.active !== false ? "st-active" : "st-inactive"}">
                       ${c.active !== false ? "● Ativo" : "○ Inativo"}
                     </span>
@@ -907,6 +912,7 @@
           populateClientLinkSelects(myAcc ? myAcc.id : "", "");
           document.getElementById("ceStartDate").value = new Date().toISOString().slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = true;
+          document.getElementById("ceIncludeWms").checked = false;
           document.getElementById("ceActive").checked = true;
           document.getElementById("ceInitUsername").value = "";
           document.getElementById("ceInitPassword").value = "";
@@ -929,6 +935,7 @@
           populateClientLinkSelects(client.gp_account_id || "", client.consultor_account_id || "");
           document.getElementById("ceStartDate").value = (client.start_date || "").slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = Boolean(client.include_treino2);
+          document.getElementById("ceIncludeWms").checked = Boolean(client.include_wms);
           document.getElementById("ceActive").checked = client.active !== false;
           document.getElementById("ceInitUsername").value = "";
           document.getElementById("ceInitPassword").value = "";
@@ -979,7 +986,8 @@
             p_init_user_profile: document.getElementById("ceInitUserProfile").value || "client",
             p_codigo_cliente: document.getElementById("ceCodigoCliente").value.trim(),
             p_gp_account_id: document.getElementById("ceGpAccountId").value || null,
-            p_consultor_account_id: document.getElementById("ceConsultorAccountId").value || null
+            p_consultor_account_id: document.getElementById("ceConsultorAccountId").value || null,
+            p_include_wms: document.getElementById("ceIncludeWms").checked
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);

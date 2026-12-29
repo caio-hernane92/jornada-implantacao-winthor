@@ -2,9 +2,9 @@ window.WINTHOR_SCHEDULE_DATA = {
   "meta": {
     "title": "Portal de Implantação — TOTVS Linha WinThor",
     "subtitle": "Cronograma Interativo, Matriz de Responsabilidades e Central de Tutoriais",
-    "totalDays": 213,
-    "totalPhases": 13,
-    "totalTasks": 379,
+    "totalDays": 243,
+    "totalPhases": 14,
+    "totalTasks": 441,
     "version": "1.0"
   },
   "phases": [
@@ -3555,6 +3555,417 @@ window.WINTHOR_SCHEDULE_DATA = {
       ],
       "startDay": 96,
       "endDay": 101
+    },
+    {
+      "number": 14,
+      "id": "parametrizacao-wms",
+      "isWms": true,
+      "title": "Parametrização do WMS",
+      "responsible": "TOTVS / CLIENTE",
+      "durationLabel": "1 mês",
+      "durationDays": 30,
+      "summary": "Parametrização completa do módulo WMS WinThor: atualização de versão/banco/procedures, usuários e perfis de operação, endereçamento, dados logísticos, picking via RF e layouts.",
+      "objective": "Configurar e validar toda a estrutura logística, usuários, perfis, endereços, parâmetros (1795) e layouts necessários para a operação do WMS WinThor. Escopo opcional vinculado à flag WMS do projeto.",
+      "tasks": [
+        {
+          "id": "wms-p1-t1",
+          "group": "PARAMETRIZAÇÃO",
+          "routine": "579",
+          "title": "Atualizar Versão Winthor",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "01.02.01 Atualizar Tabelas, Parâmetros Filial, Cadastro de Usuário",
+              "url": "https://www.youtube.com/watch?v=RHJTd5ErVmc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Atualizar Banco de Dados e Objetos no CCW - 1700 e 814",
+              "url": "https://www.youtube.com/watch?v=mqg68G4XNVI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t2",
+          "group": "PARAMETRIZAÇÃO",
+          "routine": "560",
+          "title": "Atualizar Banco de Dados",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "560 - Atualizar Banco de Dados",
+              "url": "https://www.youtube.com/watch?v=EgKVkxCZyeo&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "Atualizar Banco de Dados e Objetos no CCW - 1700 e 814",
+              "url": "https://www.youtube.com/watch?v=mqg68G4XNVI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t3",
+          "group": "PARAMETRIZAÇÃO",
+          "routine": "500",
+          "title": "Atualizar Procedures Gerais",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "500 - Atualizar Procedure",
+              "url": "https://www.youtube.com/watch?v=C7n66ajsuMA&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t4",
+          "group": "PARAMETRIZAÇÃO",
+          "routine": "132",
+          "title": "Parâmetros da Presidência",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "132 - Parâmetros da presidência",
+              "url": "https://www.youtube.com/watch?v=0m6PGZVigeA&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t5",
+          "group": "USUÁRIOS",
+          "routine": "528",
+          "title": "Cadastrar setores / usuários",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "528 - Cadastrar Func/Setor - Parte I",
+              "url": "https://www.youtube.com/watch?v=3uj56rG2YTk&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "528 - Cadastrar Func/Setor - Parte II",
+              "url": "https://www.youtube.com/watch?v=1fYnrnq0hC0&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "528 - Cadastrar Func/Setor - Parte III",
+              "url": "https://www.youtube.com/watch?v=gDA4mjp93pU&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "Cadastrar Perfil de Operação, Setores e Usuários 1775 e 528",
+              "url": "https://www.youtube.com/watch?v=WxmmjfB5TQA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t6",
+          "group": "USUÁRIOS",
+          "routine": "530",
+          "title": "Permitir Acesso à Rotina",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "530 - Permitir Acesso a Rotina - Parte I",
+              "url": "https://www.youtube.com/watch?v=mr1ePm1ehMM&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "530 - Permitir Acesso a Rotina - Parte II",
+              "url": "https://www.youtube.com/watch?v=evIuvjfzCvo&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t7",
+          "group": "USUÁRIOS",
+          "routine": "1775",
+          "title": "Cadastrar Perfil de Operação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Perfil de Operação, Setores e Usuários 1775 e 528",
+              "url": "https://www.youtube.com/watch?v=WxmmjfB5TQA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t8",
+          "group": "USUÁRIOS",
+          "routine": "1784",
+          "title": "Cadastrar Grupos de Operação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Grupo de Estação (Flow Rack) - Rotina 1784",
+              "url": "https://www.youtube.com/watch?v=f1f_ycydeBc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t9",
+          "group": "LOGÍSTICA",
+          "routine": "1718",
+          "title": "Cadastrar Tipos de Endereços",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Tipos de Endereço - Rotina 1718",
+              "url": "https://www.youtube.com/watch?v=EQPN--7-Gwg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t10",
+          "group": "LOGÍSTICA",
+          "routine": "1720",
+          "title": "Cadastrar Características dos Produtos",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Características de Produtos - Rotina 1720",
+              "url": "https://www.youtube.com/watch?v=1X-Phpe3umA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t11",
+          "group": "LOGÍSTICA",
+          "routine": "1702",
+          "title": "Cadastrar Endereços",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Endereços - Rotina 1702 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=W6zssvwkYAc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Cadastrar Endereços - Rotina 1702 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=6qaGsZKmFO8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t12",
+          "group": "LOGÍSTICA",
+          "routine": "1701",
+          "title": "Cadastrar Dados Logísticos do Produto I",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastro de Dados Logísticos - Rotina 1701 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=8ykt0A45T8k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Cadastro de Dados Logísticos - Rotina 1701 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=j1i072JS6oQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Cadastro de Dados Logísticos - Rotina 1701 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=vDfJCPJdh-U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Cadastro de Dados Logísticos - Rotina 1701 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=uOh8DuMTOUU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t13",
+          "group": "LOGÍSTICA",
+          "routine": "1773",
+          "title": "Auditar Dados Logísticos",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Produtos com Problemas Logísticos - Rotina 1773",
+              "url": "https://www.youtube.com/watch?v=jIo_E6eJ56E&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t14",
+          "group": "LOGÍSTICA",
+          "routine": "1713",
+          "title": "Cadastrar Erros",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Erros - Rotina 1713",
+              "url": "https://www.youtube.com/watch?v=vTWCKytuFtk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t15",
+          "group": "LOGÍSTICA",
+          "routine": "915",
+          "title": "Analisar Roteirização dos Clientes",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p1-t16",
+          "group": "LOGÍSTICA",
+          "routine": "521",
+          "title": "Revisar Cadastro de Veículos",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "521 - Cadastrar Veículos",
+              "url": "https://www.youtube.com/watch?v=0hJdYEy2x60&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t17",
+          "group": "LOGÍSTICA",
+          "routine": "1795",
+          "title": "Revisar Parâmetros do WMS (Endereço de falta e avaria)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Parâmetros WMS - Rotina 1795 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=gFk53K_6vqY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Parâmetros WMS - Rotina 1795 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=RNzsUqSz_eI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Parâmetros WMS - Rotina 1795 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=YTJlOKbdt58&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Parâmetros WMS - Rotina 1795 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=_GjesoiMJcQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t18",
+          "group": "LOGÍSTICA",
+          "routine": "",
+          "title": "Execução dos Processos Operacionais",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p1-t19",
+          "group": "LOGÍSTICA",
+          "routine": "3706",
+          "title": "Atribuir Picking no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Atribuir Picking no RF - Rotina 3706",
+              "url": "https://www.youtube.com/watch?v=U6dmA601aB4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t20",
+          "group": "LOGÍSTICA",
+          "routine": "3708",
+          "title": "Trocar Picking Venda no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Troca de Picking no RF - Rotina 3708",
+              "url": "https://www.youtube.com/watch?v=X9KtnLyMhY8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t21",
+          "group": "LOGÍSTICA",
+          "routine": "3707",
+          "title": "Transferir Picking Venda no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Transferir Picking no RF - Rotina 3707",
+              "url": "https://www.youtube.com/watch?v=qhuNi4ACt-o&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t22",
+          "group": "LOGÍSTICA",
+          "routine": "3715",
+          "title": "Cadastro de Dados Logísticos pelo RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Dados Logísticos no RF - Rotina 3715",
+              "url": "https://www.youtube.com/watch?v=RqNX7lTkBSk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t23",
+          "group": "LOGÍSTICA",
+          "routine": "528",
+          "title": "Associar Perfil e Grupo de Estação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cadastrar Perfil de Operação, Setores e Usuários 1775 e 528",
+              "url": "https://www.youtube.com/watch?v=WxmmjfB5TQA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Cadastrar Grupo de Estação (Flow Rack) - Rotina 1784",
+              "url": "https://www.youtube.com/watch?v=f1f_ycydeBc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t24",
+          "group": "LOGÍSTICA",
+          "routine": "1756",
+          "title": "Configurar Layouts I",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p1-t25",
+          "group": "LOGÍSTICA",
+          "routine": "1756",
+          "title": "Configurar Layouts II",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        }
+      ],
+      "startDay": 101,
+      "endDay": 131
     },
     {
       "number": 7,

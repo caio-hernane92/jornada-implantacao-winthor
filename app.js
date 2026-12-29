@@ -1,7 +1,7 @@
 (() => {
   const STORAGE_KEY = "winthor_youtube_links_v2";
   // Modo Consultor protegido pela autenticação real de GP (window.JWAuth)
-  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13]);
+  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13, 14]);
   const DATA = window.WINTHOR_SCHEDULE_DATA;
 
   if (!DATA || !Array.isArray(DATA.phases)) {
@@ -18,6 +18,7 @@
     selectedResps: new Set(),
     onlyVideo: false,
     includeTreino2: true,
+    includeWms: false,
     consultantUnlocked: false,
     consultantMode: false,
     editingTaskId: null,
@@ -52,6 +53,7 @@
   const elBtnClearSearch = document.getElementById("btnClearSearch");
   const elChkOnlyVideo = document.getElementById("chkOnlyVideo");
   const elChkTreino2 = document.getElementById("chkTreino2");
+  const elChkWms = document.getElementById("chkWms");
   const elBtnGenerateReport = document.getElementById("btnGenerateReport");
   const elBtnNavHome = document.getElementById("btnNavHome");
   const elBtnConsultant = document.getElementById("btnConsultantMode");
@@ -104,6 +106,7 @@
   function getActivePhases() {
     const filtered = DATA.phases.filter((p) => {
       if (!state.includeTreino2 && (p.number === 8 || p.number === 9)) return false;
+      if (!state.includeWms && p.isWms) return false;
       return true;
     });
 
@@ -519,6 +522,10 @@
       elChkTreino2.checked = state.includeTreino2;
       // Only GP (or unlogged public visitor simulating) can toggle scope; logged-in client sees GP-defined scope
       elChkTreino2.disabled = isLoggedIn() && !isGpUser();
+    }
+    if (elChkWms) {
+      elChkWms.checked = state.includeWms;
+      elChkWms.disabled = isLoggedIn() && !isGpUser();
     }
   }
 
@@ -1268,10 +1275,14 @@
             </div>
           </div>
 
-          <div class="gp-form-checks" style="margin-top:14px;">
+          <div class="gp-form-checks" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
             <label class="gp-check-label">
               <input id="qeIncludeTreino2" type="checkbox" ${client.include_treino2 !== false ? "checked" : ""} />
               <span>Incluir <strong>Treinamento Essencial 2 (+ Replicação · 65 dias)</strong> no escopo deste cliente</span>
+            </label>
+            <label class="gp-check-label">
+              <input id="qeIncludeWms" type="checkbox" ${client.include_wms === true ? "checked" : ""} />
+              <span>Incluir <strong>Módulo WMS (Parametrização · 1 mês)</strong> no escopo deste cliente</span>
             </label>
           </div>
 
@@ -1321,7 +1332,8 @@
           p_init_user_profile: "client",
           p_codigo_cliente: modal.querySelector("#qeCodigoCliente").value.trim(),
           p_gp_account_id: client.gp_account_id || null,
-          p_consultor_account_id: client.consultor_account_id || null
+          p_consultor_account_id: client.consultor_account_id || null,
+          p_include_wms: modal.querySelector("#qeIncludeWms").checked
         });
         close();
         await loadClientJourney();
@@ -1632,6 +1644,7 @@
 
       if (state.activeClient) {
         state.includeTreino2 = Boolean(state.activeClient.include_treino2);
+        state.includeWms = Boolean(state.activeClient.include_wms);
       }
 
       for (const tr of (data.termo_respostas || [])) {
@@ -1940,9 +1953,10 @@
     const today = new Date();
     const todayStr = today.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-    const scopeLabel = state.includeTreino2
+    const scopeLabel = (state.includeTreino2
       ? "Treinamento Essencial 1 + Essencial 2"
-      : "Treinamento Essencial 1 (Sem Essencial 2)";
+      : "Treinamento Essencial 1 (Sem Essencial 2)")
+      + (state.includeWms ? " + WMS" : "");
 
     const totvsLogoUrl = new URL("assets/logo-totvs-white.png", window.location.href).href;
     const winthorLogoUrl = new URL("assets/winthor-symbol.png?v=2", window.location.href).href;
@@ -2827,7 +2841,8 @@
           await window.JWAuth.rpc("jw_update_scope", {
             p_token: window.JWAuth.getToken(),
             p_client_id: state.activeClient.id,
-            p_include_treino2: state.includeTreino2
+            p_include_treino2: state.includeTreino2,
+            p_include_wms: state.includeWms
           });
           state.activeClient.include_treino2 = state.includeTreino2;
         } catch (err) {
@@ -2837,6 +2852,29 @@
       showToast(state.includeTreino2
         ? "Treinamento Essencial 2 (+ Replicação) incluído no cronograma."
         : "Treinamento Essencial 2 (+ Replicação) removido — dias recalculados.");
+    });
+  }
+
+  if (elChkWms) {
+    elChkWms.addEventListener("change", async (e) => {
+      state.includeWms = e.target.checked;
+      renderAll();
+      if (isLoggedIn() && isGpUser() && state.activeClient) {
+        try {
+          await window.JWAuth.rpc("jw_update_scope", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: state.activeClient.id,
+            p_include_treino2: state.includeTreino2,
+            p_include_wms: state.includeWms
+          });
+          state.activeClient.include_wms = state.includeWms;
+        } catch (err) {
+          showToast(err.message || "Não foi possível salvar o escopo WMS no servidor.");
+        }
+      }
+      showToast(state.includeWms
+        ? "Módulo WMS (Parametrização · 1 mês) incluído — cronograma e numeradores recalculados!"
+        : "Módulo WMS removido — cronograma e numeradores recalculados!");
     });
   }
 
