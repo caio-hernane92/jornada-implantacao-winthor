@@ -2,9 +2,9 @@ window.WINTHOR_SCHEDULE_DATA = {
   "meta": {
     "title": "Portal de Implantação — TOTVS Linha WinThor",
     "subtitle": "Cronograma Interativo, Matriz de Responsabilidades e Central de Tutoriais",
-    "totalDays": 243,
-    "totalPhases": 14,
-    "totalTasks": 441,
+    "totalDays": 308,
+    "totalPhases": 16,
+    "totalTasks": 645,
     "version": "1.0"
   },
   "phases": [
@@ -3966,6 +3966,3552 @@ window.WINTHOR_SCHEDULE_DATA = {
       ],
       "startDay": 101,
       "endDay": 131
+    },
+    {
+      "number": 15,
+      "id": "treinamento-wms",
+      "isWms": true,
+      "title": "Treinamento WMS",
+      "responsible": "TOTVS / CLIENTE",
+      "durationLabel": "5 dias",
+      "durationDays": 5,
+      "summary": "Treinamento prático completo de operação do módulo WMS WinThor: recebimento, conferência, armazenagem, devoluções, expedição (carregamento e pedido), movimentações internas, inventário e relatórios.",
+      "objective": "Capacitar os operadores e gestores logísticos na execução ponta a ponta das rotinas WMS WinThor (desktop e coletor RF).",
+      "tasks": [
+        {
+          "id": "wms-p2-t1",
+          "group": "COMPRAR MERCADORIA — EMITIR PEDIDO DE COMPRA",
+          "routine": "220",
+          "title": "Digitar Pedido de Compra (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "220 - Digitar Pedido Compra - Parte I",
+              "url": "https://www.youtube.com/watch?v=yVSXiY1AShc&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte II",
+              "url": "https://www.youtube.com/watch?v=s6A1WkAhqEs&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte III",
+              "url": "https://www.youtube.com/watch?v=6qZasGaEtgw&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte IV",
+              "url": "https://www.youtube.com/watch?v=o5devt4kgx0&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte V",
+              "url": "https://www.youtube.com/watch?v=SkYQ8TSGhBQ&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte VI",
+              "url": "https://www.youtube.com/watch?v=XCHW_CpyGpE&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte VII",
+              "url": "https://www.youtube.com/watch?v=JNZQVINRKaY&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t2",
+          "group": "COMPRAR MERCADORIA — RECEBER MERCADORIA",
+          "routine": "1301",
+          "title": "Lançar Nota de Entrada de Mercadoria (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1301 - Receber Mercadoria - Parte I",
+              "url": "https://www.youtube.com/watch?v=quR-MWS2sKk&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Receber Mercadoria - Parte II",
+              "url": "https://www.youtube.com/watch?v=cF0beaLOm-0&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Receber Mercadoria - Parte III",
+              "url": "https://www.youtube.com/watch?v=iHuEN9leQ68&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Entrada de Mercadoria tipo \"S\"",
+              "url": "https://www.youtube.com/watch?v=WQnXLFDVBNU&list=PLXa8l0dq5zRn1y67NWRdKSMCCllm7Dh37"
+            },
+            {
+              "title": "1301 - Entrada de Mercadoria tipo \"R\"",
+              "url": "https://www.youtube.com/watch?v=zqXzfAjAPBs&list=PLXa8l0dq5zRn1y67NWRdKSMCCllm7Dh37"
+            },
+            {
+              "title": "1301 - Processo de conta e ordem",
+              "url": "https://www.youtube.com/watch?v=2tGTpkUd0gQ&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t3",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t4",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1710",
+          "title": "Gerar Bônus (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t5",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1711",
+          "title": "Digitar Bônus (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - Digitação Manual - Rotina 1711",
+              "url": "https://www.youtube.com/watch?v=HKU98bmgqGs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t6",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "3712",
+          "title": "Conferência Cega de Bônus RF (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=PV7cErTNtbc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=0SX4DagiNxw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=4cd-9PC9Gak&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t7",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1710",
+          "title": "Emitir Divergências, Cancelamento e Fechamento de Bônus (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t8",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1704",
+          "title": "Gerar Armazenagem Automática",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Automática Conf. Fechada - Rotina 1704",
+              "url": "https://www.youtube.com/watch?v=SZnPySRxGT4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t9",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1708",
+          "title": "Gerar Armazenagem Manualmente",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Manual - Rotina 1708",
+              "url": "https://www.youtube.com/watch?v=L33lRG--LcI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t10",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "3713",
+          "title": "Endereçar por U.M.A no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t11",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "3719",
+          "title": "Endereçar por O.S no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t12",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1705",
+          "title": "Estornar Endereçamento",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Cancelamento de Armazenagem - Rotina 1705",
+              "url": "https://www.youtube.com/watch?v=ZDV6I032nDo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t13",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t14",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t15",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t16",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1302",
+          "title": "Lançar nota de devolução de fornecedor (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "TOTVS Distribuição e Varejo (Linha WinThor) | Fluxo de Compras | Devolução Fornecedor (Rotina 1302)",
+              "url": "https://www.youtube.com/watch?v=TqKBB4_741Y"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t17",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t18",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1725",
+          "title": "Gerar Mapa de Separação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa de Devolução de Fornecedor - Rotina 1725",
+              "url": "https://www.youtube.com/watch?v=3CJjCi3Z7II&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t19",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t20",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1726",
+          "title": "Estornar Mapa de Separação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Estorno dos Mapas de Separação - Rotina 1726",
+              "url": "https://www.youtube.com/watch?v=Ric7s5AGIHA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t21",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t22",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t23",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3704",
+          "title": "Separar O.S no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t24",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3722",
+          "title": "Separar Pedido Caixa Fechada",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Caixa Fechada - Rotina 3722",
+              "url": "https://www.youtube.com/watch?v=QUw46LI9EWs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t25",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3723",
+          "title": "Separar Flow-Rack",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Flow Rack - Rotina 3723",
+              "url": "https://www.youtube.com/watch?v=Qxokes-Mp-s&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t26",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3705",
+          "title": "Conferir Separação no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=-K8jK6tKJQs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=BT_SK5TAxq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t27",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1351",
+          "title": "Emitir Nota Fiscal de Devolução a Fornecedor",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p2-t28",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "316",
+          "title": "Registrar Pedido de Venda (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "316 - Venda Manifesto",
+              "url": "https://www.youtube.com/watch?v=ARfSi-Ump2M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t29",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "901",
+          "title": "Montar Carga (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 901",
+              "url": "https://www.youtube.com/watch?v=4Zu9MYcBX2I"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t30",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t31",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Carregamento (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t32",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação Paletizado",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t33",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Rua (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t34",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Praça (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t35",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Cidade",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t36",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t37",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "3704",
+          "title": "Separar O.S de Carregamento no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t38",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1743",
+          "title": "Corte de Produto",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Corte de Produtos - Rotina 1743",
+              "url": "https://www.youtube.com/watch?v=7Vfukl6ZBjU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t39",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t40",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t41",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "3711",
+          "title": "Conferência Carregamento no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Embarque - Rotina 3720",
+              "url": "https://www.youtube.com/watch?v=EZfkqSBW86Q&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t42",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1402",
+          "title": "Faturar Carga",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1402 - Gerar Faturamento",
+              "url": "https://www.youtube.com/watch?v=2jLNC4T7bd8"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t43",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "316",
+          "title": "Registrar Pedido de Venda (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "316 - Venda Manifesto",
+              "url": "https://www.youtube.com/watch?v=ARfSi-Ump2M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t44",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t45",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Pedido",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t46",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t47",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1726",
+          "title": "Estornar Separação",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Estorno dos Mapas de Separação - Rotina 1726",
+              "url": "https://www.youtube.com/watch?v=Ric7s5AGIHA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t48",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t49",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3704",
+          "title": "Separar por Pedido O.S",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t50",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3723",
+          "title": "Separar por Pedido Flow-Rack no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Flow Rack - Rotina 3723",
+              "url": "https://www.youtube.com/watch?v=Qxokes-Mp-s&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t51",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3722",
+          "title": "Separar por Pedido Caixa Fechada no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Caixa Fechada - Rotina 3722",
+              "url": "https://www.youtube.com/watch?v=QUw46LI9EWs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t52",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1743",
+          "title": "Corte de Produto",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Corte de Produtos - Rotina 1743",
+              "url": "https://www.youtube.com/watch?v=7Vfukl6ZBjU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t53",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1759",
+          "title": "Conferir Ordem de Serviço por Check-out",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir Checkout - Rotina 1759",
+              "url": "https://www.youtube.com/watch?v=K6NhocefrXU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t54",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3705",
+          "title": "Conferência de Separação no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=-K8jK6tKJQs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=BT_SK5TAxq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t55",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t56",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "901",
+          "title": "Montar Carga (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 901",
+              "url": "https://www.youtube.com/watch?v=4Zu9MYcBX2I"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t57",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1402",
+          "title": "Faturar Carga",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "1402 - Gerar Faturamento",
+              "url": "https://www.youtube.com/watch?v=2jLNC4T7bd8"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t58",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1303",
+          "title": "Registrar Devolução de Cliente (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "How to - Como realizar devolução na rotina 1303 com Nota Fiscal própria?",
+              "url": "https://www.youtube.com/watch?v=SlYIv1sboCk"
+            },
+            {
+              "title": "How to - Como realizar devolução de venda com nota fiscal de cliente na rotina 1303?",
+              "url": "https://www.youtube.com/watch?v=ZHXcwVAtkSY"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t59",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t60",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1710",
+          "title": "Gerar Bônus (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t61",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1711",
+          "title": "Digitar Bônus (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - Digitação Manual - Rotina 1711",
+              "url": "https://www.youtube.com/watch?v=HKU98bmgqGs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t62",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1788",
+          "title": "Fazer Check-in de Devolução",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Checkin Devolução de Cliente - Rotina 1788",
+              "url": "https://www.youtube.com/watch?v=Q1kinQ_cQj4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t63",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1710",
+          "title": "Fechar Bônus de Devolução",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t64",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "3712",
+          "title": "Conferência Cega de Bônus RF (I)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=PV7cErTNtbc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=0SX4DagiNxw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=4cd-9PC9Gak&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t65",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "3719",
+          "title": "Armazenagem de Devolução de Cliente no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t66",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1763",
+          "title": "Armazenagem de Devolução",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Dev. Cliente - Rotina 1763",
+              "url": "https://www.youtube.com/watch?v=C8goWAwAZk8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t67",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t68",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t69",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t70",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1722",
+          "title": "Gerar Abastecimento Corretivo",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t71",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t72",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t73",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t74",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1723",
+          "title": "Gerar Abastecimento Preventivo",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Abastecimento Preventivo - Rotina 1723 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=SESLSMpK88g&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Abastecimento Preventivo - Rotina 1723 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=krCHKGRvDLY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t75",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t76",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t77",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t78",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "3710",
+          "title": "Gerar Abastecimento Preventivo no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Abastecimento Preventivo RF - Rotina 3714",
+              "url": "https://www.youtube.com/watch?v=fPHsjNsv28w&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t79",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1709",
+          "title": "Transferir Produto de Endereço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Transferência Manual - Rotina 1709",
+              "url": "https://www.youtube.com/watch?v=sMaO35wT2es&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t80",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t81",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t82",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "3709",
+          "title": "Transferir Produto de Endereço no RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Transferência RF - Rotina 3709",
+              "url": "https://www.youtube.com/watch?v=XpOqxKrUUEU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t83",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1721",
+          "title": "Transferir Produtos Avariados",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Informar Avaria Manual - Rotina 1721 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=duIWPMaFhC0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Bloqueios de Estoque - Rotina 1721 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=no2Mdtwhesk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Análise e Baixa de Avaria - Gerencial e WMS",
+              "url": "https://www.youtube.com/watch?v=UYHdiiHXuR8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t84",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t85",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t86",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t87",
+          "group": "INVENTÁRIO — PARAMETRIZAÇÃO",
+          "routine": "1730",
+          "title": "Criar Parametrização de Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Criar Parâmetros - Rotina 1730",
+              "url": "https://www.youtube.com/watch?v=ZKB35u3GOhw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t88",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1731",
+          "title": "Montagem e Manutenção de Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t89",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1732",
+          "title": "Digitar Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=G8OsooCtTGw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=TbSSrkPkyps&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t90",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1733",
+          "title": "Emitir Relatórios de Divergências",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gestão do Inventário WMS - Rotina 1733",
+              "url": "https://www.youtube.com/watch?v=myQJPucixus&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t91",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1731",
+          "title": "Atualizar e Cancelar Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t92",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1737",
+          "title": "Atualizar Estoque Gerencial",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Atualização Gerencial do Inventário - Rotina 1737",
+              "url": "https://www.youtube.com/watch?v=UC8qmf2ZXpA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t93",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Montagem e Manutenção de Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t94",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1732",
+          "title": "Digitar Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=G8OsooCtTGw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=TbSSrkPkyps&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t95",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "3717",
+          "title": "Contagem de Inventário pelo RF",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nashois_DZE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=cf2mpwywClU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=DRqikPeZkXU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=zDjWtsyKaX0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t96",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1733",
+          "title": "Emitir Relatórios de Divergência",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Gestão do Inventário WMS - Rotina 1733",
+              "url": "https://www.youtube.com/watch?v=myQJPucixus&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t97",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Atualizar e Cancelar Inventário",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t98",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Atualizar Estoque Endereçado",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t99",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1737",
+          "title": "Atualizar Estoque Gerencial",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Atualização Gerencial do Inventário - Rotina 1737",
+              "url": "https://www.youtube.com/watch?v=UC8qmf2ZXpA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t100",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "1707",
+          "title": "Relatório de Produtos / Endereços e Movimentações",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=YDb6Ng64Vuo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=y0rPOHa_GlM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=SpiD-OJIiyE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=_K8JlM9y2S0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=9iGZ3zrLKgY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=cCJ-5UNuenI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 7",
+              "url": "https://www.youtube.com/watch?v=AJTUy6_423k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t101",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "1772",
+          "title": "Checar Layouts de Endereços",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": [
+            {
+              "title": "Posição Física do CD - Rotina 1772",
+              "url": "https://www.youtube.com/watch?v=4uJSPXbP3GE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p2-t102",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "",
+          "title": "Arquivamento de OS / Bônus Avaliados pelo Gerente de Logística",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        }
+      ],
+      "startDay": 131,
+      "endDay": 136
+    },
+    {
+      "number": 16,
+      "id": "replicacao-treinamento-wms",
+      "isWms": true,
+      "title": "Replicação do Treinamento WMS",
+      "responsible": "CLIENTE",
+      "durationLabel": "2 meses",
+      "durationDays": 60,
+      "summary": "Período de replicação e prática interna pelo cliente de todas as operações do WMS WinThor em ambiente de treinamento.",
+      "objective": "Garantir que toda a equipe logística do cliente replique e domine os processos WMS aprendidos antes da virada.",
+      "tasks": [
+        {
+          "id": "wms-p3-t1",
+          "group": "COMPRAR MERCADORIA — EMITIR PEDIDO DE COMPRA",
+          "routine": "220",
+          "title": "Digitar Pedido de Compra (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "220 - Digitar Pedido Compra - Parte I",
+              "url": "https://www.youtube.com/watch?v=yVSXiY1AShc&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte II",
+              "url": "https://www.youtube.com/watch?v=s6A1WkAhqEs&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte III",
+              "url": "https://www.youtube.com/watch?v=6qZasGaEtgw&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte IV",
+              "url": "https://www.youtube.com/watch?v=o5devt4kgx0&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte V",
+              "url": "https://www.youtube.com/watch?v=SkYQ8TSGhBQ&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte VI",
+              "url": "https://www.youtube.com/watch?v=XCHW_CpyGpE&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "220 - Digitar Pedido Compra - Parte VII",
+              "url": "https://www.youtube.com/watch?v=JNZQVINRKaY&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t2",
+          "group": "COMPRAR MERCADORIA — RECEBER MERCADORIA",
+          "routine": "1301",
+          "title": "Lançar Nota de Entrada de Mercadoria (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "1301 - Receber Mercadoria - Parte I",
+              "url": "https://www.youtube.com/watch?v=quR-MWS2sKk&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Receber Mercadoria - Parte II",
+              "url": "https://www.youtube.com/watch?v=cF0beaLOm-0&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Receber Mercadoria - Parte III",
+              "url": "https://www.youtube.com/watch?v=iHuEN9leQ68&list=PLXa8l0dq5zRmer_tpTtBkI7pJD5ZwbFT_"
+            },
+            {
+              "title": "1301 - Entrada de Mercadoria tipo \"S\"",
+              "url": "https://www.youtube.com/watch?v=WQnXLFDVBNU&list=PLXa8l0dq5zRn1y67NWRdKSMCCllm7Dh37"
+            },
+            {
+              "title": "1301 - Entrada de Mercadoria tipo \"R\"",
+              "url": "https://www.youtube.com/watch?v=zqXzfAjAPBs&list=PLXa8l0dq5zRn1y67NWRdKSMCCllm7Dh37"
+            },
+            {
+              "title": "1301 - Processo de conta e ordem",
+              "url": "https://www.youtube.com/watch?v=2tGTpkUd0gQ&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t3",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t4",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1710",
+          "title": "Gerar Bônus (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t5",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1711",
+          "title": "Digitar Bônus (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - Digitação Manual - Rotina 1711",
+              "url": "https://www.youtube.com/watch?v=HKU98bmgqGs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t6",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "3712",
+          "title": "Conferência Cega de Bônus RF (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=PV7cErTNtbc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=0SX4DagiNxw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=4cd-9PC9Gak&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t7",
+          "group": "COMPRAR MERCADORIA — CONFERIR ENTRADA DE MERCADORIA",
+          "routine": "1710",
+          "title": "Emitir Divergências, Cancelamento e Fechamento de Bônus (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t8",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1704",
+          "title": "Gerar Armazenagem Automática",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Automática Conf. Fechada - Rotina 1704",
+              "url": "https://www.youtube.com/watch?v=SZnPySRxGT4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t9",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1708",
+          "title": "Gerar Armazenagem Manualmente",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Manual - Rotina 1708",
+              "url": "https://www.youtube.com/watch?v=L33lRG--LcI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t10",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "3713",
+          "title": "Endereçar por U.M.A no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t11",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "3719",
+          "title": "Endereçar por O.S no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t12",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1705",
+          "title": "Estornar Endereçamento",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Cancelamento de Armazenagem - Rotina 1705",
+              "url": "https://www.youtube.com/watch?v=ZDV6I032nDo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t13",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t14",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t15",
+          "group": "COMPRAR MERCADORIA — ENDEREÇAR MERCADORIA",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t16",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1302",
+          "title": "Lançar nota de devolução de fornecedor (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "TOTVS Distribuição e Varejo (Linha WinThor) | Fluxo de Compras | Devolução Fornecedor (Rotina 1302)",
+              "url": "https://www.youtube.com/watch?v=TqKBB4_741Y"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t17",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t18",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1725",
+          "title": "Gerar Mapa de Separação",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa de Devolução de Fornecedor - Rotina 1725",
+              "url": "https://www.youtube.com/watch?v=3CJjCi3Z7II&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t19",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t20",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1726",
+          "title": "Estornar Mapa de Separação",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Estorno dos Mapas de Separação - Rotina 1726",
+              "url": "https://www.youtube.com/watch?v=Ric7s5AGIHA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t21",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t22",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t23",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3704",
+          "title": "Separar O.S no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t24",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3722",
+          "title": "Separar Pedido Caixa Fechada",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Caixa Fechada - Rotina 3722",
+              "url": "https://www.youtube.com/watch?v=QUw46LI9EWs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t25",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3723",
+          "title": "Separar Flow-Rack",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Flow Rack - Rotina 3723",
+              "url": "https://www.youtube.com/watch?v=Qxokes-Mp-s&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t26",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "3705",
+          "title": "Conferir Separação no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=-K8jK6tKJQs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=BT_SK5TAxq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t27",
+          "group": "COMPRAR MERCADORIA — DEVOLVER A FORNECEDOR",
+          "routine": "1351",
+          "title": "Emitir Nota Fiscal de Devolução a Fornecedor",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p3-t28",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "316",
+          "title": "Registrar Pedido de Venda (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "316 - Venda Manifesto",
+              "url": "https://www.youtube.com/watch?v=ARfSi-Ump2M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t29",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "901",
+          "title": "Montar Carga (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 901",
+              "url": "https://www.youtube.com/watch?v=4Zu9MYcBX2I"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t30",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t31",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Carregamento (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t32",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação Paletizado",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t33",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Rua (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t34",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Praça (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t35",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Cidade",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t36",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t37",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "3704",
+          "title": "Separar O.S de Carregamento no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t38",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1743",
+          "title": "Corte de Produto",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Corte de Produtos - Rotina 1743",
+              "url": "https://www.youtube.com/watch?v=7Vfukl6ZBjU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t39",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t40",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t41",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "3711",
+          "title": "Conferência Carregamento no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Embarque - Rotina 3720",
+              "url": "https://www.youtube.com/watch?v=EZfkqSBW86Q&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t42",
+          "group": "EXPEDIÇÃO — SEPARAR POR CARREGAMENTO",
+          "routine": "1402",
+          "title": "Faturar Carga",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "1402 - Gerar Faturamento",
+              "url": "https://www.youtube.com/watch?v=2jLNC4T7bd8"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t43",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "316",
+          "title": "Registrar Pedido de Venda (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "316 - Venda Manifesto",
+              "url": "https://www.youtube.com/watch?v=ARfSi-Ump2M&list=PLXa8l0dq5zRmdNRw-zHJO3gzhcRt3km2k"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t44",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t45",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1722",
+          "title": "Gerar Mapa de Separação por Pedido",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t46",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t47",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1726",
+          "title": "Estornar Separação",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Estorno dos Mapas de Separação - Rotina 1726",
+              "url": "https://www.youtube.com/watch?v=Ric7s5AGIHA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t48",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t49",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3704",
+          "title": "Separar por Pedido O.S",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nAykJGIvaBM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Separar OS - Rotina 3734 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=M6xY-h5zUq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t50",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3723",
+          "title": "Separar por Pedido Flow-Rack no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Flow Rack - Rotina 3723",
+              "url": "https://www.youtube.com/watch?v=Qxokes-Mp-s&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t51",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3722",
+          "title": "Separar por Pedido Caixa Fechada no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Separação Caixa Fechada - Rotina 3722",
+              "url": "https://www.youtube.com/watch?v=QUw46LI9EWs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t52",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1743",
+          "title": "Corte de Produto",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Corte de Produtos - Rotina 1743",
+              "url": "https://www.youtube.com/watch?v=7Vfukl6ZBjU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t53",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1759",
+          "title": "Conferir Ordem de Serviço por Check-out",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir Checkout - Rotina 1759",
+              "url": "https://www.youtube.com/watch?v=K6NhocefrXU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t54",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "3705",
+          "title": "Conferência de Separação no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=-K8jK6tKJQs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferir OS RF - Rotina 3735 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=BT_SK5TAxq8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t55",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t56",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "901",
+          "title": "Montar Carga (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Rotina 901",
+              "url": "https://www.youtube.com/watch?v=4Zu9MYcBX2I"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t57",
+          "group": "EXPEDIÇÃO — SEPARAR POR PEDIDO",
+          "routine": "1402",
+          "title": "Faturar Carga",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "1402 - Gerar Faturamento",
+              "url": "https://www.youtube.com/watch?v=2jLNC4T7bd8"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t58",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1303",
+          "title": "Registrar Devolução de Cliente (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "How to - Como realizar devolução na rotina 1303 com Nota Fiscal própria?",
+              "url": "https://www.youtube.com/watch?v=SlYIv1sboCk"
+            },
+            {
+              "title": "How to - Como realizar devolução de venda com nota fiscal de cliente na rotina 1303?",
+              "url": "https://www.youtube.com/watch?v=ZHXcwVAtkSY"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t59",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1757",
+          "title": "Gerar WMS (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar WMS - Rotina 1757",
+              "url": "https://www.youtube.com/watch?v=Fi3L-aliOO4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t60",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1710",
+          "title": "Gerar Bônus (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t61",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1711",
+          "title": "Digitar Bônus (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - Digitação Manual - Rotina 1711",
+              "url": "https://www.youtube.com/watch?v=HKU98bmgqGs&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t62",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1788",
+          "title": "Fazer Check-in de Devolução",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Checkin Devolução de Cliente - Rotina 1788",
+              "url": "https://www.youtube.com/watch?v=Q1kinQ_cQj4&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t63",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1710",
+          "title": "Fechar Bônus de Devolução",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=0N01enrKFUg&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=zYKHovuGI7M&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção da Conferência - Rotina 1710 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=KrJ0KGXvl9U&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t64",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "3712",
+          "title": "Conferência Cega de Bônus RF (I)",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=PV7cErTNtbc&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=0SX4DagiNxw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Conferência de Mercadoria - RF - Rotina 3712 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=4cd-9PC9Gak&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t65",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "3719",
+          "title": "Armazenagem de Devolução de Cliente no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Armazenagem Mercadoria - Rotina 3713",
+              "url": "https://www.youtube.com/watch?v=wEgiPwx88DU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t66",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1763",
+          "title": "Armazenagem de Devolução",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Armazenagem Dev. Cliente - Rotina 1763",
+              "url": "https://www.youtube.com/watch?v=C8goWAwAZk8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t67",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t68",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t69",
+          "group": "DEVOLUÇÃO DE MERCADORIA — REGISTRAR DEVOLUÇÃO DE CLIENTE",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t70",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1722",
+          "title": "Gerar Abastecimento Corretivo",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gerar Mapa Separação - Rotina 1752",
+              "url": "https://www.youtube.com/watch?v=WqLTY-yxkzU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t71",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t72",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t73",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO CORRETIVO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t74",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1723",
+          "title": "Gerar Abastecimento Preventivo",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Abastecimento Preventivo - Rotina 1723 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=SESLSMpK88g&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Abastecimento Preventivo - Rotina 1723 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=krCHKGRvDLY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t75",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t76",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t77",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t78",
+          "group": "MOVIMENTAÇÃO INTERNA — ABASTECIMENTO PREVENTIVO",
+          "routine": "3710",
+          "title": "Gerar Abastecimento Preventivo no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Abastecimento Preventivo RF - Rotina 3714",
+              "url": "https://www.youtube.com/watch?v=fPHsjNsv28w&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t79",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1709",
+          "title": "Transferir Produto de Endereço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Transferência Manual - Rotina 1709",
+              "url": "https://www.youtube.com/watch?v=sMaO35wT2es&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t80",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t81",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t82",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "3709",
+          "title": "Transferir Produto de Endereço no RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Transferência RF - Rotina 3709",
+              "url": "https://www.youtube.com/watch?v=XpOqxKrUUEU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t83",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1721",
+          "title": "Transferir Produtos Avariados",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Informar Avaria Manual - Rotina 1721 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=duIWPMaFhC0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Bloqueios de Estoque - Rotina 1721 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=no2Mdtwhesk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Análise e Baixa de Avaria - Gerencial e WMS",
+              "url": "https://www.youtube.com/watch?v=UYHdiiHXuR8&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t84",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1706",
+          "title": "Emitir Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Layouts - Mapas e Etiquetas - Rotina 1756",
+              "url": "https://www.youtube.com/watch?v=3HJ1uTwsXJI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Emitir Etiquetas OS - Rotina 1762",
+              "url": "https://www.youtube.com/watch?v=0Uo33mwIdOY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t85",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1740",
+          "title": "Iniciar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Início e Término de Operação de OS - Rotina 3725",
+              "url": "https://www.youtube.com/watch?v=4OrSmW87iow&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Gestão RF WMS - Rotina 1781",
+              "url": "https://www.youtube.com/watch?v=OX18yZ97Pbo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t86",
+          "group": "MOVIMENTAÇÃO INTERNA — TRANSFERÊNCIA DE ENDEREÇO",
+          "routine": "1755",
+          "title": "Finalizar Ordem de Serviço",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Registrar Término de OS - Rotina 1755",
+              "url": "https://www.youtube.com/watch?v=ZVrQOOsT1gU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t87",
+          "group": "INVENTÁRIO — PARAMETRIZAÇÃO",
+          "routine": "1730",
+          "title": "Criar Parametrização de Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Criar Parâmetros - Rotina 1730",
+              "url": "https://www.youtube.com/watch?v=ZKB35u3GOhw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t88",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1731",
+          "title": "Montagem e Manutenção de Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t89",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1732",
+          "title": "Digitar Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=G8OsooCtTGw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=TbSSrkPkyps&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t90",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1733",
+          "title": "Emitir Relatórios de Divergências",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gestão do Inventário WMS - Rotina 1733",
+              "url": "https://www.youtube.com/watch?v=myQJPucixus&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t91",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1731",
+          "title": "Atualizar e Cancelar Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t92",
+          "group": "INVENTÁRIO — INVENTÁRIO ROTATIVO",
+          "routine": "1737",
+          "title": "Atualizar Estoque Gerencial",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Atualização Gerencial do Inventário - Rotina 1737",
+              "url": "https://www.youtube.com/watch?v=UC8qmf2ZXpA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t93",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Montagem e Manutenção de Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t94",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1732",
+          "title": "Digitar Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=G8OsooCtTGw&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário Manual - Rotina 1732 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=TbSSrkPkyps&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t95",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "3717",
+          "title": "Contagem de Inventário pelo RF",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=nashois_DZE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=cf2mpwywClU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=DRqikPeZkXU&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Digitação de Inventário no RF - Rotina 3717 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=zDjWtsyKaX0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t96",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1733",
+          "title": "Emitir Relatórios de Divergência",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Gestão do Inventário WMS - Rotina 1733",
+              "url": "https://www.youtube.com/watch?v=myQJPucixus&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t97",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Atualizar e Cancelar Inventário",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t98",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1731",
+          "title": "Atualizar Estoque Endereçado",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=qP1Q7MV4zYE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=xa2G9m1nBgo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=OZb_ZqjYgXQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=J8yM5s1xcrk&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=Ihyud_0M0BQ&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Montagem e Manutenção de Inventários - Rotina 1731 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=QsdpP6sUA-k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t99",
+          "group": "INVENTÁRIO — INVENTÁRIO GERAL",
+          "routine": "1737",
+          "title": "Atualizar Estoque Gerencial",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Atualização Gerencial do Inventário - Rotina 1737",
+              "url": "https://www.youtube.com/watch?v=UC8qmf2ZXpA&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t100",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "1707",
+          "title": "Relatório de Produtos / Endereços e Movimentações",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 1",
+              "url": "https://www.youtube.com/watch?v=YDb6Ng64Vuo&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 2",
+              "url": "https://www.youtube.com/watch?v=y0rPOHa_GlM&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 3",
+              "url": "https://www.youtube.com/watch?v=SpiD-OJIiyE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 4",
+              "url": "https://www.youtube.com/watch?v=_K8JlM9y2S0&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 5",
+              "url": "https://www.youtube.com/watch?v=9iGZ3zrLKgY&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 6",
+              "url": "https://www.youtube.com/watch?v=cCJ-5UNuenI&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            },
+            {
+              "title": "Consultas Auxiliares - Rotina 1707 - Parte 7",
+              "url": "https://www.youtube.com/watch?v=AJTUy6_423k&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t101",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "1772",
+          "title": "Checar Layouts de Endereços",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": [
+            {
+              "title": "Posição Física do CD - Rotina 1772",
+              "url": "https://www.youtube.com/watch?v=4uJSPXbP3GE&list=PLXa8l0dq5zRn9hMgPmB4AVWKBpGSxXpKN"
+            }
+          ]
+        },
+        {
+          "id": "wms-p3-t102",
+          "group": "RELATÓRIOS — RELATÓRIOS AUXILIARES",
+          "routine": "",
+          "title": "Arquivamento de OS / Bônus Avaliados pelo Gerente de Logística",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": []
+        }
+      ],
+      "startDay": 136,
+      "endDay": 196
     },
     {
       "number": 7,

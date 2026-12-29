@@ -1,7 +1,7 @@
 (() => {
   const STORAGE_KEY = "winthor_youtube_links_v2";
   // Modo Consultor protegido pela autenticação real de GP (window.JWAuth)
-  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13, 14]);
+  const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13, 14, 15, 16]);
   const DATA = window.WINTHOR_SCHEDULE_DATA;
 
   if (!DATA || !Array.isArray(DATA.phases)) {
@@ -1282,7 +1282,7 @@
             </label>
             <label class="gp-check-label">
               <input id="qeIncludeWms" type="checkbox" ${client.include_wms === true ? "checked" : ""} />
-              <span>Incluir <strong>Módulo WMS (Parametrização · 1 mês)</strong> no escopo deste cliente</span>
+              <span>Incluir <strong>Módulo WMS (Parametrização + Treinamento + Replicação · 95 dias)</strong> no escopo deste cliente</span>
             </label>
           </div>
 
@@ -2873,7 +2873,7 @@
         }
       }
       showToast(state.includeWms
-        ? "Módulo WMS (Parametrização · 1 mês) incluído — cronograma e numeradores recalculados!"
+        ? "Módulo WMS (Parametrização + Treinamento + Replicação · 95 dias) incluído — cronograma e numeradores recalculados!"
         : "Módulo WMS removido — cronograma e numeradores recalculados!");
     });
   }

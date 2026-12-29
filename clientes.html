@@ -305,7 +305,7 @@
           </label>
           <label class="gp-check-label">
             <input id="ceIncludeWms" type="checkbox" />
-            <span>Incluir <strong>Módulo WMS (Parametrização · 1 mês)</strong> no escopo deste cliente</span>
+            <span>Incluir <strong>Módulo WMS (Parametrização + Treinamento + Replicação · 95 dias)</strong> no escopo deste cliente</span>
           </label>
         </div>
 
@@ -528,7 +528,7 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/cronograma.js?v=16"></script>
+  <script src="data/cronograma.js?v=17"></script>
   <script src="auth.js?v=3"></script>
   <script>
     (() => {
@@ -645,7 +645,7 @@
 
         elDirectory.innerHTML = filtered.map((c) => {
           const users = Array.isArray(c.users) ? c.users : [];
-          const totalPhases = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 1 : 0);
+          const totalPhases = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 3 : 0);
           const scopeBadge = (c.include_treino2 ? "Essencial 1 + Essencial 2" : "Apenas Essencial 1") + (c.include_wms ? " + WMS" : "");
           const startDateStr = c.start_date
             ? new Date(c.start_date + "T12:00:00").toLocaleDateString("pt-BR")
