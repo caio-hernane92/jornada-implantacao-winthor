@@ -161,7 +161,7 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
     ? [
         "Acesse o portal pelo botão acima e clique em <strong>Login</strong> no menu superior.",
         "Informe seu <strong>usuário</strong> (ou e-mail) e a <strong>senha</strong> acima.",
-        "Use o menu <strong>Gestão de Clientes</strong> para cadastrar clientes, usuários e outros GPs.",
+        "Use o menu <strong>Gestão de Acessos</strong> para cadastrar clientes, usuários e outros GPs.",
         "Em <strong>Etapas &amp; Atividades</strong>, selecione o cliente e homologue a conclusão das etapas.",
       ]
     : [

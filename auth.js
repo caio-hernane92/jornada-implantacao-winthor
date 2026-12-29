@@ -243,7 +243,7 @@
       link.classList.toggle("hidden", !loggedIn);
     });
 
-    // 2. "Gestão de Clientes" -> visible ONLY when logged in as GP
+    // 2. "Gestão de Acessos" -> visible ONLY when logged in as GP
     document.querySelectorAll('.nav-links a[href^="clientes.html"], .nav-links [data-gp-only="true"]').forEach((link) => {
       link.classList.toggle("hidden", !isGp);
     });

@@ -267,7 +267,7 @@
         <div class="termo-project-summary">
           <div class="termo-project-summary-head">
             <strong>Dados Cadastrais do Projeto (Cabeçalho do Termo WMS)</strong>
-            ${isGp ? `<a href="clientes.html" class="termo-edit-link">Editar dados cadastrais em Gestão de Clientes →</a>` : ""}
+            ${isGp ? `<a href="clientes.html" class="termo-edit-link">Editar dados cadastrais em Gestão de Acessos →</a>` : ""}
           </div>
           <div class="termo-project-grid">
             ${projectInfoFields.map((f) => `

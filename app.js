@@ -472,7 +472,7 @@
               <strong>Nenhum cliente selecionado</strong>
               <p>Cadastre ou selecione um cliente no Painel do GP para acompanhar e homologar a jornada de implantação.</p>
             </div>
-            ${isGp ? `<a href="clientes.html" class="btn-primary-sm" style="text-decoration:none;">Ir para Gestão de Clientes (GP)</a>` : ""}
+            ${isGp ? `<a href="clientes.html" class="btn-primary-sm" style="text-decoration:none;">Ir para Gestão de Acessos (GP)</a>` : ""}
           </div>
         </div>
       `;
@@ -499,7 +499,7 @@
                     </option>
                   `).join("")}
                 </select>
-                <a href="clientes.html" class="btn-gp-inline" style="text-decoration:none;">Gestão de Clientes &amp; Usuários</a>
+                <a href="clientes.html" class="btn-gp-inline" style="text-decoration:none;">Gestão de Acessos</a>
                 <button type="button" id="btnQuickEditClient" class="btn-gp-inline btn-gp-edit-inline" title="Editar dados cadastrais deste cliente">Editar Cliente</button>
               ` : `
                 <h3 class="journey-company-name">${escapeHtml(client.company_name)}</h3>
