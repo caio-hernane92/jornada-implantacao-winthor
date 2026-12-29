@@ -5114,15 +5114,6 @@ window.WINTHOR_SCHEDULE_DATA = {
           "videos": []
         },
         {
-          "id": "e11-t6",
-          "group": "AUDITORIA E CERTIFICAÇÃO",
-          "routine": "",
-          "title": "Avaliar customizações identificadas pelo cliente no período de replicação do treinamento consideradas como necessárias para a Virada",
-          "description": "",
-          "responsible": "TOTVS",
-          "videos": []
-        },
-        {
           "id": "e11-t7",
           "group": "AUDITORIA E CERTIFICAÇÃO",
           "routine": "",
