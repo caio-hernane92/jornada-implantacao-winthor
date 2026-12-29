@@ -1221,8 +1221,12 @@
               <input id="qeEmail" type="email" class="form-input form-input-sm" value="${escapeHtml(client.email || "")}" placeholder="Ex: ti@alvorada.com.br" />
             </div>
             <div>
-              <label class="form-label" for="qeProjectCode">Código do Projeto / Cliente</label>
-              <input id="qeProjectCode" type="text" class="form-input form-input-sm" value="${escapeHtml(client.project_code || "")}" placeholder="Ex: 10458 ou PRJ-2027-018" />
+              <label class="form-label" for="qeProjectCode">Código do Projeto</label>
+              <input id="qeProjectCode" type="text" class="form-input form-input-sm" value="${escapeHtml(client.project_code || "")}" placeholder="Ex: 0000003537" />
+            </div>
+            <div>
+              <label class="form-label" for="qeCodigoCliente">Código do Cliente</label>
+              <input id="qeCodigoCliente" type="text" class="form-input form-input-sm" value="${escapeHtml(client.codigo_cliente || "")}" placeholder="Ex: 10458 ou T-CODE" />
             </div>
             <div>
               <label class="form-label" for="qeCnpj">CNPJ</label>
@@ -1313,7 +1317,9 @@
           p_nome_fantasia: modal.querySelector("#qeNomeFantasia").value.trim(),
           p_proprietario: modal.querySelector("#qeProprietario").value.trim(),
           p_gerente_projeto_cliente: modal.querySelector("#qeGpCliente").value.trim(),
-          p_consultor_implantacao: modal.querySelector("#qeConsultor").value.trim()
+          p_consultor_implantacao: modal.querySelector("#qeConsultor").value.trim(),
+          p_init_user_profile: "client",
+          p_codigo_cliente: modal.querySelector("#qeCodigoCliente").value.trim()
         });
         close();
         await loadClientJourney();

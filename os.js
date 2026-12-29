@@ -193,6 +193,7 @@
     }
 
     if (cl) {
+      const codCli = state.clientData.codigo_cliente || cl.codigo_cliente || "—";
       const codProj = state.clientData.codigo_projeto || cl.project_code || "—";
       const prop = state.clientData.proposta || "—";
       const cons = cl.consultor_implantacao || "—";
@@ -201,6 +202,8 @@
         <span>Segmento: <strong>${esc(state.clientData.segmento)}</strong></span>
         <span>·</span>
         <span>Unidade: <strong>${esc(state.clientData.unidade)}</strong></span>
+        <span>·</span>
+        <span>Cód. Cliente: <strong>${esc(codCli)}</strong></span>
         <span>·</span>
         <span>Cód. Projeto: <strong>${esc(codProj)}</strong></span>
         <span>·</span>
@@ -988,9 +991,10 @@
 
       const cl = state.clientData.client;
       const codProjetoReal = state.clientData.codigo_projeto || cl.project_code || "";
+      const codClienteReal = state.clientData.codigo_cliente || cl.codigo_cliente || "";
       const headerSnapshot = {
         nome_cliente: cl.razao_social || cl.company_name || "",
-        cod_cliente: codProjetoReal,
+        cod_cliente: codClienteReal,
         nome_projeto: `Implantação ERP WinThor${cl.nome_fantasia ? ` — ${cl.nome_fantasia}` : ""}`,
         cod_projeto: codProjetoReal,
         segmento: state.clientData.segmento || "Distribuição e Varejo",

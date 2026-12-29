@@ -217,8 +217,12 @@
             <input id="ceEmail" type="email" class="form-input form-input-sm" placeholder="Ex: ti@alvorada.com.br" required />
           </div>
           <div>
-            <label class="form-label" for="ceProjectCode">Código do Projeto / Cliente</label>
-            <input id="ceProjectCode" type="text" class="form-input form-input-sm" placeholder="Ex: 10458 ou PRJ-2027-018" />
+            <label class="form-label" for="ceProjectCode">Código do Projeto</label>
+            <input id="ceProjectCode" type="text" class="form-input form-input-sm" placeholder="Ex: 0000003537" />
+          </div>
+          <div>
+            <label class="form-label" for="ceCodigoCliente">Código do Cliente</label>
+            <input id="ceCodigoCliente" type="text" class="form-input form-input-sm" placeholder="Ex: 10458 ou T-CODE" />
           </div>
           <div>
             <label class="form-label" for="ceCnpj">CNPJ</label>
@@ -774,6 +778,7 @@
           document.getElementById("ceEmail").value = "";
           document.getElementById("ceContactName").value = "";
           document.getElementById("ceProjectCode").value = "";
+          document.getElementById("ceCodigoCliente").value = "";
           document.getElementById("ceCnpj").value = "";
           document.getElementById("ceRazaoSocial").value = "";
           document.getElementById("ceNomeFantasia").value = "";
@@ -794,6 +799,7 @@
           document.getElementById("ceEmail").value = client.email || "";
           document.getElementById("ceContactName").value = client.contact_name || "";
           document.getElementById("ceProjectCode").value = client.project_code || "";
+          document.getElementById("ceCodigoCliente").value = client.codigo_cliente || "";
           document.getElementById("ceCnpj").value = client.cnpj || "";
           document.getElementById("ceRazaoSocial").value = client.razao_social || "";
           document.getElementById("ceNomeFantasia").value = client.nome_fantasia || "";
@@ -849,7 +855,8 @@
             p_proprietario: document.getElementById("ceProprietario").value.trim(),
             p_gerente_projeto_cliente: document.getElementById("ceGpCliente").value.trim(),
             p_consultor_implantacao: document.getElementById("ceConsultor").value.trim(),
-            p_init_user_profile: document.getElementById("ceInitUserProfile").value || "client"
+            p_init_user_profile: document.getElementById("ceInitUserProfile").value || "client",
+            p_codigo_cliente: document.getElementById("ceCodigoCliente").value.trim()
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
