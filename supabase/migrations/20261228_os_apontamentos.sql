@@ -4,6 +4,11 @@
 -- Perfis permitidos: GP (todos os clientes) e Consultor (cliente vinculado)
 -- =============================================================================
 
+-- 0. Libera a categoria 'os' na tabela de auditoria jw_logs
+alter table public.jw_logs drop constraint if exists jw_logs_category_check;
+alter table public.jw_logs add constraint jw_logs_category_check
+  check (category = any (array['user'::text, 'task'::text, 'video'::text, 'phase'::text, 'client'::text, 'termo'::text, 'os'::text]));
+
 -- 1. Tabela de apontamentos diários (horas trabalhadas + descrição)
 create table if not exists public.jw_os_entries (
   id uuid primary key default gen_random_uuid(),
