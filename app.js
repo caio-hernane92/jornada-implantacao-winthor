@@ -245,9 +245,14 @@
     let fiscMarked = 0;
     if (state.termoRespostas && typeof state.termoRespostas.forEach === "function") {
       state.termoRespostas.forEach((_val, key) => {
-        markedItems++;
-        if (String(key).startsWith("termo_fisc_")) fiscMarked++;
-        else procMarked++;
+        const k = String(key);
+        if (k.startsWith("termo_fisc_")) {
+          markedItems++;
+          fiscMarked++;
+        } else if (k.startsWith("termo_proc_")) {
+          markedItems++;
+          procMarked++;
+        }
       });
     }
     const contadorNomeOk = Boolean(state.activeClient && String(state.activeClient.contador_nome || "").trim());
@@ -270,6 +275,48 @@
     };
   }
 
+  function getTermoWmsStats() {
+    if (window.JWTermoViradaWms && typeof window.JWTermoViradaWms.getProgressStats === "function") {
+      return window.JWTermoViradaWms.getProgressStats(state.activeClient, state.termoRespostas);
+    }
+    const totalItems = 28;
+    const paramTotal = 5;
+    const treinoTotal = 23;
+    let markedItems = 0;
+    let paramMarked = 0;
+    let treinoMarked = 0;
+    if (state.termoRespostas && typeof state.termoRespostas.forEach === "function") {
+      state.termoRespostas.forEach((_val, key) => {
+        const k = String(key);
+        if (k.startsWith("termo_wms_p_")) {
+          markedItems++;
+          paramMarked++;
+        } else if (k.startsWith("termo_wms_t_")) {
+          markedItems++;
+          treinoMarked++;
+        }
+      });
+    }
+    const gestorNomeOk = Boolean(state.activeClient && String(state.activeClient.gestor_logistica_nome || "").trim());
+    const gestorCpfOk = Boolean(state.activeClient && String(state.activeClient.gestor_logistica_cpf || "").trim());
+    const gestorOk = gestorNomeOk && gestorCpfOk;
+    return {
+      totalItems,
+      markedItems,
+      pendingItemsCount: Math.max(0, totalItems - markedItems),
+      paramTotal,
+      paramMarked,
+      treinoTotal,
+      treinoMarked,
+      gestorNomeOk,
+      gestorCpfOk,
+      gestorOk,
+      totalUnits: totalItems + 1,
+      doneUnits: markedItems + (gestorOk ? 1 : 0),
+      isComplete: markedItems >= totalItems && gestorOk
+    };
+  }
+
   function getStageDisplayNumber(phaseId, fallbackNum) {
     const active = getActivePhases();
     const found = active.find((p) => p.id === phaseId);
@@ -278,7 +325,9 @@
 
   function isGoLiveBlocked() {
     if (!isLoggedIn() || !state.activeClient) return false;
-    return !getTermoStats().isComplete;
+    if (!getTermoStats().isComplete) return true;
+    if (state.includeWms && !getTermoWmsStats().isComplete) return true;
+    return false;
   }
 
   function isPhaseFullyChecked(phase) {
@@ -331,6 +380,13 @@
       const ts = getTermoStats();
       tasksTotal += ts.totalUnits;
       tasksDone += ts.doneUnits;
+    }
+
+    // Include Termo de Liberação da Virada — WMS (28 items + mandatory Gestor de Logística block) in Visita de Inspeção do WMS
+    if (phase.id === "visita-inspecao-wms") {
+      const tw = getTermoWmsStats();
+      tasksTotal += tw.totalUnits;
+      tasksDone += tw.doneUnits;
     }
 
     let pct = 0;
@@ -930,7 +986,9 @@
     let goLiveGateHtml = "";
     if (canTrack && phase.id === "go-live" && isGoLiveBlocked()) {
       const ts = getTermoStats();
+      const tw = state.includeWms ? getTermoWmsStats() : null;
       const visitaDisplayNum = getStageDisplayNumber("visita-inspecao", 11);
+      const visitaWmsDisplayNum = state.includeWms ? getStageDisplayNumber("visita-inspecao-wms", visitaDisplayNum + 1) : null;
       const missingContadorFields = [];
       if (!ts.contadorNomeOk) missingContadorFields.push("Nome do Contador");
       if (!ts.contadorCrcOk) missingContadorFields.push("Número CRC ou CPF");
@@ -939,16 +997,38 @@
         : `Pendente (falta preencher: ${missingContadorFields.join(" e ")})`;
       const procMissing = Math.max(0, (ts.procTotal || 10) - (ts.procMarked || 0));
       const fiscMissing = Math.max(0, (ts.fiscTotal || 11) - (ts.fiscMarked || 0));
-      const visitaPhaseObj = activePhases.find((p) => p.id === "visita-inspecao");
-      const visitaPm = visitaPhaseObj ? computePhaseMetrics(visitaPhaseObj) : null;
-      const visitaPendingNote = prevBlocker && prevBlocker.prevPhase.id === "visita-inspecao" && visitaPm
-        ? `<li class="is-pending"><strong>Etapa ${visitaDisplayNum} completa (ou homologada pelo GP):</strong> ${visitaPm.tasksDone}/${visitaPm.tasksTotal} itens concluídos</li>`
-        : "";
+
+      let wmsPendingHtml = "";
+      if (tw) {
+        const missingGestor = [];
+        if (!tw.gestorNomeOk) missingGestor.push("Nome do Gestor de Logística");
+        if (!tw.gestorCpfOk) missingGestor.push("CPF");
+        const gestorDetail = tw.gestorOk ? "Preenchido" : `Pendente (falta preencher: ${missingGestor.join(" e ")})`;
+        const pMiss = Math.max(0, (tw.paramTotal || 5) - (tw.paramMarked || 0));
+        const tMiss = Math.max(0, (tw.treinoTotal || 23) - (tw.treinoMarked || 0));
+        wmsPendingHtml = `
+              <li class="${pMiss === 0 ? "is-ok" : "is-pending"}">
+                <strong>Termo WMS — Parametrização:</strong> ${tw.paramMarked || 0}/${tw.paramTotal || 5} — ${pMiss === 0 ? "OK" : `Pendente (${pMiss} ${pMiss === 1 ? "item restante" : "itens restantes"})`}
+              </li>
+              <li class="${tMiss === 0 ? "is-ok" : "is-pending"}">
+                <strong>Termo WMS — Treinamento:</strong> ${tw.treinoMarked || 0}/${tw.treinoTotal || 23} — ${tMiss === 0 ? "OK" : `Pendente (${tMiss} ${tMiss === 1 ? "item restante" : "itens restantes"})`}
+              </li>
+              <li class="${tw.gestorOk ? "is-ok" : "is-pending"}">
+                <strong>Gestor de Logística (WMS):</strong> ${escapeHtml(gestorDetail)}
+              </li>
+        `;
+      }
+
+      const targetVisitaId = !ts.isComplete ? "visita-inspecao" : "visita-inspecao-wms";
+      const targetVisitaLabel = !ts.isComplete
+        ? `Ir para Etapa ${visitaDisplayNum} — Visita de Inspeção →`
+        : `Ir para Etapa ${visitaWmsDisplayNum} — Visita de Inspeção do WMS →`;
+
       goLiveGateHtml = `
         <div class="golive-lock-banner">
           <div class="golive-lock-content">
-            <strong class="golive-lock-title">🔒 Etapa Go-Live bloqueada até a conclusão do Termo de Liberação de Virada</strong>
-            <p>Nenhuma atividade desta etapa pode ser marcada enquanto o <strong>Termo de Liberação de Virada</strong> (Etapa ${visitaDisplayNum} — Visita de Inspeção) não estiver 100% preenchido.</p>
+            <strong class="golive-lock-title">🔒 Etapa Go-Live bloqueada até a conclusão do(s) Termo(s) de Liberação de Virada</strong>
+            <p>Nenhuma atividade desta etapa pode ser marcada enquanto o <strong>Termo de Liberação de Virada</strong>${state.includeWms ? ` e o <strong>Termo de Liberação da Virada — WMS</strong>` : ""} não estiver(em) 100% preenchido(s).</p>
             <ul class="golive-lock-pending-list">
               <li class="${procMissing === 0 ? "is-ok" : "is-pending"}">
                 <strong>Validações de Processos:</strong> ${ts.procMarked || 0}/${ts.procTotal || 10} — ${procMissing === 0 ? "OK" : `Pendente (${procMissing} ${procMissing === 1 ? "item restante" : "itens restantes"})`}
@@ -959,10 +1039,10 @@
               <li class="${ts.contadorOk ? "is-ok" : "is-pending"}">
                 <strong>Dados do Contador:</strong> ${escapeHtml(contadorDetail)}
               </li>
-              ${visitaPendingNote}
+              ${wmsPendingHtml}
             </ul>
           </div>
-          <button type="button" id="btnGoToVisitaInspecao" class="btn-primary-sm">Ir para Etapa ${visitaDisplayNum} — Visita de Inspeção →</button>
+          <button type="button" id="btnGoToVisitaInspecao" data-target-visita="${targetVisitaId}" class="btn-primary-sm">${targetVisitaLabel}</button>
         </div>
       `;
     }
@@ -974,6 +1054,14 @@
         termoMap: state.termoRespostas,
         isGp,
         visitaNumber: phase.displayNumber,
+        goLiveNumber: getStageDisplayNumber("go-live", phase.displayNumber + 1)
+      });
+    } else if (canTrack && phase.id === "visita-inspecao-wms" && window.JWTermoViradaWms) {
+      termoQuadrantsHtml = window.JWTermoViradaWms.renderQuadrantsHtml({
+        client: state.activeClient,
+        termoMap: state.termoRespostas,
+        isGp,
+        visitaWmsNumber: phase.displayNumber,
         goLiveNumber: getStageDisplayNumber("go-live", phase.displayNumber + 1)
       });
     }
@@ -1029,14 +1117,29 @@
     const btnGoVisita = document.getElementById("btnGoToVisitaInspecao");
     if (btnGoVisita) {
       btnGoVisita.addEventListener("click", () => {
-        state.activePhaseId = "visita-inspecao";
+        const targetId = btnGoVisita.dataset.targetVisita || "visita-inspecao";
+        state.activePhaseId = targetId;
         renderAll();
-        const termoEl = document.getElementById("termoLiberacaoQuadrant");
+        const termoEl = document.getElementById(targetId === "visita-inspecao-wms" ? "termoLiberacaoWmsQuadrant" : "termoLiberacaoQuadrant");
         if (termoEl) termoEl.scrollIntoView({ behavior: "smooth" });
       });
     }
     if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
       window.JWTermoVirada.bindQuadrantEvents(elPhaseDetail, {
+        client: state.activeClient,
+        termoMap: state.termoRespostas,
+        termoLogs: state.termoLogs,
+        isGp,
+        onReload: loadClientJourney,
+        onToast: showToast,
+        onDraftChange: () => {
+          const prevScroll = window.scrollY;
+          renderAll();
+          window.scrollTo({ top: prevScroll });
+        }
+      });
+    } else if (canTrack && phase.id === "visita-inspecao-wms" && window.JWTermoViradaWms) {
+      window.JWTermoViradaWms.bindQuadrantEvents(elPhaseDetail, {
         client: state.activeClient,
         termoMap: state.termoRespostas,
         termoLogs: state.termoLogs,
@@ -1282,7 +1385,7 @@
             </label>
             <label class="gp-check-label">
               <input id="qeIncludeWms" type="checkbox" ${client.include_wms === true ? "checked" : ""} />
-              <span>Incluir <strong>Módulo WMS (Parametrização + Treinamento + Replicação · 95 dias)</strong> no escopo deste cliente</span>
+              <span>Incluir <strong>Módulo WMS (Parametrização + Treinamento + Replicação + Inspeção · 100 dias)</strong> no escopo deste cliente</span>
             </label>
           </div>
 
@@ -2873,7 +2976,7 @@
         }
       }
       showToast(state.includeWms
-        ? "Módulo WMS (Parametrização + Treinamento + Replicação · 95 dias) incluído — cronograma e numeradores recalculados!"
+        ? "Módulo WMS (100 dias · 4 etapas) incluído — cronograma e numeradores recalculados!"
         : "Módulo WMS removido — cronograma e numeradores recalculados!");
     });
   }

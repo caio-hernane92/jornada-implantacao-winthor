@@ -2,9 +2,9 @@ window.WINTHOR_SCHEDULE_DATA = {
   "meta": {
     "title": "Portal de Implantação — TOTVS Linha WinThor",
     "subtitle": "Cronograma Interativo, Matriz de Responsabilidades e Central de Tutoriais",
-    "totalDays": 308,
-    "totalPhases": 16,
-    "totalTasks": 645,
+    "totalDays": 313,
+    "totalPhases": 17,
+    "totalTasks": 653,
     "version": "1.0"
   },
   "phases": [
@@ -9136,6 +9136,93 @@ window.WINTHOR_SCHEDULE_DATA = {
       ],
       "startDay": 201,
       "endDay": 206
+    },
+    {
+      "number": 17,
+      "id": "visita-inspecao-wms",
+      "isWms": true,
+      "title": "Visita de Inspeção do WMS",
+      "responsible": "TOTVS / CLIENTE",
+      "durationLabel": "5 dias",
+      "durationDays": 5,
+      "summary": "Auditoria de parametrização logística, endereçamento, coletores RF, layouts de etiquetas/O.S. e avaliação da equipe do armazém, emitindo o Termo de Liberação da Virada — WMS.",
+      "objective": "Certificar que toda a estrutura, parametrização (1795/1751/1756) e operação logística do WMS WinThor estão aptas para a Virada (Go-Live).",
+      "tasks": [
+        {
+          "id": "wms-p4-t1",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Inspecionar configurações gerais, parâmetros da rotina 1795 e monitor de finalização de O.S. (1754)",
+          "description": "",
+          "responsible": "TOTVS",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t2",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Inspecionar cadastros de endereços, características, dados logísticos (1701/1702) e auditoria (1773)",
+          "description": "",
+          "responsible": "TOTVS",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t3",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Validar configuração de operação, quebra/ordenação de O.S. e layouts de mapas e etiquetas (1751/1756)",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t4",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Avaliar funcionamento dos coletores de radiofrequência (RF) e domínio operacional da equipe logística",
+          "description": "",
+          "responsible": "TOTVS",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t5",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Validar processos de entrada, armazenagem, expedição, devoluções, movimentações internas e inventário WMS",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t6",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Apresentar todos os cadastros logísticos, perfis de operação e endereçamento concluídos",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t7",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Realizar ajustes identificados pelo consultor TOTVS durante a inspeção do WMS",
+          "description": "",
+          "responsible": "CLIENTE",
+          "videos": []
+        },
+        {
+          "id": "wms-p4-t8",
+          "group": "AUDITORIA E CERTIFICAÇÃO WMS",
+          "routine": "",
+          "title": "Preencher e emitir o Termo de Liberação da Virada — WMS certificando a aptidão para o Go-Live",
+          "description": "",
+          "responsible": "TOTVS / CLIENTE",
+          "videos": []
+        }
+      ],
+      "startDay": 206,
+      "endDay": 211
     },
     {
       "number": 12,
