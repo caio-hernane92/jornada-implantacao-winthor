@@ -361,7 +361,7 @@
     syncNavbar();
     window.dispatchEvent(new CustomEvent("jw:auth-changed", { detail: { account: null } }));
     const p = window.location.pathname;
-    if (p.endsWith("etapas.html") || p.endsWith("clientes.html")) {
+    if (p.endsWith("etapas.html") || p.endsWith("clientes.html") || p.endsWith("ordem-servico.html")) {
       window.location.href = "index.html";
     }
   }

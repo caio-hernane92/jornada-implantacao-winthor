@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordem de Serviço (O.S.) — Jornada de Implantação WinThor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-totvs-link" aria-label="Início — TOTVS Oeste">
+          <img src="assets/logo-totvs-white.png" alt="TOTVS Oeste" class="brand-totvs-logo" />
+        </a>
+        <span class="brand-divider"></span>
+        <div class="brand-winthor">
+          <img src="assets/winthor-symbol.png?v=2" alt="WinThor" class="winthor-symbol-img" />
+          <div class="winthor-text">
+            <span class="winthor-label">Linha <strong>WinThor</strong></span>
+            <span class="winthor-sub">Distribuição &amp; Varejo</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="etapas.html" class="nav-link hidden">Etapas &amp; Atividades</a>
+        <a href="dba.html" class="nav-link">DBA</a>
+        <a href="arquivos.html" class="nav-link">Arquivos</a>
+        <a href="links.html" class="nav-link">Links Úteis</a>
+        <a href="tutorial.html" class="nav-link">Tutorial</a>
+        <a href="contatos.html" class="nav-link">Contatos</a>
+        <a href="ordem-servico.html" class="nav-link nav-link-active hidden" data-consultant-only="true" title="Apontamento de Ordem de Serviço">O.S.</a>
+        <a href="clientes.html" class="nav-link hidden" data-gp-only="true">Gestão de Clientes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO COMPACTO -->
+  <section class="hero hero-compact">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title" style="font-size: clamp(28px, 3.6vw, 42px);">
+          Apontamento de <span class="gradient-text">Ordem de Serviço</span>
+        </h1>
+        <p class="hero-subtitle">
+          Registre as horas trabalhadas por dia no calendário, replique para a semana, gere a <strong>Ordem de Serviço (O.S.)</strong> oficial no padrão TOTVS MIT e consulte todo o histórico emitido.
+        </p>
+        <div class="hero-actions" id="osHeroActions">
+          <button type="button" id="btnOsOpenGenerate" class="btn-primary">📄 Gerar O.S.</button>
+          <button type="button" id="btnOsScrollHistory" class="btn-secondary">Ver Histórico de O.S.</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GATE DE ACESSO -->
+  <section id="osAccessGate" class="section hidden">
+    <div class="container">
+      <div class="auth-gate-card">
+        <div class="auth-gate-icon">🔒</div>
+        <h2>Acesso restrito ao Consultor do Projeto e GP</h2>
+        <p>Esta área de apontamento e emissão de Ordem de Serviço é exclusiva para usuários com perfil <strong>Consultor do Projeto</strong> (vinculado ao cliente) ou <strong>Gerente de Projetos (GP)</strong>.</p>
+        <button type="button" id="btnOsLogin" class="btn-primary">Entrar no Portal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <section id="osMainSection" class="section hidden">
+    <div class="container os-page-stack">
+
+      <!-- BARRA DO CLIENTE & KPIs -->
+      <div class="os-top-card">
+        <div class="os-client-header">
+          <div>
+            <span class="journey-eyebrow" id="osRoleEyebrow">VISÃO DO CONSULTOR DO PROJETO</span>
+            <div class="os-client-select-row">
+              <h2 id="osClientTitle" class="os-client-name">Carregando...</h2>
+              <select id="osClientSelect" class="gp-client-select hidden" aria-label="Selecionar Cliente"></select>
+              <span id="osClientCodePill" class="gp-code-pill hidden"></span>
+            </div>
+            <div id="osClientMeta" class="journey-client-meta"></div>
+          </div>
+          <div class="os-kpi-strip">
+            <div class="os-kpi-mini">
+              <span class="os-kpi-label">Dias no mês</span>
+              <strong id="osKpiDays" class="os-kpi-val">0</strong>
+            </div>
+            <div class="os-kpi-mini">
+              <span class="os-kpi-label">Total de horas</span>
+              <strong id="osKpiHours" class="os-kpi-val val-green">00:00h</strong>
+            </div>
+            <div class="os-kpi-mini">
+              <span class="os-kpi-label">O.S. geradas</span>
+              <strong id="osKpiDocs" class="os-kpi-val val-cyan">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVISO CASO A MIGRAÇÃO AINDA NÃO TENHA SIDO APLICADA -->
+      <div id="osDbNotice" class="os-db-notice hidden"></div>
+
+      <!-- CALENDÁRIO + FORMULÁRIO DO DIA -->
+      <div class="os-workspace-grid">
+        <!-- CALENDÁRIO -->
+        <div class="os-panel">
+          <div class="os-cal-head">
+            <button type="button" id="btnOsPrevMonth" class="btn-secondary-light">← Anterior</button>
+            <h3 id="osMonthTitle" class="os-month-title">Dezembro 2026</h3>
+            <button type="button" id="btnOsNextMonth" class="btn-secondary-light">Próximo →</button>
+          </div>
+          <div class="os-cal-weekdays">
+            <div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div>
+          </div>
+          <div id="osCalendarGrid" class="os-cal-grid"></div>
+          <p class="os-cal-hint">Clique em qualquer dia para lançar, editar, limpar ou replicar os horários na semana.</p>
+        </div>
+
+        <!-- FORMULÁRIO DO DIA -->
+        <aside class="os-panel os-form-panel">
+          <div class="os-form-head">
+            <div>
+              <span class="os-form-eyebrow">Apontamento do Dia</span>
+              <h3 id="osSelectedDateLabel" class="os-form-date">—</h3>
+            </div>
+            <span id="osCalcBadge" class="os-calc-badge">08:00h</span>
+          </div>
+
+          <div class="os-time-grid">
+            <div>
+              <label class="form-label" for="osInpEntrada">Entrada</label>
+              <input id="osInpEntrada" type="time" class="form-input form-input-sm" value="08:00" />
+            </div>
+            <div>
+              <label class="form-label" for="osInpAlmoco">Almoço (h)</label>
+              <input id="osInpAlmoco" type="time" class="form-input form-input-sm" value="01:00" title="Tempo de intervalo de almoço em horas (padrão 01:00)" />
+            </div>
+            <div>
+              <label class="form-label" for="osInpSaida">Saída</label>
+              <input id="osInpSaida" type="time" class="form-input form-input-sm" value="17:00" />
+            </div>
+          </div>
+          <div id="osTimeWarn" class="auth-error hidden">A saída deve ser maior que entrada + tempo de almoço.</div>
+
+          <div>
+            <label class="form-label" for="osInpDesc">Descrição da Atividade *</label>
+            <textarea id="osInpDesc" rows="4" class="form-input" placeholder="Descreva as atividades executadas neste dia (ex.: Parametrização das rotinas 535, 1301 e validação fiscal com a equipe)."></textarea>
+          </div>
+
+          <!-- REPLICAR NA SEMANA -->
+          <div class="os-replicate-box">
+            <div class="os-replicate-head">
+              <strong>Replicar para dias desta semana</strong>
+              <button type="button" id="btnOsSelectWeekdays" class="os-link-btn">Marcar Seg–Sex</button>
+            </div>
+            <div id="osReplicateDays" class="os-replicate-days"></div>
+            <button type="button" id="btnOsReplicate" class="btn-secondary-light os-full-btn">
+              Replicar horários e descrição nos dias marcados
+            </button>
+          </div>
+
+          <div class="os-form-actions">
+            <button type="button" id="btnOsSaveDay" class="btn-primary-sm os-flex-1">Salvar Apontamento</button>
+            <button type="button" id="btnOsClearDay" class="btn-remove-item">Limpar</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- RESUMO TABULAR DO MÊS -->
+      <div class="os-panel">
+        <div class="os-panel-head-row">
+          <div>
+            <h3 class="os-panel-title">Resumo dos Apontamentos do Mês</h3>
+            <p class="os-panel-sub">Grid consolidado das horas trabalhadas que será incluído na Ordem de Serviço.</p>
+          </div>
+          <span id="osSummaryCount" class="gp-code-pill">0 registros</span>
+        </div>
+        <div class="os-table-wrap">
+          <table class="os-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Entrada</th>
+                <th>Almoço</th>
+                <th>Saída</th>
+                <th>Horas Trab.</th>
+                <th>Descrição da Atividade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="osSummaryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HISTÓRICO DE O.S. GERADAS -->
+      <div class="os-panel" id="osHistorySection">
+        <div class="os-panel-head-row">
+          <div>
+            <h3 class="os-panel-title">Histórico de Ordens de Serviço Geradas</h3>
+            <p class="os-panel-sub">Todas as O.S. emitidas ficam salvas com o cabeçalho, atividades, aprovador e data de geração congelados.</p>
+          </div>
+          <button type="button" id="btnOsOpenGenerate2" class="btn-primary-sm">📄 Nova O.S.</button>
+        </div>
+        <div id="osHistoryList" class="os-history-list">
+          <div class="empty-state">Nenhuma Ordem de Serviço gerada ainda para este cliente.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL: GERAR O.S. (PERÍODO + APROVADOR) -->
+  <div id="osGenerateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="osGenTitle">
+    <div class="modal-card modal-edit" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Emissão Oficial · TOTVS MIT</span>
+          <h3 id="osGenTitle" class="modal-title">Gerar Ordem de Serviço</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnOsCloseGenModal" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="osGenerateForm" class="edit-form">
+        <label class="form-label">Período da O.S. *</label>
+        <div class="os-period-tabs" role="radiogroup" aria-label="Período da Ordem de Serviço">
+          <button type="button" class="os-period-btn active" data-period="mensal">Mensal</button>
+          <button type="button" class="os-period-btn" data-period="semanal">Semanal</button>
+          <button type="button" class="os-period-btn" data-period="diario">Diário</button>
+        </div>
+        <div id="osPeriodSummaryBox" class="os-period-summary"></div>
+
+        <label class="form-label" for="osInpApproverName" style="margin-top:14px;">Nome da pessoa que vai aprovar *</label>
+        <input id="osInpApproverName" type="text" class="form-input form-input-sm" placeholder="Ex.: Pedro Oliveira" required />
+
+        <label class="form-label" for="osInpApproverRole" style="margin-top:10px;">Função / Cargo do aprovador</label>
+        <input id="osInpApproverRole" type="text" class="form-input form-input-sm" placeholder="Ex.: Gerente de Projetos" />
+
+        <p class="os-modal-note">
+          O campo <strong>Assinatura</strong> será preenchido automaticamente com <strong>Eletronica</strong> e o campo <strong>Data</strong> com a data de emissão (<strong id="osModalToday">—</strong>).
+        </p>
+
+        <p id="osGenError" class="auth-error hidden"></p>
+
+        <div class="edit-form-actions" style="margin-top:16px;">
+          <button type="button" id="btnOsCancelGen" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnOsConfirmGen" class="btn-primary-sm">Gerar O.S. e Visualizar →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE PRÉ-VISUALIZAÇÃO / IMPRESSÃO A4 DA O.S. -->
+  <div id="osPdfPreviewOverlay" class="termo-pdf-overlay hidden" role="dialog" aria-modal="true" aria-label="Visualização da Ordem de Serviço">
+    <div class="termo-pdf-toolbar">
+      <div class="termo-pdf-toolbar-title">
+        <strong>Ordem de Serviço — Modelo Oficial TOTVS (A4)</strong>
+        <span id="osPdfSubtitle"></span>
+      </div>
+      <div class="termo-pdf-toolbar-actions">
+        <button type="button" id="btnOsPrintPdf" class="btn-primary-sm">🖨 Imprimir / Salvar PDF</button>
+        <button type="button" id="btnOsClosePdf" class="btn-secondary-light">Fechar</button>
+      </div>
+    </div>
+    <iframe id="osPdfPreviewFrame" class="termo-pdf-frame" title="Ordem de Serviço A4"></iframe>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-totvs-white.png" alt="TOTVS Oeste" class="footer-totvs-logo" />
+        <p class="footer-credit">Site desenvolvido por: <a href="https://www.linkedin.com/in/caiohernane/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Caio Hernane Costa Lima</a></p>
+      </div>
+      <div class="footer-center">
+        <span>Jornada de Implantação WinThor - <a href="https://oeste.totvs.com/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Totvs Oeste</a></span>
+      </div>
+      <div class="footer-meta">
+        <span>TOTVS — Metodologia de Projetos (MIT)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="auth.js?v=2"></script>
+  <script src="os.js?v=1"></script>
+</body>
+</html>
