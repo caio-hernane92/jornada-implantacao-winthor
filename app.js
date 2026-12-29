@@ -1422,12 +1422,21 @@
     modal.querySelector("#btnCloseQuickEditClient").addEventListener("click", close);
     modal.querySelector("#btnCancelQuickEditClient").addEventListener("click", close);
     modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    const qeCnpjInput = modal.querySelector("#qeCnpj");
+    if (qeCnpjInput && window.JWMasks) window.JWMasks.attachCnpjMask(qeCnpjInput);
 
     modal.querySelector("#quickEditClientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = modal.querySelector("#qeFormError");
       const btn = modal.querySelector("#btnSubmitQuickEditClient");
       errEl.classList.add("hidden");
+      const qeCnpjVal = qeCnpjInput ? qeCnpjInput.value.trim() : "";
+      if (qeCnpjVal && window.JWMasks && !window.JWMasks.isValidCnpj(qeCnpjVal)) {
+        errEl.textContent = "CNPJ inválido. Verifique os números digitados (formato XX.XXX.XXX/XXXX-XX).";
+        errEl.classList.remove("hidden");
+        qeCnpjInput.focus();
+        return;
+      }
       btn.disabled = true;
       btn.textContent = "Salvando...";
 

@@ -522,4 +522,99 @@
   } else {
     verifySessionOnLoad();
   }
+
+  // =========================================================
+  // GLOBAL INPUT MASKS & MATHEMATICAL CPF/CNPJ VALIDATORS
+  // =========================================================
+  const onlyDigits = (v) => String(v || "").replace(/\D/g, "");
+
+  function formatPhone(v) {
+    const d = onlyDigits(v).slice(0, 11);
+    if (!d) return "";
+    if (d.length <= 2) return `(${d}`;
+    if (d.length <= 6) return `(${d.slice(0, 2)})${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)})${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)})${d.slice(2, 7)}-${d.slice(7)}`;
+  }
+
+  function formatCpf(v) {
+    const d = onlyDigits(v).slice(0, 11);
+    if (!d) return "";
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+    if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+    return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+  }
+
+  function formatCnpj(v) {
+    const d = onlyDigits(v).slice(0, 14);
+    if (!d) return "";
+    if (d.length <= 2) return d;
+    if (d.length <= 5) return `${d.slice(0, 2)}.${d.slice(2)}`;
+    if (d.length <= 8) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5)}`;
+    if (d.length <= 12) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
+    return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+  }
+
+  function isValidCpf(v) {
+    const d = onlyDigits(v);
+    if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(d[i]) * (10 - i);
+    let r = (sum * 10) % 11;
+    if (r === 10) r = 0;
+    if (r !== Number(d[9])) return false;
+    sum = 0;
+    for (let i = 0; i < 10; i++) sum += Number(d[i]) * (11 - i);
+    r = (sum * 10) % 11;
+    if (r === 10) r = 0;
+    return r === Number(d[10]);
+  }
+
+  function isValidCnpj(v) {
+    const d = onlyDigits(v);
+    if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+    const calc = (len) => {
+      const weights = len === 12
+        ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+        : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+      let sum = 0;
+      for (let i = 0; i < len; i++) sum += Number(d[i]) * weights[i];
+      const mod = sum % 11;
+      return mod < 2 ? 0 : 11 - mod;
+    };
+    return calc(12) === Number(d[12]) && calc(13) === Number(d[13]);
+  }
+
+  function bindMask(el, formatter) {
+    if (!el || el.dataset.jwMaskBound) return;
+    el.dataset.jwMaskBound = "1";
+    el.addEventListener("input", () => {
+      el.value = formatter(el.value);
+    });
+    if (el.value) el.value = formatter(el.value);
+  }
+
+  window.JWMasks = {
+    onlyDigits,
+    formatPhone,
+    formatCpf,
+    formatCnpj,
+    isValidCpf,
+    isValidCnpj,
+    attachPhoneMask: (el) => bindMask(el, formatPhone),
+    attachCpfMask: (el) => bindMask(el, formatCpf),
+    attachCnpjMask: (el) => bindMask(el, formatCnpj),
+    attachCpfOrCrcMask: (el) => {
+      if (!el || el.dataset.jwMaskBound) return;
+      el.dataset.jwMaskBound = "1";
+      el.addEventListener("input", () => {
+        const raw = el.value;
+        // If user is typing letters (e.g. CRC-GO 012345/O-0), leave free text
+        if (/[a-zA-Z]/.test(raw)) return;
+        const d = onlyDigits(raw);
+        el.value = d.length > 11 ? formatCnpj(d) : formatCpf(d);
+      });
+    }
+  };
 })();

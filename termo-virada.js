@@ -737,14 +737,30 @@
     // 3. Save mandatory Accountant fields
     const contadorForm = rootEl.querySelector("#termoContadorForm");
     if (contadorForm) {
+      const crcInput = rootEl.querySelector("#inputTermoContadorCrc");
+      if (crcInput && window.JWMasks) window.JWMasks.attachCpfOrCrcMask(crcInput);
       contadorForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const nome = (rootEl.querySelector("#inputTermoContadorNome").value || "").trim();
-        const crc = (rootEl.querySelector("#inputTermoContadorCrc").value || "").trim();
+        const crc = (crcInput.value || "").trim();
         const btn = rootEl.querySelector("#btnSaveTermoContador");
         if (!nome || !crc) {
           onToast("Preencha o nome do contador e o número CRC ou CPF.");
           return;
+        }
+        // Validate CPF mathematically when input is purely numeric
+        if (!/[a-zA-Z]/.test(crc) && window.JWMasks) {
+          const digits = window.JWMasks.onlyDigits(crc);
+          if (digits.length === 11 && !window.JWMasks.isValidCpf(crc)) {
+            onToast("CPF inválido. Verifique os números digitados.");
+            crcInput.focus();
+            return;
+          }
+          if (digits.length === 14 && !window.JWMasks.isValidCnpj(crc)) {
+            onToast("CNPJ inválido. Verifique os números digitados.");
+            crcInput.focus();
+            return;
+          }
         }
         btn.disabled = true;
         btn.textContent = "Salvando...";

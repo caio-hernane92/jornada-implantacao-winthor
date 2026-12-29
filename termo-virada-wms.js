@@ -597,15 +597,22 @@
 
     const gestorForm = rootEl.querySelector("#termoGestorLogisticaForm");
     if (gestorForm) {
+      const cpfInput = rootEl.querySelector("#inputTermoGestorCpf");
+      if (cpfInput && window.JWMasks) window.JWMasks.attachCpfMask(cpfInput);
       gestorForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const nome = (rootEl.querySelector("#inputTermoGestorNome").value || "").trim();
-        const cpf = (rootEl.querySelector("#inputTermoGestorCpf").value || "").trim();
+        const cpf = (cpfInput.value || "").trim();
         const unid = rootEl.querySelector("#selectWmsUnidadeTipo") ? rootEl.querySelector("#selectWmsUnidadeTipo").value : "MATRIZ";
         const filNr = rootEl.querySelector("#inputWmsFilialNr") ? (rootEl.querySelector("#inputWmsFilialNr").value || "").trim() : "";
         const btn = rootEl.querySelector("#btnSaveTermoGestor");
         if (!nome || !cpf) {
           onToast("Preencha o nome e o CPF do Gestor de Logística.");
+          return;
+        }
+        if (window.JWMasks && !window.JWMasks.isValidCpf(cpf)) {
+          onToast("CPF do Gestor de Logística inválido. Verifique os números digitados.");
+          cpfInput.focus();
           return;
         }
         btn.disabled = true;

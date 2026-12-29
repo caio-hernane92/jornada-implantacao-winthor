@@ -532,7 +532,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=18"></script>
-  <script src="auth.js?v=3"></script>
+  <script src="auth.js?v=4"></script>
   <script>
     (() => {
       let clients = [];
@@ -962,6 +962,13 @@
         const errEl = document.getElementById("ceFormError");
         const btn = document.getElementById("btnSubmitClientEditor");
         errEl.classList.add("hidden");
+        const cnpjVal = document.getElementById("ceCnpj").value.trim();
+        if (cnpjVal && window.JWMasks && !window.JWMasks.isValidCnpj(cnpjVal)) {
+          errEl.textContent = "CNPJ inválido. Verifique os números digitados (formato XX.XXX.XXX/XXXX-XX).";
+          errEl.classList.remove("hidden");
+          document.getElementById("ceCnpj").focus();
+          return;
+        }
         btn.disabled = true;
         btn.textContent = "Salvando...";
 
@@ -1363,6 +1370,12 @@
         gpUserModal.classList.add("hidden");
       }
 
+      if (window.JWMasks) {
+        window.JWMasks.attachCnpjMask(document.getElementById("ceCnpj"));
+        window.JWMasks.attachPhoneMask(document.getElementById("guePhone"));
+        window.JWMasks.attachPhoneMask(document.getElementById("csePhone"));
+      }
+
       document.getElementById("btnCloseGpUserEditor").addEventListener("click", closeGpUserModal);
       document.getElementById("btnCancelGpUserEditor").addEventListener("click", closeGpUserModal);
       gpUserModal.addEventListener("click", (e) => { if (e.target === gpUserModal) closeGpUserModal(); });
@@ -1472,7 +1485,9 @@
                   <td><code>${escapeHtml(u.username)}</code></td>
                   <td>
                     <span class="gp-scope-pill">${Number(u.linked_projects_count || 0)} projeto(s)</span>
-                    ${u.primary_client_name ? `<small style="display:block;color:#64748B;margin-top:2px;">Acesso: ${escapeHtml(u.primary_client_name)}</small>` : ""}
+                    ${Array.isArray(u.linked_client_names) && u.linked_client_names.length > 0
+                      ? `<small style="display:block;color:#475569;margin-top:3px;line-height:1.35;">${u.linked_client_names.map((n) => escapeHtml(n)).join(" · ")}</small>`
+                      : (u.primary_client_name ? `<small style="display:block;color:#64748B;margin-top:2px;">Acesso: ${escapeHtml(u.primary_client_name)}</small>` : "")}
                   </td>
                   <td>
                     <span class="gp-status-pill ${u.active !== false ? "st-active" : "st-inactive"}">
