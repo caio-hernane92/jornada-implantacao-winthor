@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "winthor_youtube_links_v2";
-  const CONSULTANT_PASS = "C@io260492";
+  // Modo Consultor protegido pela autenticação real de GP (window.JWAuth)
   const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13]);
   const DATA = window.WINTHOR_SCHEDULE_DATA;
 
@@ -1706,7 +1706,16 @@
         window.location.replace("etapas.html#/modoconsultor");
         return;
       }
-      if (!state.consultantUnlocked) {
+      if (isGpUser()) {
+        state.consultantUnlocked = true;
+        state.consultantMode = true;
+        if (elBtnConsultant) {
+          elBtnConsultant.classList.remove("hidden");
+          elBtnConsultant.classList.add("active");
+        }
+        if (elConsultantBar) elConsultantBar.classList.remove("hidden");
+        renderAll();
+      } else {
         openAuthModal();
       }
     }
@@ -2852,21 +2861,45 @@
   window.addEventListener("jw:client-changed", () => loadClientJourney());
   window.addEventListener("jw:clients-updated", () => loadClientJourney());
 
-  elAuthForm.addEventListener("submit", (e) => {
+  elAuthForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (elInputPassword.value === CONSULTANT_PASS) {
+    if (!window.JWAuth) return;
+    if (isGpUser()) {
       state.consultantUnlocked = true;
       state.consultantMode = true;
-      elBtnConsultant.classList.remove("hidden");
-      elBtnConsultant.classList.add("active");
-      elConsultantBar.classList.remove("hidden");
+      if (elBtnConsultant) {
+        elBtnConsultant.classList.remove("hidden");
+        elBtnConsultant.classList.add("active");
+      }
+      if (elConsultantBar) elConsultantBar.classList.remove("hidden");
       closeAuthModal();
       renderAll();
       showToast("Modo Consultor desbloqueado com sucesso!");
-    } else {
-      elAuthError.classList.remove("hidden");
-      elInputPassword.select();
+      return;
     }
+    const pass = elInputPassword.value || "";
+    const acc = window.JWAuth.getAccount();
+    if (acc && acc.role === "gp") {
+      try {
+        await window.JWAuth.rpc("jw_login", { p_username: acc.username, p_password: pass });
+        state.consultantUnlocked = true;
+        state.consultantMode = true;
+        if (elBtnConsultant) {
+          elBtnConsultant.classList.remove("hidden");
+          elBtnConsultant.classList.add("active");
+        }
+        if (elConsultantBar) elConsultantBar.classList.remove("hidden");
+        closeAuthModal();
+        renderAll();
+        showToast("Modo Consultor desbloqueado com sucesso!");
+      } catch {
+        elAuthError.classList.remove("hidden");
+        elInputPassword.select();
+      }
+      return;
+    }
+    closeAuthModal();
+    window.JWAuth.openLoginModal(null, "Entre com sua conta de Gerente de Projetos (GP) para ativar o Modo Consultor.");
   });
 
   elBtnCloseAuth.addEventListener("click", closeAuthModal);

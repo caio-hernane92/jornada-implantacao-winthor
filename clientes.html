@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -169,6 +169,7 @@
             <button type="button" class="filter-chip" data-cat="video">Vídeos Vistos</button>
             <button type="button" class="filter-chip" data-cat="task">Atividades</button>
             <button type="button" class="filter-chip" data-cat="termo">Termo Virada</button>
+            <button type="button" class="filter-chip" data-cat="os">O.S.</button>
             <button type="button" class="filter-chip" data-cat="phase">Etapas (GP)</button>
           </div>
         </div>
@@ -1329,6 +1330,14 @@
             return { label: "Contador Salvo", cls: "cat-phase" };
           case "termo_bancos_saved":
             return { label: "Bancos Salvos", cls: "cat-video" };
+          case "os_entry_saved":
+            return { label: "⏱ Apontamento O.S.", cls: "cat-task" };
+          case "os_entry_deleted":
+            return { label: "Apontamento Excluído", cls: "is-uncheck" };
+          case "os_generated":
+            return { label: "📄 O.S. Gerada", cls: "cat-phase" };
+          case "os_doc_deleted":
+            return { label: "O.S. Excluída", cls: "is-uncheck" };
           case "video_watched":
             return { label: "✓ Vídeo Assistido", cls: "cat-video" };
           case "video_unwatched":
