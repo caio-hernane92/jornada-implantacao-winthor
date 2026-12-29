@@ -663,6 +663,7 @@
     const totalMins = Number(doc.total_minutos || 0);
     const aprovador = `${doc.aprovador_nome || ""}${doc.aprovador_funcao ? " — " + doc.aprovador_funcao : ""}`;
     const dataGen = fmtDateBR(doc.data_geracao || toIso(new Date()));
+    const logoUrl = new URL("assets/logo-totvs-oeste-dark.png?v=1", window.location.href).href;
 
     const gridRows = rows.length === 0
       ? `<tr><td colspan="6" style="text-align:center;color:#6B7280;padding:16px;">Nenhum apontamento neste período.</td></tr>`
@@ -723,12 +724,9 @@
   <div class="sheet">
     <div class="top">
       <div class="title">ORDEM DE <span>SERVIÇO</span></div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:9.5pt;font-weight:700;color:#111827;">${esc(doc.os_number ? doc.os_number + " · 1" : "1")}</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" fill="#0F172A"/>
-          <ellipse cx="12" cy="12" rx="6.5" ry="3.2" fill="#FFFFFF"/>
-        </svg>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:9.5pt;font-weight:700;color:#111827;white-space:nowrap;">${esc(doc.os_number ? doc.os_number + " · 1" : "1")}</span>
+        <img src="${esc(logoUrl)}" alt="TOTVS Oeste" style="height:28px;width:auto;display:block;" />
       </div>
     </div>
 
