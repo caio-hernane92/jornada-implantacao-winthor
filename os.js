@@ -331,7 +331,11 @@
       return;
     }
     container.innerHTML = state.docs.map((doc) => {
-      const tipoLabel = doc.periodo_tipo === "diario" ? "Diário" : (doc.periodo_tipo === "semanal" ? "Semanal" : "Mensal");
+      const tipoLabel = doc.periodo_tipo === "diario"
+        ? "Diário"
+        : (doc.periodo_tipo === "semanal"
+            ? "Semanal"
+            : (doc.periodo_tipo === "intervalo" ? "Intervalo" : "Mensal"));
       return `
         <div class="os-history-item">
           <div class="os-history-info">
@@ -561,6 +565,17 @@
       const wk = getWeekRange(dayVal);
       return { tipo, start: wk.start, end: wk.end, label: `Semana ${fmtDateBR(wk.start)} a ${fmtDateBR(wk.end)}` };
     }
+    if (tipo === "intervalo") {
+      const start = document.getElementById("osPeriodStart").value || state.selectedDate;
+      const end = document.getElementById("osPeriodEnd").value || start;
+      return {
+        tipo,
+        start,
+        end,
+        label: `Período ${fmtDateBR(start)} a ${fmtDateBR(end)}`,
+        invalid: start > end
+      };
+    }
     const dayVal = document.getElementById("osPeriodDay").value || state.selectedDate;
     return { tipo: "diario", start: dayVal, end: dayVal, label: `Dia ${fmtDateBR(dayVal)}` };
   }
@@ -569,6 +584,7 @@
     document.getElementById("osPeriodPickerMensal").classList.toggle("hidden", state.periodTipo !== "mensal");
     document.getElementById("osPeriodPickerSemanal").classList.toggle("hidden", state.periodTipo !== "semanal");
     document.getElementById("osPeriodPickerDiario").classList.toggle("hidden", state.periodTipo !== "diario");
+    document.getElementById("osPeriodPickerIntervalo").classList.toggle("hidden", state.periodTipo !== "intervalo");
   }
 
   async function fetchEntriesForRange(start, end) {
@@ -592,6 +608,10 @@
   async function updatePeriodSummary() {
     const range = getModalPeriodRange();
     const box = document.getElementById("osPeriodSummaryBox");
+    if (range.invalid) {
+      box.innerHTML = `<strong style="color:#DC2626;">Intervalo inválido</strong><br/><span>A data inicial deve ser menor ou igual à data final.</span>`;
+      return;
+    }
     box.innerHTML = `<strong>${esc(range.label)}</strong><br/><span>Consultando apontamentos...</span>`;
     try {
       const items = await fetchEntriesForRange(range.start, range.end);
@@ -612,9 +632,12 @@
     }
     document.getElementById("osModalToday").textContent = todayBR();
     document.getElementById("osGenError").classList.add("hidden");
+    const mo = getMonthRange(state.year, state.month);
     document.getElementById("osPeriodMonth").value = `${state.year}-${pad(state.month + 1)}`;
     document.getElementById("osPeriodWeekDate").value = state.selectedDate;
     document.getElementById("osPeriodDay").value = state.selectedDate;
+    document.getElementById("osPeriodStart").value = mo.start;
+    document.getElementById("osPeriodEnd").value = state.selectedDate;
     syncPeriodPickersVisibility();
 
     const defaultApprover = state.clientData.coord_cliente || "";
@@ -904,7 +927,7 @@
       });
     });
 
-    ["osPeriodMonth", "osPeriodWeekDate", "osPeriodDay"].forEach((id) => {
+    ["osPeriodMonth", "osPeriodWeekDate", "osPeriodDay", "osPeriodStart", "osPeriodEnd"].forEach((id) => {
       document.getElementById(id).addEventListener("change", updatePeriodSummary);
     });
 
@@ -923,6 +946,11 @@
       }
 
       const range = getModalPeriodRange();
+      if (range.invalid) {
+        errEl.textContent = "A data inicial deve ser menor ou igual à data final.";
+        errEl.classList.remove("hidden");
+        return;
+      }
       btn.disabled = true;
       btn.textContent = "Gerando...";
 

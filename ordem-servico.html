@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- NAVBAR -->
@@ -236,6 +236,7 @@
           <button type="button" class="os-period-btn active" data-period="mensal">Mensal</button>
           <button type="button" class="os-period-btn" data-period="semanal">Semanal</button>
           <button type="button" class="os-period-btn" data-period="diario">Diário</button>
+          <button type="button" class="os-period-btn" data-period="intervalo">Intervalo</button>
         </div>
 
         <div id="osPeriodPickerMensal" class="os-period-picker">
@@ -249,6 +250,18 @@
         <div id="osPeriodPickerDiario" class="os-period-picker hidden">
           <label class="form-label" for="osPeriodDay">Selecione o dia *</label>
           <input id="osPeriodDay" type="date" class="form-input form-input-sm" />
+        </div>
+        <div id="osPeriodPickerIntervalo" class="os-period-picker hidden">
+          <div class="os-range-grid">
+            <div>
+              <label class="form-label" for="osPeriodStart">Data inicial *</label>
+              <input id="osPeriodStart" type="date" class="form-input form-input-sm" />
+            </div>
+            <div>
+              <label class="form-label" for="osPeriodEnd">Data final *</label>
+              <input id="osPeriodEnd" type="date" class="form-input form-input-sm" />
+            </div>
+          </div>
         </div>
 
         <div id="osPeriodSummaryBox" class="os-period-summary"></div>
@@ -306,6 +319,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="auth.js?v=2"></script>
-  <script src="os.js?v=2"></script>
+  <script src="os.js?v=3"></script>
 </body>
 </html>

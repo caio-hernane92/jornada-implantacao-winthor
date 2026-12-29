@@ -38,7 +38,7 @@ create table if not exists public.jw_os_docs (
   generated_by_id uuid references public.jw_accounts(id) on delete set null,
   generated_by_name text not null default '',
   os_number text not null default '',
-  periodo_tipo text not null check (periodo_tipo in ('mensal', 'semanal', 'diario')),
+  periodo_tipo text not null check (periodo_tipo in ('mensal', 'semanal', 'diario', 'intervalo')),
   periodo_inicio date not null,
   periodo_fim date not null,
   periodo_label text not null default '',
@@ -397,8 +397,8 @@ begin
   select * into v_ctx from public._jw_os_check_access(p_token, p_client_id);
   select * into v_cl from public.jw_clients where id = v_ctx.target_client_id;
 
-  if p_periodo_tipo not in ('mensal', 'semanal', 'diario') then
-    raise exception 'Período inválido. Escolha mensal, semanal ou diário.';
+  if p_periodo_tipo not in ('mensal', 'semanal', 'diario', 'intervalo') then
+    raise exception 'Período inválido. Escolha mensal, semanal, diário ou intervalo.';
   end if;
   if trim(coalesce(p_aprovador_nome, '')) = '' then
     raise exception 'Informe o nome da pessoa que vai aprovar a O.S.';

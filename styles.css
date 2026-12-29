@@ -4864,7 +4864,7 @@ body {
 
 .os-period-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   margin-top: 6px;
 }
@@ -4890,6 +4890,12 @@ body {
 
 .os-period-picker {
   margin-top: 10px;
+}
+
+.os-range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .os-period-summary {
