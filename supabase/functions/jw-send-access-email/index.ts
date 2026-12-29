@@ -80,6 +80,9 @@ function buildEmail(p: Payload, password: string, kind: "welcome" | "password_re
     { num: "04", title: "Visita de Inspeção e Termo de Virada", desc: "Preenchimento obrigatório para o Go-Live", url: `${SITE_URL}/tutorial.html#video-04` },
     { num: "05", title: "Arquivos, Apostilas e Cronogramas", desc: "Essencial I, II, WMS e manuais TDN", url: `${SITE_URL}/tutorial.html#video-05` },
     { num: "06", title: "Contatos e Links Úteis", desc: "TOTVS Oeste, suporte e portais oficiais", url: `${SITE_URL}/tutorial.html#video-06` },
+    ...(isConsultant
+      ? [{ num: "07", title: "Apontamento de Horas — Consultor (O.S.)", desc: "Calendário, replicação semanal, geração e PDF oficial da O.S.", url: "https://youtu.be/8aE-e5rSzKU" }]
+      : []),
   ];
 
   const tutorialsHtml = `
