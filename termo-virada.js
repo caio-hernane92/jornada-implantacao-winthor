@@ -1403,6 +1403,79 @@
       padding-top: 4px;
       margin-top: 2px;
       color: #000000;
+      flex-shrink: 0;
+    }
+
+    /* COMPACT RHYTHM FOR PAGE 4 (11 ITEMS + EXTRA HEADER ROW + 4 OBSERVATIONS) */
+    .xl-sheet-p4 {
+      padding: 7mm 8mm 7mm 12mm !important;
+    }
+    .xl-sheet-p4 .xl-section-bar {
+      margin-bottom: 4px !important;
+      padding: 3px 8px;
+      font-size: 11pt;
+    }
+    .xl-sheet-p4 .xl-header-tbl {
+      margin-bottom: 4px;
+      font-size: 8.3pt;
+    }
+    .xl-sheet-p4 .xl-header-tbl td {
+      padding: 1.5px 6px;
+      height: 15px;
+    }
+    .xl-sheet-p4 .xl-decl-text {
+      font-size: 8pt;
+      margin: 2px 0 3px;
+      line-height: 1.18;
+    }
+    .xl-sheet-p4 .xl-check-tbl {
+      font-size: 6.95pt;
+      line-height: 1.14;
+    }
+    .xl-sheet-p4 .xl-check-tbl th {
+      padding: 2px 5px;
+      font-size: 8pt;
+    }
+    .xl-sheet-p4 .xl-check-tbl td {
+      padding: 1.6px 5px;
+    }
+    .xl-sheet-p4 .xl-check-tbl td.col-deacordo {
+      font-size: 6.8pt;
+      line-height: 1.22;
+    }
+    .xl-sheet-p4 .xl-obs-notes {
+      padding: 3px 8px 4px 36px;
+      font-size: 6.75pt;
+      line-height: 1.18;
+    }
+    .xl-sheet-p4 .xl-obs-notes p {
+      margin: 0 0 2px;
+    }
+    .xl-sheet-p4 .xl-sig-box {
+      padding: 4px 18px 8px;
+    }
+    .xl-sheet-p4 .xl-stamp-wrap {
+      margin: 2px 0;
+    }
+    .xl-sheet-p4 .xl-stamp-wrap img {
+      height: 62px;
+    }
+    .xl-sheet-p4 .xl-sig-grid {
+      row-gap: 10px;
+      margin-top: 2px;
+    }
+    .xl-sheet-p4 .xl-sig-cursive {
+      font-size: 15.5pt;
+      min-height: 22px;
+      line-height: 1.06;
+    }
+    .xl-sheet-p4 .xl-sig-date-val {
+      font-size: 10pt;
+      min-height: 22px;
+    }
+    .xl-sheet-p4 .xl-sig-line {
+      padding-top: 2px;
+      font-size: 7.2pt;
     }
 
     /* PAGE 5: ELECTRONIC SIGNATURE AUDIT LOGS TABLE */
@@ -1577,7 +1650,7 @@
   </section>
 
   <!-- ================= PÁGINA 4: TERMO DE RESPONSABILIDADE FISCAL/TRIBUTÁRIA ================= -->
-  <section class="xl-sheet">
+  <section class="xl-sheet xl-sheet-p4">
     <div class="xl-section-bar" style="margin-bottom:6px;">Termo de Responsabilidade Fiscal/Tributária</div>
     ${headerRowsHtml(true)}
     <div class="xl-decl-text">Por meio deste termo de aceite, o contratante supra identificado, aqui devidamente representado por profissional contabilista de sua livre escolha e confiança, declara que:</div>
