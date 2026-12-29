@@ -973,11 +973,14 @@
     const gpIssuer = window.JWAuth.getAccount();
     const gpIssuerName = gpIssuer ? (gpIssuer.contact_name || gpIssuer.username) : "GP TOTVS";
 
+    const pdfClientName = String(razaoSocial || nomeFantasia || "CLIENTE").trim().toUpperCase();
+    const pdfFileTitle = `TERMO DE LIBERAÇÃO DE VIRADA - ${pdfClientName}`;
+
     const docHtml = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Termo de Liberação da Virada - ${esc(razaoSocial)}</title>
+  <title>${esc(pdfFileTitle)}</title>
   <base href="${esc(baseHref)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1704,12 +1707,21 @@
 
     overlay.querySelector("#btnCloseTermoOverlay").addEventListener("click", closeOverlay);
     overlay.querySelector("#btnPrintTermoIframe").addEventListener("click", () => {
+      const prevTitle = document.title;
+      document.title = pdfFileTitle;
+      const restoreTitle = () => {
+        document.title = prevTitle;
+        window.removeEventListener("afterprint", restoreTitle);
+      };
+      window.addEventListener("afterprint", restoreTitle);
       try {
+        iframe.contentWindow.addEventListener("afterprint", restoreTitle, { once: true });
         iframe.contentWindow.focus();
         iframe.contentWindow.print();
       } catch {
         window.print();
       }
+      setTimeout(restoreTitle, 3000);
     });
   }
 
