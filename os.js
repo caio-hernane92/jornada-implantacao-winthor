@@ -546,12 +546,63 @@
   // =========================================================
   // MODAL DE GERAÇÃO + DOCUMENTO A4 (MODELO TOTVS MIT)
   // =========================================================
-  function updatePeriodSummary() {
-    const p = getPeriodEntries(state.periodTipo);
-    document.getElementById("osPeriodSummaryBox").innerHTML = `
-      <strong>${esc(p.label)}</strong><br/>
-      <span>${p.items.length} ${p.items.length === 1 ? "dia apontado" : "dias apontados"} · Total: <strong>${fmtMin(p.totalMinutes)}</strong></span>
-    `;
+  function getModalPeriodRange() {
+    const tipo = state.periodTipo;
+    if (tipo === "mensal") {
+      const val = (document.getElementById("osPeriodMonth").value || "").trim();
+      const [yStr, mStr] = val.split("-");
+      const y = Number(yStr) || state.year;
+      const m = Number(mStr) ? Number(mStr) - 1 : state.month;
+      const mo = getMonthRange(y, m);
+      return { tipo, start: mo.start, end: mo.end, label: `${MONTHS_PT[m]} / ${y}` };
+    }
+    if (tipo === "semanal") {
+      const dayVal = document.getElementById("osPeriodWeekDate").value || state.selectedDate;
+      const wk = getWeekRange(dayVal);
+      return { tipo, start: wk.start, end: wk.end, label: `Semana ${fmtDateBR(wk.start)} a ${fmtDateBR(wk.end)}` };
+    }
+    const dayVal = document.getElementById("osPeriodDay").value || state.selectedDate;
+    return { tipo: "diario", start: dayVal, end: dayVal, label: `Dia ${fmtDateBR(dayVal)}` };
+  }
+
+  function syncPeriodPickersVisibility() {
+    document.getElementById("osPeriodPickerMensal").classList.toggle("hidden", state.periodTipo !== "mensal");
+    document.getElementById("osPeriodPickerSemanal").classList.toggle("hidden", state.periodTipo !== "semanal");
+    document.getElementById("osPeriodPickerDiario").classList.toggle("hidden", state.periodTipo !== "diario");
+  }
+
+  async function fetchEntriesForRange(start, end) {
+    if (!state.clientId || state.dbMissing) {
+      const items = [];
+      for (const [dt, entry] of state.entriesByDate.entries()) {
+        if (dt >= start && dt <= end) items.push(entry);
+      }
+      items.sort((a, b) => a.entry_date.localeCompare(b.entry_date));
+      return items;
+    }
+    const res = await window.JWAuth.rpc("jw_os_list_entries", {
+      p_token: window.JWAuth.getToken(),
+      p_client_id: state.clientId,
+      p_start_date: start,
+      p_end_date: end
+    });
+    return Array.isArray(res) ? res : [];
+  }
+
+  async function updatePeriodSummary() {
+    const range = getModalPeriodRange();
+    const box = document.getElementById("osPeriodSummaryBox");
+    box.innerHTML = `<strong>${esc(range.label)}</strong><br/><span>Consultando apontamentos...</span>`;
+    try {
+      const items = await fetchEntriesForRange(range.start, range.end);
+      const totalMinutes = items.reduce((acc, r) => acc + Math.max(0, Number(r.minutos_trabalhados || 0)), 0);
+      box.innerHTML = `
+        <strong>${esc(range.label)}</strong><br/>
+        <span>${items.length} ${items.length === 1 ? "dia apontado" : "dias apontados"} · Total: <strong>${fmtMin(totalMinutes)}</strong></span>
+      `;
+    } catch {
+      box.innerHTML = `<strong>${esc(range.label)}</strong><br/><span>Não foi possível consultar os apontamentos deste período.</span>`;
+    }
   }
 
   function openGenerateModal() {
@@ -561,13 +612,19 @@
     }
     document.getElementById("osModalToday").textContent = todayBR();
     document.getElementById("osGenError").classList.add("hidden");
+    document.getElementById("osPeriodMonth").value = `${state.year}-${pad(state.month + 1)}`;
+    document.getElementById("osPeriodWeekDate").value = state.selectedDate;
+    document.getElementById("osPeriodDay").value = state.selectedDate;
+    syncPeriodPickersVisibility();
+
     const defaultApprover = state.clientData.coord_cliente || "";
     const inpName = document.getElementById("osInpApproverName");
     const inpRole = document.getElementById("osInpApproverRole");
-    if (!inpName.value) inpName.value = defaultApprover;
-    if (!inpRole.value) inpRole.value = "Gerente de Projetos";
-    updatePeriodSummary();
+    inpName.value = defaultApprover;
+    inpRole.value = "Gerente de Projetos";
+
     document.getElementById("osGenerateModal").classList.remove("hidden");
+    updatePeriodSummary();
     setTimeout(() => inpName.focus(), 40);
   }
 
@@ -598,14 +655,15 @@
 <title>${esc(doc.os_number || "Ordem de Serviço")} — ${esc(h.nome_cliente || "")}</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px; background: #E2E8F0; font-family: Arial, Helvetica, sans-serif; color: #1F2937; }
+  body { margin: 0; padding: 20px; background: #1E293B; font-family: Arial, Helvetica, sans-serif; color: #1F2937; }
   .sheet {
-    width: 210mm;
+    width: 100%;
+    max-width: 210mm;
     min-height: 297mm;
     margin: 0 auto;
-    padding: 16mm 15mm 14mm;
+    padding: 15mm 14mm 13mm;
     background: #FFFFFF;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
   }
@@ -825,6 +883,7 @@
     });
 
     document.getElementById("btnOsOpenGenerate").addEventListener("click", openGenerateModal);
+    document.getElementById("btnOsOpenGenerateTop").addEventListener("click", openGenerateModal);
     document.getElementById("btnOsOpenGenerate2").addEventListener("click", openGenerateModal);
     document.getElementById("btnOsScrollHistory").addEventListener("click", () => {
       document.getElementById("osHistorySection").scrollIntoView({ behavior: "smooth" });
@@ -840,8 +899,13 @@
       btn.addEventListener("click", () => {
         state.periodTipo = btn.dataset.period;
         document.querySelectorAll(".os-period-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        syncPeriodPickersVisibility();
         updatePeriodSummary();
       });
+    });
+
+    ["osPeriodMonth", "osPeriodWeekDate", "osPeriodDay"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updatePeriodSummary);
     });
 
     document.getElementById("osGenerateForm").addEventListener("submit", async (e) => {
@@ -858,12 +922,38 @@
         return;
       }
 
-      const period = getPeriodEntries(state.periodTipo);
-      if (period.items.length === 0) {
-        errEl.textContent = `Não há apontamentos no período selecionado (${period.label}).`;
+      const range = getModalPeriodRange();
+      btn.disabled = true;
+      btn.textContent = "Gerando...";
+
+      let items = [];
+      try {
+        items = await fetchEntriesForRange(range.start, range.end);
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao consultar apontamentos do período.";
         errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Gerar O.S. e Visualizar →";
         return;
       }
+
+      if (items.length === 0) {
+        errEl.textContent = `Não há apontamentos no período selecionado (${range.label}).`;
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Gerar O.S. e Visualizar →";
+        return;
+      }
+
+      const totalMinutes = items.reduce((acc, r) => acc + Math.max(0, Number(r.minutos_trabalhados || 0)), 0);
+      const period = {
+        tipo: range.tipo,
+        start: range.start,
+        end: range.end,
+        label: range.label,
+        items,
+        totalMinutes
+      };
 
       const cl = state.clientData.client;
       const headerSnapshot = {

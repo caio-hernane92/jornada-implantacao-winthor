@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <!-- NAVBAR -->
@@ -102,6 +102,7 @@
               <span class="os-kpi-label">O.S. geradas</span>
               <strong id="osKpiDocs" class="os-kpi-val val-cyan">0</strong>
             </div>
+            <button type="button" id="btnOsOpenGenerateTop" class="btn-primary-sm" style="align-self:center;white-space:nowrap;">📄 Gerar O.S.</button>
           </div>
         </div>
       </div>
@@ -221,7 +222,7 @@
 
   <!-- MODAL: GERAR O.S. (PERÍODO + APROVADOR) -->
   <div id="osGenerateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="osGenTitle">
-    <div class="modal-card modal-edit" style="max-width: 520px;">
+    <div class="modal-card modal-edit" style="max-width: 520px; max-height: 92vh; overflow-y: auto;">
       <div class="modal-header">
         <div>
           <span class="modal-routine-badge">Emissão Oficial · TOTVS MIT</span>
@@ -230,12 +231,26 @@
         <button type="button" class="modal-close" id="btnOsCloseGenModal" aria-label="Fechar">&times;</button>
       </div>
       <form id="osGenerateForm" class="edit-form">
-        <label class="form-label">Período da O.S. *</label>
+        <label class="form-label">Tipo de Período da O.S. *</label>
         <div class="os-period-tabs" role="radiogroup" aria-label="Período da Ordem de Serviço">
           <button type="button" class="os-period-btn active" data-period="mensal">Mensal</button>
           <button type="button" class="os-period-btn" data-period="semanal">Semanal</button>
           <button type="button" class="os-period-btn" data-period="diario">Diário</button>
         </div>
+
+        <div id="osPeriodPickerMensal" class="os-period-picker">
+          <label class="form-label" for="osPeriodMonth">Selecione o mês *</label>
+          <input id="osPeriodMonth" type="month" class="form-input form-input-sm" />
+        </div>
+        <div id="osPeriodPickerSemanal" class="os-period-picker hidden">
+          <label class="form-label" for="osPeriodWeekDate">Selecione um dia da semana desejada *</label>
+          <input id="osPeriodWeekDate" type="date" class="form-input form-input-sm" />
+        </div>
+        <div id="osPeriodPickerDiario" class="os-period-picker hidden">
+          <label class="form-label" for="osPeriodDay">Selecione o dia *</label>
+          <input id="osPeriodDay" type="date" class="form-input form-input-sm" />
+        </div>
+
         <div id="osPeriodSummaryBox" class="os-period-summary"></div>
 
         <label class="form-label" for="osInpApproverName" style="margin-top:14px;">Nome da pessoa que vai aprovar *</label>
@@ -260,13 +275,13 @@
 
   <!-- OVERLAY DE PRÉ-VISUALIZAÇÃO / IMPRESSÃO A4 DA O.S. -->
   <div id="osPdfPreviewOverlay" class="termo-pdf-overlay hidden" role="dialog" aria-modal="true" aria-label="Visualização da Ordem de Serviço">
-    <div class="termo-pdf-toolbar">
-      <div class="termo-pdf-toolbar-title">
+    <div class="termo-pdf-topbar">
+      <div class="termo-pdf-topbar-title">
         <strong>Ordem de Serviço — Modelo Oficial TOTVS (A4)</strong>
-        <span id="osPdfSubtitle"></span>
+        <small id="osPdfSubtitle"></small>
       </div>
-      <div class="termo-pdf-toolbar-actions">
-        <button type="button" id="btnOsPrintPdf" class="btn-primary-sm">🖨 Imprimir / Salvar PDF</button>
+      <div class="termo-pdf-topbar-actions">
+        <button type="button" id="btnOsPrintPdf" class="termo-pdf-btn-print">🖨 Imprimir / Salvar PDF</button>
         <button type="button" id="btnOsClosePdf" class="btn-secondary-light">Fechar</button>
       </div>
     </div>
@@ -291,6 +306,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="auth.js?v=2"></script>
-  <script src="os.js?v=1"></script>
+  <script src="os.js?v=2"></script>
 </body>
 </html>
