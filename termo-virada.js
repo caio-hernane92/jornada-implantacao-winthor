@@ -985,7 +985,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 10mm 5mm 12mm 15mm;
+      margin: 0;
     }
 
     * {
@@ -1050,19 +1050,22 @@
       color: #FFFFFF;
     }
 
-    /* SHEET CONTAINER (SIMULATES EXACT A4 WITH EXACT EXCEL MARGINS) */
+    /* SHEET CONTAINER (SIMULATES EXACT A4 — MATCHES PRINT 1:1) */
     .xl-sheet {
       width: 210mm;
-      min-height: 297mm;
+      height: 296mm;
       margin: 18px auto;
-      padding: 10mm 5mm 12mm 15mm;
+      padding: 9mm 8mm 9mm 12mm;
       background: #FFFFFF;
       box-shadow: 0 6px 26px rgba(0, 0, 0, 0.16);
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       page-break-after: always;
       break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .xl-sheet:last-of-type {
       page-break-after: auto;
@@ -1070,18 +1073,30 @@
     }
 
     @media print {
-      body {
+      html, body {
+        width: 210mm;
+        margin: 0;
+        padding: 0;
         background: #FFFFFF;
       }
       .pdf-toolbar {
         display: none !important;
       }
       .xl-sheet {
-        width: 100%;
-        min-height: 274mm;
+        width: 210mm;
+        height: 296mm;
         margin: 0;
-        padding: 0;
+        padding: 9mm 8mm 9mm 12mm;
         box-shadow: none;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .xl-sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
       }
     }
 
@@ -1249,7 +1264,7 @@
     }
     .xl-check-tbl td {
       border: 1px solid #000000;
-      padding: 2.5px 5px;
+      padding: 2px 5px;
       vertical-align: middle;
     }
     .xl-check-tbl td.col-item {
@@ -1323,45 +1338,49 @@
     .xl-sig-box {
       border: 1px solid #000000;
       border-top: none;
-      flex: 1;
-      padding: 8px 18px 10px;
+      flex: 1 1 auto;
+      padding: 6px 18px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .xl-stamp-wrap {
       text-align: center;
-      margin: 4px 0 6px;
+      margin: 2px 0 4px;
     }
     .xl-stamp-wrap img {
-      height: 92px;
+      height: 78px;
       width: auto;
       display: inline-block;
     }
     .xl-sig-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      column-gap: 34px;
-      row-gap: 18px;
-      margin-top: 6px;
+      column-gap: 32px;
+      row-gap: 14px;
+      margin-top: 4px;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .xl-sig-cell {
       text-align: center;
     }
     .xl-sig-cursive {
       font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
-      font-size: 19pt;
+      font-size: 16.5pt;
       font-weight: 700;
       color: #0F172A;
-      min-height: 28px;
-      line-height: 1.1;
+      min-height: 24px;
+      line-height: 1.08;
       padding-bottom: 2px;
     }
     .xl-sig-date-val {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 700;
       color: #000000;
-      min-height: 28px;
+      min-height: 24px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
