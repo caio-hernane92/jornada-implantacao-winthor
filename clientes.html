@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -435,7 +435,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=14"></script>
-  <script src="auth.js?v=2"></script>
+  <script src="auth.js?v=3"></script>
   <script>
     (() => {
       let clients = [];
@@ -1338,6 +1338,10 @@
             return { label: "📄 O.S. Gerada", cls: "cat-phase" };
           case "os_doc_deleted":
             return { label: "O.S. Excluída", cls: "is-uncheck" };
+          case "os_notification_sent":
+            return { label: "✉ Aviso O.S. Enviado", cls: "cat-video" };
+          case "os_notification_failed":
+            return { label: "⚠ Falha Aviso O.S.", cls: "is-uncheck" };
           case "video_watched":
             return { label: "✓ Vídeo Assistido", cls: "cat-video" };
           case "video_unwatched":

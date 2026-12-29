@@ -1047,7 +1047,20 @@
         renderKpis();
         renderHistory();
         openOsPreviewOverlay(savedDoc || draftDoc);
-        showToast(`O.S. ${(savedDoc && savedDoc.os_number) || ""} gerada e salva no histórico!`);
+
+        let notifyMsg = "";
+        if (savedDoc && savedDoc.id && window.JWAuth && typeof window.JWAuth.sendOsNotification === "function") {
+          const notifRes = await window.JWAuth.sendOsNotification({ docId: savedDoc.id });
+          if (notifRes && notifRes.ok) {
+            const count = Array.isArray(notifRes.recipients) ? notifRes.recipients.length : 0;
+            notifyMsg = count > 0
+              ? ` Aviso enviado por e-mail (${count} destinatário${count === 1 ? "" : "s"}).`
+              : " Aviso enviado por e-mail.";
+          } else if (notifRes && notifRes.error) {
+            notifyMsg = ` (Aviso não enviado: ${notifRes.error})`;
+          }
+        }
+        showToast(`O.S. ${(savedDoc && savedDoc.os_number) || ""} gerada e salva no histórico!${notifyMsg}`);
       } catch (err) {
         errEl.textContent = err.message || "Erro ao gerar Ordem de Serviço.";
         errEl.classList.remove("hidden");

@@ -179,9 +179,62 @@
   }
 
   // =========================================================
+  // MOBILE DROPDOWN MENU (<= 960px)
+  // =========================================================
+  function ensureMobileMenuToggle() {
+    const inner = document.querySelector(".navbar-inner");
+    const nav = document.querySelector(".nav-links");
+    if (!inner || !nav) return;
+
+    let toggleBtn = document.getElementById("jwMobileMenuBtn");
+    if (!toggleBtn) {
+      toggleBtn = document.createElement("button");
+      toggleBtn.id = "jwMobileMenuBtn";
+      toggleBtn.type = "button";
+      toggleBtn.className = "jw-mobile-menu-btn";
+      toggleBtn.setAttribute("aria-label", "Abrir menu de navegação");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.innerHTML = `
+        <svg class="jw-icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="jw-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        <span>Menu</span>
+      `;
+      inner.insertBefore(toggleBtn, nav);
+
+      const closeMenu = () => {
+        nav.classList.remove("is-mobile-open");
+        toggleBtn.classList.remove("is-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      };
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = nav.classList.toggle("is-mobile-open");
+        toggleBtn.classList.toggle("is-open", isOpen);
+        toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!nav.contains(e.target) && !toggleBtn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      nav.addEventListener("click", (e) => {
+        if (e.target.closest("a.nav-link")) closeMenu();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 960) closeMenu();
+      });
+    }
+  }
+
+  // =========================================================
   // NAVBAR PROTECTION & ROLE-BASED MENU VISIBILITY
   // =========================================================
   function syncNavbar() {
+    ensureMobileMenuToggle();
     const loggedIn = Boolean(currentToken && currentAccount);
     const isGp = Boolean(loggedIn && currentAccount.role === "gp");
 
@@ -412,9 +465,37 @@
     }
   }
 
+  async function sendOsNotification({ docId }) {
+    if (!currentToken || !docId) {
+      return { ok: false, skipped: true, error: "Dados insuficientes para notificação." };
+    }
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/jw-send-os-notification`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({
+          token: currentToken,
+          doc_id: docId
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { ok: false, error: data.error || `Falha ao enviar notificação (HTTP ${res.status}).` };
+      }
+      return data;
+    } catch (err) {
+      return { ok: false, error: (err && err.message) || "Erro de conexão ao notificar O.S." };
+    }
+  }
+
   window.JWAuth = {
     rpc,
     sendAccessEmail,
+    sendOsNotification,
     cookies: { set: setCookie, get: getCookie, remove: deleteCookie, hasConsent: hasCookieConsent },
     isLoggedIn: () => Boolean(currentToken && currentAccount),
     getToken: () => currentToken,
