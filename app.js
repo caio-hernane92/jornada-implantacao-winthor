@@ -1319,7 +1319,9 @@
           p_gerente_projeto_cliente: modal.querySelector("#qeGpCliente").value.trim(),
           p_consultor_implantacao: modal.querySelector("#qeConsultor").value.trim(),
           p_init_user_profile: "client",
-          p_codigo_cliente: modal.querySelector("#qeCodigoCliente").value.trim()
+          p_codigo_cliente: modal.querySelector("#qeCodigoCliente").value.trim(),
+          p_gp_account_id: client.gp_account_id || null,
+          p_consultor_account_id: client.consultor_account_id || null
         });
         close();
         await loadClientJourney();

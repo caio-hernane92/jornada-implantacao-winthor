@@ -63,6 +63,9 @@
         <button type="button" id="btnHeroNewGpUser" class="btn-outline" style="background:transparent;cursor:pointer;font-family:inherit;">
           + Novo Usuário GP
         </button>
+        <button type="button" id="btnHeroNewConsultant" class="btn-outline" style="background:transparent;cursor:pointer;font-family:inherit;">
+          + Novo Consultor
+        </button>
         <a href="#gpAuditLogsPanel" class="btn-outline" style="text-decoration:none;">
           Ver Logs de Auditoria
         </a>
@@ -145,6 +148,22 @@
         </div>
         <div id="gpUsersTableContainer" class="gp-users-table-wrap">
           <div class="empty-state">Carregando usuários GP...</div>
+        </div>
+      </div>
+
+      <!-- CONSULTANTS MANAGEMENT PANEL -->
+      <div id="consultantTeamPanel" class="gp-logs-panel">
+        <div class="gp-logs-top">
+          <div>
+            <h2>Consultores de Implantação</h2>
+            <p>Cadastre consultores e vincule-os aos projetos. O consultor recebe acesso ao portal com o vídeo tutorial de apontamento de horas (O.S.).</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="btnAddConsultantUser" class="btn-primary-sm">+ Cadastrar Consultor</button>
+          </div>
+        </div>
+        <div id="consultantUsersTableContainer" class="gp-users-table-wrap">
+          <div class="empty-state">Carregando consultores...</div>
         </div>
       </div>
 
@@ -248,7 +267,19 @@
             <input id="ceGpCliente" type="text" class="form-input form-input-sm" placeholder="Nome do GP do cliente (assinatura do Termo)" />
           </div>
           <div>
-            <label class="form-label" for="ceConsultor">Consultor de Implantação</label>
+            <label class="form-label" for="ceGpAccountId">GP Responsável (TOTVS)</label>
+            <select id="ceGpAccountId" class="form-input form-input-sm">
+              <option value="">— Não vinculado —</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="ceConsultorAccountId">Consultor Vinculado (Cadastro)</label>
+            <select id="ceConsultorAccountId" class="form-input form-input-sm">
+              <option value="">— Não vinculado —</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="ceConsultor">Consultor de Implantação (Nome no Termo)</label>
             <input id="ceConsultor" type="text" class="form-input form-input-sm" placeholder="Nome do consultor (assinatura do Termo)" />
           </div>
           <div>
@@ -433,6 +464,63 @@
     </div>
   </div>
 
+  <!-- MODAL 5: CREATE / EDIT CONSULTANT USER -->
+  <div id="consultantUserEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consultantUserEditorTitle">
+    <div class="modal-card modal-edit" style="max-width: 560px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-routine-badge">Consultor de Implantação</span>
+          <h3 id="consultantUserEditorTitle" class="modal-title">Cadastrar Consultor</h3>
+        </div>
+        <button id="btnCloseConsultantEditor" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="consultantUserEditorForm" class="edit-form">
+        <input type="hidden" id="cseUserId" value="" />
+        <div class="gp-form-grid">
+          <div>
+            <label class="form-label" for="cseContactName">Nome Completo *</label>
+            <input id="cseContactName" type="text" class="form-input form-input-sm" placeholder="Ex: Leandro Garrido" required />
+          </div>
+          <div>
+            <label class="form-label" for="cseEmail">E-mail *</label>
+            <input id="cseEmail" type="email" class="form-input form-input-sm" placeholder="Ex: consultor@totvs.com.br" required />
+          </div>
+          <div>
+            <label class="form-label" for="csePhone">WhatsApp / Telefone</label>
+            <input id="csePhone" type="text" class="form-input form-input-sm" placeholder="Ex: (62) 99999-0000" />
+          </div>
+          <div>
+            <label class="form-label" for="cseUsername">Login de Acesso *</label>
+            <input id="cseUsername" type="text" class="form-input form-input-sm" placeholder="Ex: leandro.garrido" required />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="form-label" for="cseClientId">Projeto Principal (opcional — acesso inicial)</label>
+            <select id="cseClientId" class="form-input form-input-sm">
+              <option value="">— Nenhum projeto fixo (apenas cadastro para vínculo) —</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="form-label" for="csePassword">Senha <span id="csePassHint" style="font-weight:400;color:#64748B;">(mín. 4 caracteres, obrigatória)</span></label>
+            <input id="csePassword" type="text" class="form-input form-input-sm" placeholder="Ex: Consultor@2027" />
+          </div>
+        </div>
+        <div class="gp-form-checks" style="margin-top:12px;">
+          <label class="gp-check-label">
+            <input id="cseActive" type="checkbox" checked />
+            <span>Conta de Consultor <strong>Ativa</strong></span>
+          </label>
+        </div>
+        <p id="cseFormError" class="auth-error hidden"></p>
+        <p style="margin:10px 0 0;font-size:12px;color:#0369A1;">Ao cadastrar ou definir nova senha, os dados de acesso serão enviados automaticamente por e-mail incluindo o vídeo tutorial de apontamento de horas (O.S.).</p>
+
+        <div class="edit-form-actions" style="margin-top:18px;">
+          <button type="button" id="btnCancelConsultantEditor" class="btn-secondary-light">Cancelar</button>
+          <button type="submit" id="btnSubmitConsultantEditor" class="btn-primary-sm">Salvar Consultor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
@@ -442,6 +530,7 @@
     (() => {
       let clients = [];
       let gpUsers = [];
+      let consultantUsers = [];
       let statusFilter = "ALL";
       let auditLogs = [];
       let logCategoryFilter = "ALL";
@@ -496,6 +585,7 @@
         if (isGp) {
           loadClients();
           loadGpUsers();
+          loadConsultantUsers();
           loadAuditLogs();
         }
       }
@@ -575,7 +665,8 @@
                     ${c.cnpj ? `<span>·</span><span><strong>CNPJ:</strong> ${escapeHtml(c.cnpj)}</span>` : ""}
                     <span>·</span>
                     <span><strong>Ponto Focal:</strong> ${escapeHtml(c.contact_name || "—")}</span>
-                    ${c.consultor_implantacao ? `<span>·</span><span><strong>Consultor:</strong> ${escapeHtml(c.consultor_implantacao)}</span>` : ""}
+                    ${c.gp_name ? `<span>·</span><span><strong>GP:</strong> ${escapeHtml(c.gp_name)}</span>` : ""}
+                    ${(c.consultor_account_name || c.consultor_implantacao) ? `<span>·</span><span><strong>Consultor:</strong> ${escapeHtml(c.consultor_account_name || c.consultor_implantacao)}</span>` : ""}
                     <span>·</span>
                     <span><strong>Início:</strong> ${startDateStr}</span>
                   </div>
@@ -771,9 +862,34 @@
       // CLIENT MODAL (CREATE / EDIT)
       // =========================================================
       const clientModal = document.getElementById("clientEditorModal");
+      function populateClientLinkSelects(selectedGpId = "", selectedConsultorId = "") {
+        const gpSel = document.getElementById("ceGpAccountId");
+        const coSel = document.getElementById("ceConsultorAccountId");
+        if (gpSel) {
+          gpSel.innerHTML = `<option value="">— Não vinculado —</option>` +
+            gpUsers.map((g) => `<option value="${g.id}">${escapeHtml(g.contact_name || g.username)}${g.active === false ? " (Inativo)" : ""}</option>`).join("");
+          gpSel.value = selectedGpId || "";
+        }
+        if (coSel) {
+          coSel.innerHTML = `<option value="">— Não vinculado —</option>` +
+            consultantUsers.map((co) => `<option value="${co.id}">${escapeHtml(co.contact_name || co.username)}${co.active === false ? " (Inativo)" : ""}</option>`).join("");
+          coSel.value = selectedConsultorId || "";
+        }
+      }
+
+      document.getElementById("ceConsultorAccountId").addEventListener("change", (e) => {
+        const selId = e.target.value;
+        if (!selId) return;
+        const co = consultantUsers.find((x) => x.id === selId);
+        if (co) {
+          document.getElementById("ceConsultor").value = co.contact_name || co.username || "";
+        }
+      });
+
       function openClientModal(client = null) {
         document.getElementById("ceFormError").classList.add("hidden");
         const initBox = document.getElementById("ceInitialUserSection");
+        const myAcc = window.JWAuth.getAccount();
         if (!client) {
           document.getElementById("clientEditorTitle").textContent = "Cadastrar Novo Cliente";
           document.getElementById("ceClientId").value = "";
@@ -788,6 +904,7 @@
           document.getElementById("ceProprietario").value = "";
           document.getElementById("ceGpCliente").value = "";
           document.getElementById("ceConsultor").value = "";
+          populateClientLinkSelects(myAcc ? myAcc.id : "", "");
           document.getElementById("ceStartDate").value = new Date().toISOString().slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = true;
           document.getElementById("ceActive").checked = true;
@@ -809,6 +926,7 @@
           document.getElementById("ceProprietario").value = client.proprietario || "";
           document.getElementById("ceGpCliente").value = client.gerente_projeto_cliente || "";
           document.getElementById("ceConsultor").value = client.consultor_implantacao || "";
+          populateClientLinkSelects(client.gp_account_id || "", client.consultor_account_id || "");
           document.getElementById("ceStartDate").value = (client.start_date || "").slice(0, 10);
           document.getElementById("ceIncludeTreino2").checked = Boolean(client.include_treino2);
           document.getElementById("ceActive").checked = client.active !== false;
@@ -859,7 +977,9 @@
             p_gerente_projeto_cliente: document.getElementById("ceGpCliente").value.trim(),
             p_consultor_implantacao: document.getElementById("ceConsultor").value.trim(),
             p_init_user_profile: document.getElementById("ceInitUserProfile").value || "client",
-            p_codigo_cliente: document.getElementById("ceCodigoCliente").value.trim()
+            p_codigo_cliente: document.getElementById("ceCodigoCliente").value.trim(),
+            p_gp_account_id: document.getElementById("ceGpAccountId").value || null,
+            p_consultor_account_id: document.getElementById("ceConsultorAccountId").value || null
           });
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
@@ -1049,6 +1169,8 @@
       document.getElementById("btnHeroNewClient").addEventListener("click", () => openClientModal(null));
       document.getElementById("btnHeroNewGpUser").addEventListener("click", () => openGpUserModal(null));
       document.getElementById("btnAddGpUser").addEventListener("click", () => openGpUserModal(null));
+      document.getElementById("btnHeroNewConsultant").addEventListener("click", () => openConsultantModal(null));
+      document.getElementById("btnAddConsultantUser").addEventListener("click", () => openConsultantModal(null));
       document.getElementById("btnToolbarNewClient").addEventListener("click", () => openClientModal(null));
       document.getElementById("btnHeroChangeGpPass").addEventListener("click", () => {
         const acc = window.JWAuth.getAccount();
@@ -1285,6 +1407,210 @@
         } finally {
           btn.disabled = false;
           btn.textContent = "Salvar Usuário GP";
+        }
+      });
+
+      // =========================================================
+      // CONSULTANTS MANAGEMENT (ROLE = 'client', PROFILE = 'consultant')
+      // =========================================================
+      const consultantModal = document.getElementById("consultantUserEditorModal");
+
+      async function loadConsultantUsers() {
+        const container = document.getElementById("consultantUsersTableContainer");
+        if (!container || !window.JWAuth.isGp()) return;
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_list_consultants", {
+            p_token: window.JWAuth.getToken()
+          });
+          consultantUsers = Array.isArray(res) ? res : [];
+          renderConsultantUsers();
+        } catch (err) {
+          container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar consultores.")}</div>`;
+        }
+      }
+
+      function renderConsultantUsers() {
+        const container = document.getElementById("consultantUsersTableContainer");
+        if (!container) return;
+
+        if (consultantUsers.length === 0) {
+          container.innerHTML = `<div class="gp-users-empty">Nenhum consultor cadastrado ainda. Clique em <strong>"+ Cadastrar Consultor"</strong> para criar o primeiro consultor e vinculá-lo aos projetos.</div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <table class="gp-users-table">
+            <thead>
+              <tr>
+                <th>Nome do Consultor</th>
+                <th>E-mail</th>
+                <th>WhatsApp</th>
+                <th>Login de Acesso</th>
+                <th>Projetos Vinculados</th>
+                <th>Status</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${consultantUsers.map((u) => `
+                <tr>
+                  <td><strong>${escapeHtml(u.contact_name || u.username)}</strong></td>
+                  <td>${u.email ? `<a href="mailto:${escapeHtml(u.email)}">${escapeHtml(u.email)}</a>` : "—"}</td>
+                  <td style="white-space:nowrap;">${escapeHtml(u.phone || "—")}</td>
+                  <td><code>${escapeHtml(u.username)}</code></td>
+                  <td>
+                    <span class="gp-scope-pill">${Number(u.linked_projects_count || 0)} projeto(s)</span>
+                    ${u.primary_client_name ? `<small style="display:block;color:#64748B;margin-top:2px;">Acesso: ${escapeHtml(u.primary_client_name)}</small>` : ""}
+                  </td>
+                  <td>
+                    <span class="gp-status-pill ${u.active !== false ? "st-active" : "st-inactive"}">
+                      ${u.active !== false ? "Ativo" : "Bloqueado"}
+                    </span>
+                  </td>
+                  <td class="gp-user-row-actions">
+                    <button type="button" class="btn-user-act" data-pass-cons="${u.id}" data-pass-label="${escapeHtml(u.contact_name || u.username)} (Consultor)">
+                      Alterar Senha
+                    </button>
+                    <button type="button" class="btn-user-act" data-edit-cons="${u.id}">
+                      Editar
+                    </button>
+                    <button type="button" class="btn-user-act act-danger" data-delete-cons="${u.id}" data-cons-name="${escapeHtml(u.username)}">
+                      Excluir
+                    </button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+
+        container.querySelectorAll("[data-pass-cons]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openPassModal(btn.dataset.passCons, `Consultor: ${btn.dataset.passLabel}`);
+          });
+        });
+
+        container.querySelectorAll("[data-edit-cons]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const u = consultantUsers.find((x) => x.id === btn.dataset.editCons);
+            if (u) openConsultantModal(u);
+          });
+        });
+
+        container.querySelectorAll("[data-delete-cons]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const uname = btn.dataset.consName;
+            if (!window.confirm(`Deseja realmente excluir o consultor "${uname}"? Os projetos vinculados a ele ficarão sem consultor vinculado.`)) return;
+            try {
+              await window.JWAuth.rpc("jw_gp_delete_consultant_user", {
+                p_token: window.JWAuth.getToken(),
+                p_user_id: btn.dataset.deleteCons
+              });
+              showToast(`Consultor "${uname}" excluído.`);
+              await loadConsultantUsers();
+              await loadClients();
+              await loadAuditLogs();
+            } catch (err) {
+              showToast(err.message || "Erro ao excluir consultor.");
+            }
+          });
+        });
+      }
+
+      function openConsultantModal(consUser = null) {
+        document.getElementById("cseFormError").classList.add("hidden");
+        const cliSel = document.getElementById("cseClientId");
+        cliSel.innerHTML = `<option value="">— Nenhum projeto fixo (apenas cadastro para vínculo) —</option>` +
+          clients.map((c) => `<option value="${c.id}">${escapeHtml(c.company_name)}</option>`).join("");
+
+        if (!consUser) {
+          document.getElementById("consultantUserEditorTitle").textContent = "Cadastrar Novo Consultor";
+          document.getElementById("cseUserId").value = "";
+          document.getElementById("cseContactName").value = "";
+          document.getElementById("cseEmail").value = "";
+          document.getElementById("csePhone").value = "";
+          document.getElementById("cseUsername").value = "";
+          document.getElementById("cseClientId").value = "";
+          document.getElementById("csePassword").value = "";
+          document.getElementById("csePassHint").textContent = "(mín. 4 caracteres, obrigatória)";
+          document.getElementById("cseActive").checked = true;
+        } else {
+          document.getElementById("consultantUserEditorTitle").textContent = `Editar Consultor — ${consUser.username}`;
+          document.getElementById("cseUserId").value = consUser.id;
+          document.getElementById("cseContactName").value = consUser.contact_name || "";
+          document.getElementById("cseEmail").value = consUser.email || "";
+          document.getElementById("csePhone").value = consUser.phone || "";
+          document.getElementById("cseUsername").value = consUser.username || "";
+          document.getElementById("cseClientId").value = consUser.client_id || "";
+          document.getElementById("csePassword").value = "";
+          document.getElementById("csePassHint").textContent = "(deixe em branco para manter a atual)";
+          document.getElementById("cseActive").checked = consUser.active !== false;
+        }
+        consultantModal.classList.remove("hidden");
+        setTimeout(() => document.getElementById("cseContactName").focus(), 50);
+      }
+
+      function closeConsultantModal() {
+        consultantModal.classList.add("hidden");
+      }
+
+      document.getElementById("btnCloseConsultantEditor").addEventListener("click", closeConsultantModal);
+      document.getElementById("btnCancelConsultantEditor").addEventListener("click", closeConsultantModal);
+      consultantModal.addEventListener("click", (e) => { if (e.target === consultantModal) closeConsultantModal(); });
+
+      document.getElementById("consultantUserEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("cseFormError");
+        const btn = document.getElementById("btnSubmitConsultantEditor");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+
+        try {
+          const uid = document.getElementById("cseUserId").value || null;
+          const rawPass = document.getElementById("csePassword").value;
+          const savedCons = await window.JWAuth.rpc("jw_gp_save_consultant_user", {
+            p_token: window.JWAuth.getToken(),
+            p_user_id: uid,
+            p_contact_name: document.getElementById("cseContactName").value.trim(),
+            p_email: document.getElementById("cseEmail").value.trim(),
+            p_username: document.getElementById("cseUsername").value.trim(),
+            p_password: rawPass,
+            p_phone: document.getElementById("csePhone").value.trim(),
+            p_client_id: document.getElementById("cseClientId").value || null,
+            p_active: document.getElementById("cseActive").checked
+          });
+          closeConsultantModal();
+          let toastMsg = uid ? "Consultor atualizado com sucesso!" : "Novo consultor cadastrado com sucesso!";
+          if (rawPass && rawPass.trim()) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedCons && savedCons.id) || uid,
+              password: rawPass,
+              kind: uid ? "password_reset" : "welcome"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail (com vídeo de O.S.) enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          } else if (uid) {
+            const mailRes = await window.JWAuth.sendAccessEmail({
+              targetUserId: (savedCons && savedCons.id) || uid,
+              password: "",
+              kind: "user_updated"
+            });
+            toastMsg += mailRes.ok
+              ? ` E-mail de atualização enviado para ${mailRes.recipient}.`
+              : ` (E-mail não enviado: ${mailRes.error})`;
+          }
+          showToast(toastMsg);
+          await loadConsultantUsers();
+          await loadClients();
+          await loadAuditLogs();
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao salvar consultor.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Salvar Consultor";
         }
       });
 
