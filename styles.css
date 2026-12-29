@@ -2697,6 +2697,34 @@ body {
   color: #64748B;
 }
 
+.btn-mark-all-videos {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #7C3AED;
+  background: #F3E8FF;
+  color: #6D28D9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, transform 0.16s, color 0.16s;
+}
+
+.btn-mark-all-videos:hover:not(:disabled) {
+  background: #7C3AED;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-mark-all-videos:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #CBD5E1;
+  background: #F1F5F9;
+  color: #64748B;
+}
+
 .btn-complete-phase {
   padding: 9px 18px;
   border-radius: 999px;

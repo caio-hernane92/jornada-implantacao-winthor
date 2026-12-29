@@ -2,6 +2,13 @@
   const STORAGE_KEY = "winthor_youtube_links_v2";
   // Modo Consultor protegido pela autenticação real de GP (window.JWAuth)
   const VIDEO_ENABLED_PHASES = new Set([4, 5, 6, 8, 13, 14, 15, 16]);
+  const BULK_VIDEO_PHASES = new Set([
+    "parametrizacao",
+    "parametrizacao-wms",
+    "treinamento-essencial-1",
+    "treinamento-essencial-2",
+    "treinamento-wms"
+  ]);
   const DATA = window.WINTHOR_SCHEDULE_DATA;
 
   if (!DATA || !Array.isArray(DATA.phases)) {
@@ -921,6 +928,13 @@
             : `<button type="button" id="btnCompleteAllTasks" class="btn-mark-all-tasks" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : `title="Marcar todas as ${remainingPhaseTasks.length} atividades pendentes desta etapa como concluídas (exclusivo GP)."`}>✓ Marcar Todas (${remainingPhaseTasks.length})</button>`)
         : "";
 
+      const pendingPhaseVideos = getPendingPhaseVideos(phase);
+      const markAllVideosBtnHtml = isGp && BULK_VIDEO_PHASES.has(phase.id) && pm.videosTotal > 0
+        ? (pendingPhaseVideos.length === 0
+            ? `<button type="button" id="btnCompleteAllVideos" class="btn-mark-all-videos" disabled title="Todos os vídeos desta etapa já foram marcados como assistidos.">▶ Vídeos Vistos</button>`
+            : `<button type="button" id="btnCompleteAllVideos" class="btn-mark-all-videos" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : `title="Marcar todos os ${pendingPhaseVideos.length} vídeos pendentes desta etapa como assistidos (exclusivo GP)."`}>▶ Marcar Vídeos (${pendingPhaseVideos.length})</button>`)
+        : "";
+
       if (pm.isPhaseDone) {
         const doneDate = pm.phaseDoneMeta && pm.phaseDoneMeta.updatedAt
           ? new Date(pm.phaseDoneMeta.updatedAt).toLocaleDateString("pt-BR")
@@ -934,7 +948,7 @@
                 <small>Confirmada por ${escapeHtml(pm.phaseDoneMeta?.byName || "Gerente de Projetos")}${doneDate ? ` em ${doneDate}` : ""}</small>
               </div>
             </div>
-            ${isGp ? `<div class="signoff-actions">${remainingPhaseTasks.length > 0 ? markAllTasksBtnHtml : ""}<button type="button" id="btnReopenPhase" class="btn-reopen-phase">Reabrir Etapa</button></div>` : ""}
+            ${isGp ? `<div class="signoff-actions">${pendingPhaseVideos.length > 0 ? markAllVideosBtnHtml : ""}${remainingPhaseTasks.length > 0 ? markAllTasksBtnHtml : ""}<button type="button" id="btnReopenPhase" class="btn-reopen-phase">Reabrir Etapa</button></div>` : ""}
           </div>
         `;
       } else {
@@ -942,7 +956,7 @@
           ? `Etapa bloqueada: conclua 100% da Etapa ${prevBlocker.prevPhase.displayNumber} (${prevBlocker.prevPhase.title}) ou homologue-a como concluída.`
           : (blockGoLiveSignoff
               ? `Homologação bloqueada até o Termo de Liberação de Virada (Etapa ${visitaDisplayNum} — Visita de Inspeção) estar 100% preenchido.`
-              : "Como GP do projeto, você pode marcar todas as atividades ou homologar oficialmente a conclusão desta etapa.");
+              : "Como GP do projeto, você pode marcar todas as atividades/vídeos ou homologar oficialmente a conclusão desta etapa.");
         const clientHint = blockByPrevStage
           ? `Aguardando conclusão de 100% (ou homologação do GP) da Etapa ${prevBlocker.prevPhase.displayNumber} — ${prevBlocker.prevPhase.title}.`
           : "Marque os vídeos assistidos e atividades acima. A conclusão oficial da etapa é homologada pelo GP.";
@@ -956,7 +970,7 @@
               </div>
             </div>
             ${isGp
-              ? `<div class="signoff-actions">${markAllTasksBtnHtml}<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : ""}>✓ Concluir Etapa (GP)</button></div>`
+              ? `<div class="signoff-actions">${markAllVideosBtnHtml}${markAllTasksBtnHtml}<button type="button" id="btnCompletePhase" class="btn-complete-phase" ${isActionLocked ? `disabled title="${escapeHtml(lockReasonMsg)}"` : ""}>✓ Concluir Etapa (GP)</button></div>`
               : `<span class="badge-gp-only">🔒 Homologação exclusiva do GP</span>`
             }
           </div>
@@ -1232,6 +1246,10 @@
       });
     });
 
+    const btnCompleteAllVideos = document.getElementById("btnCompleteAllVideos");
+    if (btnCompleteAllVideos && currentPhase) {
+      btnCompleteAllVideos.addEventListener("click", () => completeAllPhaseVideos(currentPhase));
+    }
     const btnCompleteAllTasks = document.getElementById("btnCompleteAllTasks");
     if (btnCompleteAllTasks && currentPhase) {
       btnCompleteAllTasks.addEventListener("click", () => completeAllPhaseTasks(currentPhase));
@@ -1563,6 +1581,69 @@
     });
 
     setTimeout(() => input.focus(), 50);
+  }
+
+  function getPendingPhaseVideos(phase) {
+    if (!phase || !Array.isArray(phase.tasks)) return [];
+    const pending = [];
+    for (const t of phase.tasks) {
+      if (!isVideoEnabledForTask(phase.number, t)) continue;
+      const vids = getTaskVideos(t);
+      vids.forEach((v, idx) => {
+        const key = videoKeyFor(t, v, idx);
+        if (!state.watchedVideos.has(key)) {
+          pending.push({
+            key,
+            label: `[Etapa ${phase.number}] ${t.routine ? `Rot. ${t.routine} — ` : ""}${v.title || t.title}`
+          });
+        }
+      });
+    }
+    return pending;
+  }
+
+  async function completeAllPhaseVideos(phase) {
+    if (!isLoggedIn() || !isGpUser() || !state.activeClient || !phase) return;
+    if (!BULK_VIDEO_PHASES.has(phase.id)) return;
+    const prevBlocker = getPreviousStageBlocker(phase);
+    if (prevBlocker) {
+      showToast(prevBlocker.message);
+      return;
+    }
+    const pendingVideos = getPendingPhaseVideos(phase);
+    if (pendingVideos.length === 0) {
+      showToast("Todos os vídeos desta etapa já estão marcados como assistidos.");
+      return;
+    }
+    const ok = window.confirm(
+      `Marcar todos os ${pendingVideos.length} vídeos pendentes da etapa "${phase.displayNumber}. ${phase.title}" como assistidos para "${state.activeClient.company_name}"?`
+    );
+    if (!ok) return;
+
+    const btn = document.getElementById("btnCompleteAllVideos");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Marcando...";
+    }
+
+    const prevSnapshot = new Set(state.watchedVideos);
+    pendingVideos.forEach((v) => state.watchedVideos.add(v.key));
+    renderAll();
+
+    try {
+      const res = await window.JWAuth.rpc("jw_gp_complete_phase_videos", {
+        p_token: window.JWAuth.getToken(),
+        p_client_id: state.activeClient.id,
+        p_items: pendingVideos,
+        p_phase_label: `Etapa ${phase.displayNumber} — ${phase.title}`
+      });
+      const count = res && typeof res.updated_count === "number" ? res.updated_count : pendingVideos.length;
+      showToast(`${count} ${count === 1 ? "vídeo marcado" : "vídeos marcados"} como assistidos!`);
+    } catch (err) {
+      state.watchedVideos = prevSnapshot;
+      renderAll();
+      showToast(err.message || "Erro ao marcar todos os vídeos.");
+    }
   }
 
   async function completeAllPhaseTasks(phase) {
