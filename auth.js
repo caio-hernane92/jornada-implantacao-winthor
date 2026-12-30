@@ -288,10 +288,14 @@
             <span class="jw-role-tag ${roleTagClass}">${roleTagText}</span>
             <span class="jw-user-name">${escapeHtml(displayLabel)}</span>
           </span>
+          <button type="button" id="btnNavSettings" class="btn-nav-settings" title="Configurações da minha conta (Nome, E-mail e Senha)" aria-label="Configurações">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
           <button type="button" id="btnNavLogout" class="btn-nav-logout" title="Sair da conta">Sair</button>
         </div>
       `;
 
+      authSlot.querySelector("#btnNavSettings").addEventListener("click", openProfileSettingsModal);
       authSlot.querySelector("#btnNavLogout").addEventListener("click", handleLogout);
     }
 
@@ -492,6 +496,132 @@
     }
   }
 
+  function openProfileSettingsModal() {
+    if (!currentToken || !currentAccount) {
+      openLoginModal();
+      return;
+    }
+    const existing = document.getElementById("jwProfileSettingsModal");
+    if (existing) existing.remove();
+
+    const modal = document.createElement("div");
+    modal.id = "jwProfileSettingsModal";
+    modal.className = "modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = `
+      <div class="modal-card modal-edit" style="max-width: 480px;">
+        <div class="modal-header">
+          <div>
+            <span class="modal-routine-badge">Minha Conta · ${escapeHtml(currentAccount.username)}</span>
+            <h3 class="modal-title">Configurações do Perfil</h3>
+          </div>
+          <button type="button" class="modal-close" id="btnCloseProfModal" aria-label="Fechar">&times;</button>
+        </div>
+        <form id="jwProfileSettingsForm" class="edit-form" novalidate>
+          <div>
+            <label class="form-label" for="jwProfName">Nome Completo *</label>
+            <input id="jwProfName" type="text" class="form-input" value="${escapeHtml(currentAccount.contact_name || "")}" placeholder="Seu nome completo" required />
+          </div>
+          <div style="margin-top:12px;">
+            <label class="form-label" for="jwProfEmail">E-mail</label>
+            <input id="jwProfEmail" type="email" class="form-input" value="${escapeHtml(currentAccount.email || "")}" placeholder="seuemail@empresa.com.br" />
+          </div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid #E2E8F0;">
+            <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px;">Alterar Senha <span style="font-weight:400;color:#64748B;">(opcional — deixe em branco para manter a atual)</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label class="form-label" for="jwProfNewPass">Nova Senha</label>
+                <input id="jwProfNewPass" type="password" class="form-input" placeholder="Mín. 4 caracteres" autocomplete="new-password" />
+              </div>
+              <div>
+                <label class="form-label" for="jwProfConfirmPass">Confirmar Senha</label>
+                <input id="jwProfConfirmPass" type="password" class="form-input" placeholder="Repita a nova senha" autocomplete="new-password" />
+              </div>
+            </div>
+          </div>
+          <p id="jwProfError" class="auth-error hidden" style="margin-top:12px;"></p>
+          <p id="jwProfSuccess" style="display:none;margin-top:12px;padding:8px 12px;border-radius:8px;background:#DCFCE7;color:#166534;font-size:13px;font-weight:600;"></p>
+          <div class="edit-form-actions" style="margin-top:18px;">
+            <button type="button" id="btnCancelProfModal" class="btn-secondary-light">Fechar</button>
+            <button type="submit" id="btnSaveProfModal" class="btn-primary-sm">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelector("#btnCloseProfModal").addEventListener("click", close);
+    modal.querySelector("#btnCancelProfModal").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+    modal.querySelector("#jwProfileSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = modal.querySelector("#jwProfError");
+      const okEl = modal.querySelector("#jwProfSuccess");
+      const btn = modal.querySelector("#btnSaveProfModal");
+      errEl.classList.add("hidden");
+      okEl.style.display = "none";
+
+      const name = modal.querySelector("#jwProfName").value.trim();
+      const email = modal.querySelector("#jwProfEmail").value.trim();
+      const newPass = modal.querySelector("#jwProfNewPass").value;
+      const confirmPass = modal.querySelector("#jwProfConfirmPass").value;
+
+      if (!name) {
+        errEl.textContent = "Informe seu nome completo.";
+        errEl.classList.remove("hidden");
+        modal.querySelector("#jwProfName").focus();
+        return;
+      }
+      if (newPass || confirmPass) {
+        if (newPass.length < 4) {
+          errEl.textContent = "A nova senha deve ter pelo menos 4 caracteres.";
+          errEl.classList.remove("hidden");
+          modal.querySelector("#jwProfNewPass").focus();
+          return;
+        }
+        if (newPass !== confirmPass) {
+          errEl.textContent = "As senhas digitadas não conferem.";
+          errEl.classList.remove("hidden");
+          modal.querySelector("#jwProfConfirmPass").focus();
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      try {
+        const updated = await rpc("jw_update_my_profile", {
+          p_token: currentToken,
+          p_contact_name: name,
+          p_email: email,
+          p_new_password: newPass
+        });
+        if (updated) {
+          currentAccount = { ...currentAccount, ...updated };
+          syncNavAuth();
+        }
+        modal.querySelector("#jwProfNewPass").value = "";
+        modal.querySelector("#jwProfConfirmPass").value = "";
+        okEl.textContent = newPass
+          ? "Perfil e senha atualizados com sucesso!"
+          : "Dados do perfil atualizados com sucesso!";
+        okEl.style.display = "block";
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao atualizar seu perfil.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Salvar Alterações";
+      }
+    });
+
+    setTimeout(() => modal.querySelector("#jwProfName").focus(), 40);
+  }
+
   window.JWAuth = {
     rpc,
     sendAccessEmail,
@@ -506,6 +636,7 @@
     getSelectedClientId,
     setSelectedClientId,
     openLoginModal,
+    openProfileSettingsModal,
     openGpPanelModal: () => {
       window.location.href = "clientes.html";
     },

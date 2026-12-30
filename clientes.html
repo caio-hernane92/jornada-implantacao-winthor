@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -532,7 +532,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=18"></script>
-  <script src="auth.js?v=4"></script>
+  <script src="auth.js?v=5"></script>
   <script>
     (() => {
       let clients = [];
@@ -1694,6 +1694,8 @@
             return { label: "Usuário Criado", cls: "cat-user" };
           case "user_updated":
             return { label: "Usuário Editado", cls: "cat-user" };
+          case "user_self_updated":
+            return { label: "Perfil Atualizado", cls: "cat-user" };
           case "user_password_changed":
             return { label: "Senha Alterada", cls: "cat-user" };
           case "user_deleted":
