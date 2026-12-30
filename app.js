@@ -51,6 +51,7 @@
   const elKpiTasks = document.getElementById("kpiTasks");
   const elKpiVideos = document.getElementById("kpiVideos");
   const elGanttTotalPhasesText = document.getElementById("ganttTotalPhasesText");
+  const elHeroTotalPhasesText = document.getElementById("heroTotalPhasesText");
   const elGanttTotalDurationText = document.getElementById("ganttTotalDurationText");
   const elGanttMonths = document.getElementById("ganttMonthsHeader");
   const elGanttRows = document.getElementById("ganttRows");
@@ -576,6 +577,9 @@
 
     if (elGanttTotalPhasesText) {
       elGanttTotalPhasesText.textContent = activePhases.length;
+    }
+    if (elHeroTotalPhasesText) {
+      elHeroTotalPhasesText.textContent = activePhases.length;
     }
     if (elGanttTotalDurationText) {
       elGanttTotalDurationText.textContent = `${approxMonths} ${approxMonths === 1 ? "mês" : "meses"} (${totalDays} dias)`;
