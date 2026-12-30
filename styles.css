@@ -170,28 +170,6 @@ body {
 .jw-nav-auth-slot,
 .jw-user-bar,
 .jw-user-pill,
-.btn-nav-settings {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: #E2E8F0;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.16s, color 0.16s, border-color 0.16s;
-}
-
-.btn-nav-settings:hover {
-  background: rgba(0, 200, 255, 0.18);
-  border-color: #00C8FF;
-  color: #FFFFFF;
-}
-
 .btn-nav-logout {
   white-space: nowrap;
   flex-shrink: 0;
