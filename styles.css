@@ -4635,6 +4635,10 @@ html.jw-dark .gp-kpi-lbl, html.jw-dark .gp-company-details, html.jw-dark small {
     display: flex;
   }
 
+  .nav-links.is-mobile-open .nav-link:not(.hidden) {
+    display: block;
+  }
+
   .nav-links .nav-link {
     padding: 11px 14px;
     border-radius: 10px;
@@ -4671,7 +4675,7 @@ html.jw-dark .gp-kpi-lbl, html.jw-dark .gp-company-details, html.jw-dark small {
   }
 
   .nav-links .jw-user-pill {
-    max-width: calc(100% - 76px);
+    max-width: calc(100% - 116px);
   }
 
   .nav-links .btn-nav-login {
