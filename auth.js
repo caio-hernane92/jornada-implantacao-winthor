@@ -335,7 +335,12 @@
             <input id="jwInputUser" type="text" class="form-input" placeholder="Digite seu login ou e-mail" autocomplete="username" required />
 
             <label for="jwInputPass" class="form-label" style="margin-top:12px;">Senha de Acesso</label>
-            <input id="jwInputPass" type="password" class="form-input" placeholder="Digite sua senha..." autocomplete="current-password" required />
+            <div style="position:relative;display:flex;align-items:center;">
+              <input id="jwInputPass" type="password" class="form-input" style="padding-right:42px;width:100%;" placeholder="Digite sua senha..." autocomplete="current-password" required />
+              <button type="button" id="btnToggleJwPass" aria-label="Mostrar senha" title="Mostrar/ocultar senha" style="position:absolute;right:8px;background:transparent;border:none;color:#64748B;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center;">
+                <svg id="icoJwPassEye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
 
             <p id="jwLoginError" class="auth-error hidden"></p>
 
@@ -353,6 +358,19 @@
     const loginForm = document.getElementById("jwLoginForm");
     document.getElementById("btnCloseJwLogin").addEventListener("click", closeLoginModal);
     document.getElementById("btnCancelJwLogin").addEventListener("click", closeLoginModal);
+    const togglePassBtn = document.getElementById("btnToggleJwPass");
+    if (togglePassBtn) {
+      togglePassBtn.addEventListener("click", () => {
+        const passInput = document.getElementById("jwInputPass");
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePassBtn.setAttribute("aria-label", isHidden ? "Ocultar senha" : "Mostrar senha");
+        togglePassBtn.innerHTML = isHidden
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+        passInput.focus();
+      });
+    }
     loginModal.addEventListener("click", (e) => { if (e.target === loginModal) closeLoginModal(); });
 
     loginForm.addEventListener("submit", async (e) => {
