@@ -1873,6 +1873,19 @@
         if ((!selId || !state.gpClients.some((c) => c.id === selId)) && state.gpClients.length > 0) {
           localStorage.setItem("jw_gp_selected_client_v1", state.gpClients[0].id);
         }
+      } else if (window.JWAuth.isConsultant && window.JWAuth.isConsultant()) {
+        try {
+          const list = await window.JWAuth.rpc("jw_os_list_my_clients", {
+            p_token: window.JWAuth.getToken()
+          });
+          state.gpClients = Array.isArray(list) ? list : [];
+          const selId = window.JWAuth.getSelectedClientId();
+          if ((!selId || !state.gpClients.some((c) => c.id === selId)) && state.gpClients.length > 0) {
+            localStorage.setItem("jw_gp_selected_client_v1", state.gpClients[0].id);
+          }
+        } catch {
+          state.gpClients = [];
+        }
       }
 
       const targetClientId = window.JWAuth.getSelectedClientId();

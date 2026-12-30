@@ -709,7 +709,59 @@
             <div class="exec-big">${wmsClients.length}</div>
             <small>${wmsClients.length === 0 ? "Nenhum com WMS ativo" : `${wmsPendingCount} com Termo WMS pendente`}</small>
           </div>
+          <div class="gp-exec-card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;">
+            <h3>Relatório da Carteira</h3>
+            <button type="button" id="btnExportPortfolioCsv" class="btn-primary-sm" style="width:100%;">
+              ⬇ Exportar Carteira (CSV/Excel)
+            </button>
+            <small>Baixa status, GP, consultor e termos de todos os clientes</small>
+          </div>
         `;
+        const btnExp = document.getElementById("btnExportPortfolioCsv");
+        if (btnExp) {
+          btnExp.addEventListener("click", exportPortfolioCsv);
+        }
+      }
+
+      function exportPortfolioCsv() {
+        const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const headers = [
+          "Cliente", "Código Projeto", "Código Cliente", "CNPJ", "Status",
+          "GP Responsável", "Consultor", "Escopo",
+          "Etapas Homologadas", "Total Etapas", "% Etapas",
+          "Atividades Marcadas", "Vídeos Assistidos",
+          "Termo Virada (21)", "Contador OK",
+          "Termo WMS (28)", "Gestor Logística OK", "Aviso GP"
+        ];
+        const rows = clients.map((c) => {
+          const total = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 4 : 0);
+          const done = Number(c.phases_done || 0);
+          const pct = Math.min(100, Math.round((done / total) * 100));
+          const escopo = (c.include_treino2 ? "Essencial 1 + 2" : "Essencial 1") + (c.include_wms ? " + WMS" : "");
+          const contOk = c.contador_nome && c.contador_crc_cpf ? "Sim" : "Não";
+          const gestOk = c.include_wms ? (c.gestor_logistica_nome && c.gestor_logistica_cpf ? "Sim" : "Não") : "N/A";
+          return [
+            c.company_name, c.project_code || "", c.codigo_cliente || "", c.cnpj || "",
+            c.active !== false ? "Ativo" : "Inativo",
+            c.gp_name || "", c.consultor_account_name || c.consultor_implantacao || "", escopo,
+            done, total, `${pct}%`,
+            Number(c.tasks_done || 0), Number(c.videos_done || 0),
+            `${Number(c.termo_done_count || 0)}/21`, contOk,
+            c.include_wms ? `${Number(c.termo_wms_done_count || 0)}/28` : "N/A", gestOk,
+            c.gp_notice || ""
+          ].map(csvEsc).join(";");
+        });
+        const csv = "\uFEFF" + [headers.map(csvEsc).join(";"), ...rows].join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `carteira-winthor-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Resumo da carteira exportado em CSV/Excel!");
       }
 
       function populateDirectoryFilters() {
