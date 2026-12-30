@@ -122,7 +122,13 @@
           <input id="gpSearchInput" type="text" placeholder="Buscar cliente por empresa, código, e-mail, contato ou login de usuário..." />
           <button id="btnClearGpSearch" class="btn-clear-search hidden" type="button" aria-label="Limpar">&times;</button>
         </div>
-        <div class="filter-group" id="gpStatusFilters">
+        <div class="filter-group" id="gpStatusFilters" style="flex-wrap:wrap;">
+          <select id="gpFilterSelect" class="gp-logs-select" aria-label="Filtrar por GP" style="min-width:165px;">
+            <option value="">Todos os GPs</option>
+          </select>
+          <select id="consultantFilterSelect" class="gp-logs-select" aria-label="Filtrar por Consultor" style="min-width:185px;">
+            <option value="">Todos os Consultores</option>
+          </select>
           <button class="filter-chip active" data-status="ALL" type="button">Todos</button>
           <button class="filter-chip" data-status="ACTIVE" type="button">Ativos</button>
           <button class="filter-chip" data-status="INACTIVE" type="button">Inativos</button>
@@ -539,6 +545,8 @@
       let gpUsers = [];
       let consultantUsers = [];
       let statusFilter = "ALL";
+      let gpFilterVal = "";
+      let consultantFilterVal = "";
       let auditLogs = [];
       let logCategoryFilter = "ALL";
 
@@ -624,6 +632,34 @@
         document.getElementById("kpiGpVideosDone").textContent = totalVideos;
       }
 
+      function populateDirectoryFilters() {
+        const gpSel = document.getElementById("gpFilterSelect");
+        const coSel = document.getElementById("consultantFilterSelect");
+        if (gpSel) {
+          const prev = gpSel.value;
+          gpSel.innerHTML = `<option value="">Todos os GPs</option>` +
+            gpUsers.map((g) => `<option value="${g.id}">${escapeHtml(g.contact_name || g.username)}</option>`).join("") +
+            `<option value="__NONE__">Sem GP vinculado</option>`;
+          gpSel.value = prev;
+        }
+        if (coSel) {
+          const prev = coSel.value;
+          coSel.innerHTML = `<option value="">Todos os Consultores</option>` +
+            consultantUsers.map((co) => `<option value="${co.id}">${escapeHtml(co.contact_name || co.username)}</option>`).join("") +
+            `<option value="__NONE__">Sem consultor vinculado</option>`;
+          coSel.value = prev;
+        }
+      }
+
+      document.getElementById("gpFilterSelect").addEventListener("change", (e) => {
+        gpFilterVal = e.target.value;
+        renderDirectory();
+      });
+      document.getElementById("consultantFilterSelect").addEventListener("change", (e) => {
+        consultantFilterVal = e.target.value;
+        renderDirectory();
+      });
+
       function renderDirectory() {
         const q = (elSearch.value || "").trim().toLowerCase();
         const selectedClientId = window.JWAuth.getSelectedClientId();
@@ -631,9 +667,13 @@
         const filtered = clients.filter((c) => {
           if (statusFilter === "ACTIVE" && c.active === false) return false;
           if (statusFilter === "INACTIVE" && c.active !== false) return false;
+          if (gpFilterVal === "__NONE__" && c.gp_account_id) return false;
+          if (gpFilterVal && gpFilterVal !== "__NONE__" && c.gp_account_id !== gpFilterVal) return false;
+          if (consultantFilterVal === "__NONE__" && c.consultor_account_id) return false;
+          if (consultantFilterVal && consultantFilterVal !== "__NONE__" && c.consultor_account_id !== consultantFilterVal) return false;
           if (!q) return true;
           const usersBlob = (c.users || []).map((u) => `${u.username} ${u.email} ${u.contact_name}`).join(" ");
-          const hay = `${c.company_name} ${c.project_code} ${c.email} ${c.contact_name} ${usersBlob}`.toLowerCase();
+          const hay = `${c.company_name} ${c.project_code} ${c.email} ${c.contact_name} ${c.gp_name || ""} ${c.consultor_account_name || ""} ${c.consultor_implantacao || ""} ${usersBlob}`.toLowerCase();
           return hay.includes(q);
         });
 
@@ -1232,6 +1272,7 @@
             p_token: window.JWAuth.getToken()
           });
           gpUsers = Array.isArray(res) ? res : [];
+          populateDirectoryFilters();
           renderGpUsers();
         } catch (err) {
           container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar usuários GP.")}</div>`;
@@ -1448,6 +1489,7 @@
             p_token: window.JWAuth.getToken()
           });
           consultantUsers = Array.isArray(res) ? res : [];
+          populateDirectoryFilters();
           renderConsultantUsers();
         } catch (err) {
           container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar consultores.")}</div>`;

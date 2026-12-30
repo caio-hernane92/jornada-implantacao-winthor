@@ -171,7 +171,7 @@
     const metaEl = document.getElementById("osClientMeta");
 
     const cl = state.clientData ? state.clientData.client : null;
-    if (isGp && state.gpClients.length > 0) {
+    if ((isGp && state.gpClients.length > 0) || state.gpClients.length > 1) {
       sel.classList.remove("hidden");
       titleEl.classList.add("hidden");
       sel.innerHTML = state.gpClients.map((c) => `
@@ -185,7 +185,7 @@
       titleEl.textContent = cl ? cl.company_name : "Nenhum cliente vinculado";
     }
 
-    if (cl && cl.project_code && !isGp) {
+    if (cl && cl.project_code && !isGp && state.gpClients.length <= 1) {
       codePill.textContent = cl.project_code;
       codePill.classList.remove("hidden");
     } else {
@@ -480,16 +480,22 @@
 
   async function bootAuthorized() {
     const isGp = window.JWAuth.isGp();
-    if (isGp) {
-      state.gpClients = await window.JWAuth.listClientsForGp();
-      const savedId = window.JWAuth.getSelectedClientId();
-      if (savedId && state.gpClients.some((c) => c.id === savedId)) {
-        state.clientId = savedId;
-      } else if (state.gpClients.length > 0) {
-        state.clientId = state.gpClients[0].id;
-        window.JWAuth.setSelectedClientId(state.clientId);
-      }
-    } else {
+    try {
+      const list = await window.JWAuth.rpc("jw_os_list_my_clients", {
+        p_token: window.JWAuth.getToken()
+      });
+      state.gpClients = Array.isArray(list) ? list : [];
+    } catch {
+      state.gpClients = isGp ? await window.JWAuth.listClientsForGp() : [];
+    }
+
+    const savedId = window.JWAuth.getSelectedClientId();
+    if (savedId && state.gpClients.some((c) => c.id === savedId)) {
+      state.clientId = savedId;
+    } else if (state.gpClients.length > 0) {
+      state.clientId = state.gpClients[0].id;
+      if (isGp) window.JWAuth.setSelectedClientId(state.clientId);
+    } else if (!isGp) {
       const acc = window.JWAuth.getAccount();
       state.clientId = acc ? acc.client_id : null;
     }
