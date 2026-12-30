@@ -7,6 +7,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png?v=2" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B1F35" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -566,7 +568,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=18"></script>
-  <script src="auth.js?v=7"></script>
+  <script src="auth.js?v=8"></script>
   <script>
     (() => {
       let clients = [];
@@ -1890,6 +1892,7 @@
                 <th>Horas</th>
                 <th>Aprovador</th>
                 <th>Emissão</th>
+                <th style="text-align:right;">Ação</th>
               </tr>
             </thead>
             <tbody>
@@ -1903,11 +1906,65 @@
                   <td style="font-weight:700;white-space:nowrap;">${fmtOsMinutes(d.total_minutos)}</td>
                   <td>${escapeHtml(d.aprovador_nome || "—")}</td>
                   <td style="white-space:nowrap;">${d.data_geracao ? new Date(d.data_geracao + "T12:00:00").toLocaleDateString("pt-BR") : "—"}</td>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="btn-user-act" data-view-os-pdf="${d.id}">Ver PDF</button>
+                  </td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
         `;
+
+        container.querySelectorAll("[data-view-os-pdf]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const doc = allOsDocs.find((x) => x.id === btn.dataset.viewOsPdf);
+            if (doc) openGpOsPdfPreview(doc);
+          });
+        });
+      }
+
+      function openGpOsPdfPreview(doc) {
+        const h = doc.header_snapshot || {};
+        const rows = Array.isArray(doc.entries_snapshot) ? doc.entries_snapshot : [];
+        const fmtDate = (iso) => {
+          if (!iso) return "";
+          const parts = String(iso).slice(0, 10).split("-");
+          return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : String(iso);
+        };
+        const logoUrl = new URL("assets/logo-totvs-oeste-dark.png?v=1", window.location.href).href;
+        const gridRows = rows.length === 0
+          ? `<tr><td colspan="6" style="text-align:center;color:#6B7280;padding:16px;">Nenhum apontamento neste período.</td></tr>`
+          : rows.map((r) => `
+              <tr>
+                <td style="text-align:center;white-space:nowrap;">${fmtDate(r.entry_date)}</td>
+                <td style="text-align:center;white-space:nowrap;">${escapeHtml(r.hora_entrada || "")}</td>
+                <td style="text-align:center;white-space:nowrap;">${escapeHtml(r.hora_almoco || "")}</td>
+                <td style="text-align:center;white-space:nowrap;">${escapeHtml(r.hora_saida || "")}</td>
+                <td style="text-align:center;font-weight:700;white-space:nowrap;">${fmtOsMinutes(r.minutos_trabalhados)}</td>
+                <td>${escapeHtml(r.descricao || "")}</td>
+              </tr>
+            `).join("");
+        const aprovador = `${doc.aprovador_nome || ""}${doc.aprovador_funcao ? " — " + doc.aprovador_funcao : ""}`;
+        const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>${escapeHtml(doc.os_number || "O.S.")} — ${escapeHtml(h.nome_cliente || doc.company_name || "")}</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#1E293B;font-family:Arial,Helvetica,sans-serif;color:#1F2937}.sheet{width:100%;max-width:210mm;min-height:297mm;margin:0 auto;padding:15mm 14mm 13mm;background:#FFF;display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.title{font-size:24pt;font-weight:800;color:#374151}.title span{color:#00B5D8}.heading{color:#00B5D8;font-size:13pt;font-weight:700;margin:14px 0 6px}table{width:100%;border-collapse:collapse;border:1.5px solid #9333EA;font-size:9pt}th,td{border:1px solid #9333EA;padding:5px 7px;vertical-align:middle}thead th{background:#F3E8FF;color:#374151;font-weight:700;text-align:center}tfoot td{background:#FAF5FF;font-weight:700}@media print{body{padding:0;background:#FFF}.sheet{min-height:297mm;padding:14mm 14mm 12mm}@page{size:A4 portrait;margin:0}}</style></head><body><div class="sheet"><div class="top"><div class="title">ORDEM DE <span>SERVIÇO</span></div><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:9.5pt;font-weight:700;color:#111827;">${escapeHtml(doc.os_number || "1")}</span><img src="${escapeHtml(logoUrl)}" alt="TOTVS Oeste" style="height:28px;width:auto;display:block;" /></div></div><div class="heading">Ambientação</div><table><tr><td style="width:62%;"><strong>Nome do cliente:</strong> ${escapeHtml(h.nome_cliente || doc.company_name || "")}</td><td style="width:38%;"><strong>Código de cliente:</strong> ${escapeHtml(h.cod_cliente || "")}</td></tr><tr><td><strong>Nome do projeto:</strong> ${escapeHtml(h.nome_projeto || doc.company_name || "")}</td><td><strong>Código do projeto:</strong> ${escapeHtml(h.cod_projeto || "")}</td></tr><tr><td><strong>Data:</strong> ${fmtDate(doc.data_geracao)}</td><td><strong>Proposta comercial:</strong> ${escapeHtml(h.proposta || "")}</td></tr><tr><td colspan="2"><strong>Consultor:</strong> ${escapeHtml(doc.generated_by_name || "")}</td></tr></table><div class="heading">Atividades Realizadas — ${escapeHtml(doc.periodo_label || "")}</div><table><thead><tr><th>Data</th><th>Entrada</th><th>Almoço</th><th>Saída</th><th>Horas Trab.</th><th style="text-align:left;">Descrição da Atividade</th></tr></thead><tbody>${gridRows}</tbody><tfoot><tr><td colspan="4" style="text-align:right;">Total no período:</td><td style="text-align:center;">${fmtOsMinutes(doc.total_minutos)}</td><td>${Number(doc.total_dias || 0)} dia(s) apontado(s)</td></tr></tfoot></table><div style="margin-top:26px;font-size:9pt;"><strong>Aprovador:</strong> ${escapeHtml(aprovador)} · <strong>Assinatura:</strong> Eletronica · <strong>Data:</strong> ${fmtDate(doc.data_geracao)}</div></div></body></html>`;
+
+        let overlay = document.getElementById("gpOsPdfOverlay");
+        if (overlay) overlay.remove();
+        overlay = document.createElement("div");
+        overlay.id = "gpOsPdfOverlay";
+        overlay.className = "termo-pdf-overlay";
+        overlay.innerHTML = `<div class="termo-pdf-topbar"><div class="termo-pdf-topbar-title"><strong>${escapeHtml(doc.os_number || "O.S.")} — ${escapeHtml(doc.company_name || "")}</strong><small>${escapeHtml(doc.periodo_label || "")} · ${fmtOsMinutes(doc.total_minutos)}</small></div><div class="termo-pdf-topbar-actions"><button type="button" id="btnPrintGpOsPdf" class="termo-pdf-btn-print">Imprimir / Salvar PDF</button><button type="button" id="btnCloseGpOsPdf" class="termo-pdf-btn-close">Fechar</button></div></div><iframe id="gpOsPdfFrame" class="termo-pdf-iframe" title="Prévia O.S."></iframe>`;
+        document.body.appendChild(overlay);
+        document.body.style.overflow = "hidden";
+        const frame = overlay.querySelector("#gpOsPdfFrame");
+        frame.srcdoc = html;
+        overlay.querySelector("#btnCloseGpOsPdf").addEventListener("click", () => {
+          overlay.remove();
+          document.body.style.overflow = "";
+        });
+        overlay.querySelector("#btnPrintGpOsPdf").addEventListener("click", () => {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        });
       }
 
       document.getElementById("btnRefreshAllOs").addEventListener("click", loadAllOsDocs);

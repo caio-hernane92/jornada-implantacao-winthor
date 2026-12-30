@@ -1,0 +1,23 @@
+{
+  "name": "Jornada de Implantação WinThor — TOTVS Oeste",
+  "short_name": "Jornada WinThor",
+  "description": "Portal de acompanhamento da jornada de implantação TOTVS Linha WinThor — TOTVS Oeste.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0B1F35",
+  "theme_color": "#0B1F35",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/favicon.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

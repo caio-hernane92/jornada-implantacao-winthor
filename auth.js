@@ -343,8 +343,11 @@
             </div>
 
             <p id="jwLoginError" class="auth-error hidden"></p>
+            <div style="text-align:right;margin-top:8px;">
+              <button type="button" id="btnJwForgotPass" style="background:none;border:none;color:#0284C7;font-size:12.5px;font-weight:600;cursor:pointer;padding:0;text-decoration:underline;">Esqueci minha senha</button>
+            </div>
 
-            <div class="edit-form-actions" style="margin-top:18px;">
+            <div class="edit-form-actions" style="margin-top:16px;">
               <button id="btnCancelJwLogin" type="button" class="btn-secondary-light">Cancelar</button>
               <button id="btnSubmitJwLogin" type="submit" class="btn-primary-sm">Entrar na Jornada</button>
             </div>
@@ -359,6 +362,26 @@
     document.getElementById("btnCloseJwLogin").addEventListener("click", closeLoginModal);
     document.getElementById("btnCancelJwLogin").addEventListener("click", closeLoginModal);
     const togglePassBtn = document.getElementById("btnToggleJwPass");
+    const forgotBtn = document.getElementById("btnJwForgotPass");
+    if (forgotBtn) {
+      forgotBtn.addEventListener("click", async () => {
+        const userVal = (document.getElementById("jwInputUser").value || "").trim();
+        const ident = window.prompt(
+          "Informe seu usuário ou e-mail cadastrado para solicitar a redefinição de senha ao GP:",
+          userVal
+        );
+        if (!ident || !ident.trim()) return;
+        const errEl = document.getElementById("jwLoginError");
+        try {
+          const res = await rpc("jw_request_password_reset", { p_identifier: ident.trim() });
+          errEl.classList.add("hidden");
+          window.alert((res && res.message) || "Solicitação registrada! Entre em contato com seu GP caso precise de liberação imediata.");
+        } catch (err) {
+          errEl.textContent = err.message || "Não foi possível enviar a solicitação.";
+          errEl.classList.remove("hidden");
+        }
+      });
+    }
     if (togglePassBtn) {
       togglePassBtn.addEventListener("click", () => {
         const passInput = document.getElementById("jwInputPass");
