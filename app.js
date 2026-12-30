@@ -1082,7 +1082,33 @@
 
     const commentsHtml = canTrack ? renderCommentsSectionHtml(phase) : "";
 
+    let gpNoticeHtml = "";
+    if (canTrack && state.activeClient) {
+      const noticeText = String(state.activeClient.gp_notice || "").trim();
+      if (noticeText) {
+        const dt = state.activeClient.gp_notice_updated_at
+          ? new Date(state.activeClient.gp_notice_updated_at).toLocaleDateString("pt-BR")
+          : "";
+        gpNoticeHtml = `
+          <div class="gp-notice-banner">
+            <div>
+              <strong>📌 Aviso do Gerente de Projetos${dt ? ` · ${dt}` : ""}</strong>
+              <p>${escapeHtml(noticeText)}</p>
+            </div>
+            ${isGp ? `<button type="button" id="btnEditGpNotice" class="btn-secondary-light" style="flex-shrink:0;">Editar Aviso</button>` : ""}
+          </div>
+        `;
+      } else if (isGp) {
+        gpNoticeHtml = `
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button type="button" id="btnEditGpNotice" class="btn-secondary-light" style="font-size:12px;">+ Publicar Aviso do GP</button>
+          </div>
+        `;
+      }
+    }
+
     elPhaseDetail.innerHTML = `
+      ${gpNoticeHtml}
       <div class="detail-hero">
         <div class="detail-top-badges">
           <span class="badge-step">Etapa ${phase.displayNumber} de ${activePhases.length}</span>
@@ -1114,6 +1140,30 @@
     `;
 
     bindTaskActionButtons(phase);
+    const btnEditNotice = document.getElementById("btnEditGpNotice");
+    if (btnEditNotice && isGp && state.activeClient) {
+      btnEditNotice.addEventListener("click", async () => {
+        const current = String(state.activeClient.gp_notice || "");
+        const next = window.prompt(
+          `Digite o aviso fixo para "${state.activeClient.company_name}" (deixe em branco para remover):`,
+          current
+        );
+        if (next === null) return;
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_save_notice", {
+            p_token: window.JWAuth.getToken(),
+            p_client_id: state.activeClient.id,
+            p_notice: next.trim()
+          });
+          state.activeClient.gp_notice = res.gp_notice || "";
+          state.activeClient.gp_notice_updated_at = res.gp_notice_updated_at || null;
+          renderAll();
+          showToast(state.activeClient.gp_notice ? "Aviso do GP publicado!" : "Aviso do GP removido.");
+        } catch (err) {
+          showToast(err.message || "Erro ao salvar aviso.");
+        }
+      });
+    }
     const btnGoPrev = document.getElementById("btnGoToPrevStage");
     if (btnGoPrev) {
       btnGoPrev.addEventListener("click", () => {

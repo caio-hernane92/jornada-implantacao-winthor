@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
   <!-- TOP NAVBAR -->
@@ -115,6 +115,9 @@
         </div>
       </div>
 
+      <!-- EXECUTIVE DASHBOARD SUMMARY (GP) -->
+      <div id="gpExecutiveDashboard" class="gp-exec-grid"></div>
+
       <!-- SEARCH & FILTERS TOOLBAR -->
       <div class="toolbar-card">
         <div class="search-box">
@@ -170,6 +173,31 @@
         </div>
         <div id="consultantUsersTableContainer" class="gp-users-table-wrap">
           <div class="empty-state">Carregando consultores...</div>
+        </div>
+      </div>
+
+      <!-- CONSOLIDATED O.S. HISTORY PANEL (ALL CONSULTANTS) -->
+      <div id="gpOsConsolidatedPanel" class="gp-logs-panel">
+        <div class="gp-logs-top">
+          <div>
+            <h2>Histórico Consolidado de Ordens de Serviço (O.S.)</h2>
+            <p>Todas as O.S. geradas por todos os consultores da carteira, com soma de horas e filtros rápidos.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="gpOsTotalHoursBadge" class="gp-scope-pill" style="font-size:12px;font-weight:800;">00:00h</span>
+            <button type="button" id="btnRefreshAllOs" class="btn-secondary-light">Atualizar O.S.</button>
+          </div>
+        </div>
+        <div class="gp-logs-toolbar">
+          <select id="osFilterClient" class="gp-logs-select" aria-label="Filtrar O.S. por cliente">
+            <option value="">Todos os Clientes</option>
+          </select>
+          <select id="osFilterConsultant" class="gp-logs-select" aria-label="Filtrar O.S. por consultor">
+            <option value="">Todos os Consultores</option>
+          </select>
+        </div>
+        <div id="gpAllOsTableContainer" class="gp-users-table-wrap">
+          <div class="empty-state">Carregando histórico de O.S....</div>
         </div>
       </div>
 
@@ -538,7 +566,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=18"></script>
-  <script src="auth.js?v=5"></script>
+  <script src="auth.js?v=6"></script>
   <script>
     (() => {
       let clients = [];
@@ -548,6 +576,7 @@
       let gpFilterVal = "";
       let consultantFilterVal = "";
       let auditLogs = [];
+      let allOsDocs = [];
       let logCategoryFilter = "ALL";
 
       // Build quick lookup map for task & video labels when rendering historical keys
@@ -601,6 +630,7 @@
           loadClients();
           loadGpUsers();
           loadConsultantUsers();
+          loadAllOsDocs();
           loadAuditLogs();
         }
       }
@@ -630,6 +660,54 @@
         document.getElementById("kpiGpActiveClients").textContent = activeClients;
         document.getElementById("kpiGpTotalUsers").textContent = totalUsers;
         document.getElementById("kpiGpVideosDone").textContent = totalVideos;
+        renderExecutiveDashboard();
+      }
+
+      function renderExecutiveDashboard() {
+        const box = document.getElementById("gpExecutiveDashboard");
+        if (!box) return;
+        const active = clients.filter((c) => c.active !== false);
+        if (active.length === 0) {
+          box.innerHTML = "";
+          return;
+        }
+        const avgPct = Math.round(
+          active.reduce((sum, c) => {
+            const total = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 4 : 0);
+            return sum + Math.min(100, Math.round(((c.phases_done || 0) / total) * 100));
+          }, 0) / active.length
+        );
+        const termoOkCount = active.filter((c) => Number(c.termo_done_count || 0) >= 21 && c.contador_nome && c.contador_crc_cpf).length;
+        const termoPendingCount = active.length - termoOkCount;
+        const wmsClients = active.filter((c) => c.include_wms);
+        const wmsPendingCount = wmsClients.filter((c) => Number(c.termo_wms_done_count || 0) < 28 || !c.gestor_logistica_nome || !c.gestor_logistica_cpf).length;
+        const nearGoLive = active.filter((c) => {
+          const total = 11 + (c.include_treino2 ? 2 : 0) + (c.include_wms ? 4 : 0);
+          return Number(c.phases_done || 0) >= total - 3;
+        }).length;
+
+        box.innerHTML = `
+          <div class="gp-exec-card">
+            <h3>% Médio da Carteira</h3>
+            <div class="exec-big">${avgPct}%</div>
+            <small>${active.length} projeto(s) ativo(s) em andamento</small>
+          </div>
+          <div class="gp-exec-card">
+            <h3>Próximos do Go-Live</h3>
+            <div class="exec-big">${nearGoLive}</div>
+            <small>Faltam até 3 etapas para concluir</small>
+          </div>
+          <div class="gp-exec-card">
+            <h3>Termo de Virada Pendente</h3>
+            <div class="exec-big" style="color:${termoPendingCount > 0 ? "#B45309" : "#15803D"};">${termoPendingCount}</div>
+            <small>${termoOkCount}/${active.length} com Termo + Contador 100%</small>
+          </div>
+          <div class="gp-exec-card">
+            <h3>Projetos com WMS</h3>
+            <div class="exec-big">${wmsClients.length}</div>
+            <small>${wmsClients.length === 0 ? "Nenhum com WMS ativo" : `${wmsPendingCount} com Termo WMS pendente`}</small>
+          </div>
+        `;
       }
 
       function populateDirectoryFilters() {
@@ -793,6 +871,9 @@
                               </span>
                             </td>
                             <td class="gp-user-row-actions">
+                              <button type="button" class="btn-user-act" data-resend-user="${u.id}" data-resend-email="${escapeHtml(u.email || "")}" data-resend-name="${escapeHtml(u.contact_name || u.username)}" ${u.email ? "" : 'disabled title="Usuário sem e-mail cadastrado"'}>
+                                Reenviar E-mail
+                              </button>
                               <button type="button" class="btn-user-act" data-pass-user="${u.id}" data-pass-label="${escapeHtml(u.contact_name || u.username)} (${escapeHtml(c.company_name)})">
                                 Alterar Senha
                               </button>
@@ -879,6 +960,31 @@
             if (!c) return;
             const u = (c.users || []).find((x) => x.id === btn.dataset.editUser);
             if (u) openUserModal(c, u);
+          });
+        });
+
+        elDirectory.querySelectorAll("[data-resend-user]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const uid = btn.dataset.resendUser;
+            const uname = btn.dataset.resendName;
+            const mail = btn.dataset.resendEmail;
+            if (!mail) {
+              showToast("Este usuário não possui e-mail cadastrado.");
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = "Enviando...";
+            const res = await window.JWAuth.sendAccessEmail({
+              targetUserId: uid,
+              password: "",
+              kind: "user_updated"
+            });
+            btn.disabled = false;
+            btn.textContent = "Reenviar E-mail";
+            showToast(res.ok
+              ? `E-mail reenviado para ${res.recipient} (${uname})!`
+              : `Falha ao reenviar e-mail: ${res.error}`);
+            await loadAuditLogs();
           });
         });
 
@@ -1715,6 +1821,98 @@
           btn.textContent = "Salvar Consultor";
         }
       });
+
+      // =========================================================
+      // CONSOLIDATED O.S. HISTORY (ALL CONSULTANTS)
+      // =========================================================
+      function fmtOsMinutes(m) {
+        const total = Math.max(0, Number(m || 0));
+        const h = Math.floor(total / 60);
+        const min = total % 60;
+        return `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}h`;
+      }
+
+      async function loadAllOsDocs() {
+        const container = document.getElementById("gpAllOsTableContainer");
+        if (!container || !window.JWAuth.isGp()) return;
+        try {
+          const res = await window.JWAuth.rpc("jw_gp_list_all_os_docs", {
+            p_token: window.JWAuth.getToken()
+          });
+          allOsDocs = Array.isArray(res) ? res : [];
+          const cliSel = document.getElementById("osFilterClient");
+          const consSel = document.getElementById("osFilterConsultant");
+          if (cliSel) {
+            const prev = cliSel.value;
+            const names = Array.from(new Set(allOsDocs.map((d) => d.company_name).filter(Boolean))).sort();
+            cliSel.innerHTML = `<option value="">Todos os Clientes</option>` + names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+            cliSel.value = prev;
+          }
+          if (consSel) {
+            const prev = consSel.value;
+            const names = Array.from(new Set(allOsDocs.map((d) => d.generated_by_name).filter(Boolean))).sort();
+            consSel.innerHTML = `<option value="">Todos os Consultores</option>` + names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+            consSel.value = prev;
+          }
+          renderAllOsDocs();
+        } catch (err) {
+          container.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Erro ao carregar histórico de O.S.")}</div>`;
+        }
+      }
+
+      function renderAllOsDocs() {
+        const container = document.getElementById("gpAllOsTableContainer");
+        const badge = document.getElementById("gpOsTotalHoursBadge");
+        if (!container) return;
+        const fCli = (document.getElementById("osFilterClient") || {}).value || "";
+        const fCons = (document.getElementById("osFilterConsultant") || {}).value || "";
+        const list = allOsDocs.filter((d) => {
+          if (fCli && d.company_name !== fCli) return false;
+          if (fCons && d.generated_by_name !== fCons) return false;
+          return true;
+        });
+        const totalMin = list.reduce((sum, d) => sum + Number(d.total_minutos || 0), 0);
+        if (badge) badge.textContent = `${list.length} O.S. · ${fmtOsMinutes(totalMin)}`;
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="gp-users-empty">Nenhuma Ordem de Serviço encontrada para os filtros selecionados.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <table class="gp-users-table">
+            <thead>
+              <tr>
+                <th>Nº O.S.</th>
+                <th>Cliente</th>
+                <th>Consultor / Gerador</th>
+                <th>Período</th>
+                <th>Dias</th>
+                <th>Horas</th>
+                <th>Aprovador</th>
+                <th>Emissão</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((d) => `
+                <tr>
+                  <td><strong><code>${escapeHtml(d.os_number || "—")}</code></strong></td>
+                  <td>${escapeHtml(d.company_name || "—")}</td>
+                  <td>${escapeHtml(d.generated_by_name || "—")}</td>
+                  <td>${escapeHtml(d.periodo_label || d.periodo_tipo || "—")}</td>
+                  <td style="text-align:center;">${Number(d.total_dias || 0)}</td>
+                  <td style="font-weight:700;white-space:nowrap;">${fmtOsMinutes(d.total_minutos)}</td>
+                  <td>${escapeHtml(d.aprovador_nome || "—")}</td>
+                  <td style="white-space:nowrap;">${d.data_geracao ? new Date(d.data_geracao + "T12:00:00").toLocaleDateString("pt-BR") : "—"}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("btnRefreshAllOs").addEventListener("click", loadAllOsDocs);
+      document.getElementById("osFilterClient").addEventListener("change", renderAllOsDocs);
+      document.getElementById("osFilterConsultant").addEventListener("change", renderAllOsDocs);
 
       // =========================================================
       // AUDIT LOGS VIEWER (USERS, TASKS, VIDEOS, PHASES)

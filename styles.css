@@ -2271,6 +2271,135 @@ body {
   color: #FFFFFF;
 }
 
+.btn-nav-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.btn-nav-theme:hover {
+  background: rgba(0, 200, 255, 0.18);
+  border-color: #00C8FF;
+  color: #FFFFFF;
+}
+
+/* GLOBAL DARK MODE (html.jw-dark) */
+html.jw-dark body {
+  background: #0B1220;
+  color: #E2E8F0;
+}
+html.jw-dark .section-light,
+html.jw-dark .section-alt {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+html.jw-dark .gp-kpi-box,
+html.jw-dark .gp-company-card,
+html.jw-dark .gp-logs-panel,
+html.jw-dark .toolbar-card,
+html.jw-dark .detail-hero,
+html.jw-dark .group-block,
+html.jw-dark .modal-card,
+html.jw-dark .termo-quadrant-card,
+html.jw-dark .phase-signoff-bar,
+html.jw-dark .gp-exec-card,
+html.jw-dark .gp-notice-banner {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+  color: #E2E8F0 !important;
+}
+html.jw-dark .gp-users-table th,
+html.jw-dark .group-header,
+html.jw-dark .termo-subgroup-header,
+html.jw-dark .termo-project-summary {
+  background: #0F172A !important;
+  color: #CBD5E1 !important;
+  border-color: #334155 !important;
+}
+html.jw-dark .gp-users-table td,
+html.jw-dark .task-row {
+  border-color: #334155 !important;
+  color: #E2E8F0 !important;
+}
+html.jw-dark .form-input,
+html.jw-dark .gp-logs-select,
+html.jw-dark .search-box input {
+  background: #0F172A !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+html.jw-dark h1, html.jw-dark h2, html.jw-dark h3, html.jw-dark h4, html.jw-dark .detail-title, html.jw-dark .gp-kpi-val {
+  color: #F8FAFC;
+}
+html.jw-dark .gp-kpi-lbl, html.jw-dark .gp-company-details, html.jw-dark small {
+  color: #94A3B8;
+}
+
+/* GP NOTICE BANNER ON ETAPAS.HTML */
+.gp-notice-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid #FCD34D;
+  background: #FFFBEB;
+  color: #78350F;
+}
+.gp-notice-banner strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.gp-notice-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.gp-exec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.gp-exec-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.gp-exec-card h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+.gp-exec-card .exec-big {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.gp-exec-card small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #64748B;
+}
+
 .btn-nav-logout {
   background: transparent;
   color: #CBD5E1;
