@@ -265,6 +265,16 @@
       </div>
       <form id="clientEditorForm" class="edit-form">
         <input type="hidden" id="ceClientId" value="" />
+        <div id="ceImportProposalWrap" style="margin-bottom:14px;padding:10px 12px;border-radius:10px;border:1px dashed #38BDF8;background:#F0F9FF;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="font-size:12.5px;color:#0C4A6E;">
+            <strong>Cadastro rápido por Proposta:</strong> importe o PDF da Proposta Comercial para preencher os dados do projeto automaticamente.
+          </div>
+          <label class="btn-primary-sm" style="cursor:pointer;white-space:nowrap;">
+            📄 Ler Proposta (PDF)
+            <input id="inputCeProposalPdf" type="file" accept="application/pdf,.pdf" style="display:none;" />
+          </label>
+        </div>
+        <p id="ceProposalStatus" style="display:none;margin:0 0 12px;padding:7px 10px;border-radius:8px;background:#DCFCE7;color:#166534;font-size:12px;font-weight:600;"></p>
         <div class="gp-form-grid">
           <div>
             <label class="form-label" for="ceCompanyName">Nome da Empresa / Cliente *</label>
@@ -568,6 +578,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="data/cronograma.js?v=18"></script>
+  <script src="termo-abertura.js?v=2"></script>
   <script src="auth.js?v=8"></script>
   <script>
     (() => {
@@ -1159,6 +1170,53 @@
 
       function closeClientModal() {
         clientModal.classList.add("hidden");
+      }
+
+      const ceProposalInput = document.getElementById("inputCeProposalPdf");
+      if (ceProposalInput) {
+        ceProposalInput.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          const stEl = document.getElementById("ceProposalStatus");
+          if (!file || !window.JWTermoAbertura) return;
+          stEl.style.display = "block";
+          stEl.style.background = "#E0F2FE";
+          stEl.style.color = "#0369A1";
+          stEl.textContent = "Lendo PDF da proposta comercial...";
+          try {
+            const text = await window.JWTermoAbertura.extractTextFromPdf(file);
+            const p = window.JWTermoAbertura.parseProposalText(text);
+            if (p.cliente) {
+              document.getElementById("ceCompanyName").value = p.cliente;
+              document.getElementById("ceRazaoSocial").value = p.cliente;
+              if (!document.getElementById("ceNomeFantasia").value.trim()) {
+                document.getElementById("ceNomeFantasia").value = p.cliente;
+              }
+            }
+            if (p.cnpj && window.JWMasks) {
+              document.getElementById("ceCnpj").value = window.JWMasks.formatCnpj(p.cnpj);
+            } else if (p.cnpj) {
+              document.getElementById("ceCnpj").value = p.cnpj;
+            }
+            if (p.contatoEmail) document.getElementById("ceEmail").value = p.contatoEmail.toLowerCase();
+            if (p.contatoNome) {
+              document.getElementById("ceContactName").value = p.contatoNome;
+              if (!document.getElementById("ceGpCliente").value.trim()) {
+                document.getElementById("ceGpCliente").value = p.contatoNome;
+              }
+            }
+            if (p.hasWms) document.getElementById("ceIncludeWms").checked = true;
+            if (/ESSENCIAL\s+II/i.test(p.treinamentos || "")) {
+              document.getElementById("ceIncludeTreino2").checked = true;
+            }
+            stEl.style.background = "#DCFCE7";
+            stEl.style.color = "#166534";
+            stEl.textContent = `✓ Proposta "${p.proposta || file.name}" lida! Confira os dados preenchidos abaixo e clique em "Salvar Cliente".`;
+          } catch (err) {
+            stEl.style.background = "#FEE2E2";
+            stEl.style.color = "#991B1B";
+            stEl.textContent = `Erro ao ler o PDF: ${err.message || err}`;
+          }
+        });
       }
 
       document.getElementById("btnCloseClientEditor").addEventListener("click", closeClientModal);
