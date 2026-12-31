@@ -304,6 +304,7 @@
       tbody.innerHTML = `<tr><td colspan="7" class="os-empty-cell">Nenhum apontamento lançado neste mês. Clique em um dia no calendário para começar.</td></tr>`;
       return;
     }
+    const isGp = window.JWAuth.isGp();
     tbody.innerHTML = list.map((r) => `
       <tr>
         <td class="os-td-nowrap"><strong>${fmtDateBR(r.entry_date)}</strong></td>
@@ -314,7 +315,7 @@
         <td>${esc(r.descricao)}</td>
         <td class="os-td-nowrap">
           <button type="button" class="os-link-btn" data-edit-day="${r.entry_date}">Editar</button>
-          <button type="button" class="os-link-btn is-danger" data-del-day="${r.entry_date}">Excluir</button>
+          ${isGp ? `<button type="button" class="os-link-btn is-danger" data-del-day="${r.entry_date}">Excluir</button>` : ""}
         </td>
       </tr>
     `).join("");
