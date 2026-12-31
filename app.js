@@ -1066,7 +1066,12 @@
     }
 
     let termoQuadrantsHtml = "";
-    if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
+    const isConsultant = window.JWAuth && window.JWAuth.isConsultant && window.JWAuth.isConsultant();
+    if (canTrack && phase.id === "kickoff" && (isGp || isConsultant) && window.JWTermoAbertura) {
+      termoQuadrantsHtml = window.JWTermoAbertura.renderQuadrantHtml({
+        client: state.activeClient
+      });
+    } else if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
       termoQuadrantsHtml = window.JWTermoVirada.renderQuadrantsHtml({
         client: state.activeClient,
         termoMap: state.termoRespostas,
@@ -1192,7 +1197,11 @@
         if (termoEl) termoEl.scrollIntoView({ behavior: "smooth" });
       });
     }
-    if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
+    if (canTrack && phase.id === "kickoff" && (isGp || isConsultant) && window.JWTermoAbertura) {
+      window.JWTermoAbertura.bindQuadrantEvents(elPhaseDetail, {
+        onToast: showToast
+      });
+    } else if (canTrack && phase.id === "visita-inspecao" && window.JWTermoVirada) {
       window.JWTermoVirada.bindQuadrantEvents(elPhaseDetail, {
         client: state.activeClient,
         termoMap: state.termoRespostas,
