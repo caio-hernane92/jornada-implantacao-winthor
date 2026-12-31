@@ -268,6 +268,10 @@
         <div id="ceImportProposalWrap" style="margin-bottom:14px;padding:10px 12px;border-radius:10px;border:1px dashed #38BDF8;background:#F0F9FF;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div style="font-size:12.5px;color:#0C4A6E;">
             <strong>Cadastro rápido por Proposta:</strong> importe o PDF da Proposta Comercial para preencher os dados do projeto automaticamente.
+            <label class="gp-check-label" style="margin-top:6px;font-size:12px;">
+              <input id="ceGeneratePlanoWord" type="checkbox" />
+              <span>Gerar e baixar também o <strong>Plano de Projeto (.doc / Word)</strong> ao salvar</span>
+            </label>
           </div>
           <label class="btn-primary-sm" style="cursor:pointer;white-space:nowrap;">
             📄 Ler Proposta (PDF)
@@ -1172,6 +1176,7 @@
         clientModal.classList.add("hidden");
       }
 
+      let lastCeProposalData = null;
       const ceProposalInput = document.getElementById("inputCeProposalPdf");
       if (ceProposalInput) {
         ceProposalInput.addEventListener("change", async (e) => {
@@ -1185,6 +1190,7 @@
           try {
             const text = await window.JWTermoAbertura.extractTextFromPdf(file);
             const p = window.JWTermoAbertura.parseProposalText(text);
+            lastCeProposalData = p;
             if (p.cliente) {
               document.getElementById("ceCompanyName").value = p.cliente;
               document.getElementById("ceRazaoSocial").value = p.cliente;
@@ -1208,9 +1214,10 @@
             if (/ESSENCIAL\s+II/i.test(p.treinamentos || "")) {
               document.getElementById("ceIncludeTreino2").checked = true;
             }
+            document.getElementById("ceGeneratePlanoWord").checked = true;
             stEl.style.background = "#DCFCE7";
             stEl.style.color = "#166534";
-            stEl.textContent = `✓ Proposta "${p.proposta || file.name}" lida! Confira os dados preenchidos abaixo e clique em "Salvar Cliente".`;
+            stEl.textContent = `✓ Proposta "${p.proposta || file.name}" lida! Confira os dados preenchidos abaixo e clique em "Salvar Cliente" (o Word será baixado automaticamente).`;
           } catch (err) {
             stEl.style.background = "#FEE2E2";
             stEl.style.color = "#991B1B";
@@ -1269,8 +1276,41 @@
           if (!window.JWAuth.getSelectedClientId() && saved && saved.id) {
             window.JWAuth.setSelectedClientId(saved.id);
           }
+          const shouldGenWord = document.getElementById("ceGeneratePlanoWord").checked && window.JWTermoAbertura && window.JWTermoAbertura.buildWordDocHtml;
+          const gpSelEl = document.getElementById("ceGpAccountId");
+          const gpNameSelected = gpSelEl && gpSelEl.selectedIndex > 0 ? gpSelEl.options[gpSelEl.selectedIndex].text.replace(/\s*\(Inativo\)\s*$/, "") : "";
+          const wordData = shouldGenWord ? {
+            cliente: document.getElementById("ceRazaoSocial").value.trim() || document.getElementById("ceCompanyName").value.trim() || "CLIENTE",
+            proposta: (lastCeProposalData && lastCeProposalData.proposta) || "",
+            codCliente: document.getElementById("ceCodigoCliente").value.trim(),
+            codProjeto: document.getElementById("ceProjectCode").value.trim(),
+            unidade: (lastCeProposalData && lastCeProposalData.unidade) || "TOTVS OESTE",
+            data: new Date().toLocaleDateString("pt-BR"),
+            gpTotvs: gpNameSelected,
+            gpCliente: document.getElementById("ceGpCliente").value.trim() || document.getElementById("ceContactName").value.trim(),
+            contatoEmail: document.getElementById("ceEmail").value.trim(),
+            contatoTel: (lastCeProposalData && lastCeProposalData.contatoTel) || "",
+            qtdUnidades: (lastCeProposalData && lastCeProposalData.qtdUnidades) || "1",
+            treinamentos: (lastCeProposalData && lastCeProposalData.treinamentos) || (document.getElementById("ceIncludeTreino2").checked ? "Treinamento Essencial I, Treinamento Essencial II" : "Treinamento Essencial I"),
+            modulos: (lastCeProposalData && lastCeProposalData.modulos) || "",
+            bancosCnab: (lastCeProposalData && lastCeProposalData.bancosCnab) || "",
+            hasWms: document.getElementById("ceIncludeWms").checked
+          } : null;
           closeClientModal();
           let toastMsg = cid ? "Dados do cliente atualizados!" : "Novo cliente cadastrado com sucesso!";
+          if (wordData) {
+            const html = window.JWTermoAbertura.buildWordDocHtml(wordData);
+            const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `PLANO DE PROJETO - ${wordData.cliente.toUpperCase()}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            toastMsg += " Plano de Projeto (.doc) baixado!";
+          }
           if (!cid && initUser && initPass) {
             const mailRes = await window.JWAuth.sendAccessEmail({
               targetUsername: initUser,

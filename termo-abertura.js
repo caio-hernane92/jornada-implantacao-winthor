@@ -366,6 +366,7 @@
   window.JWTermoAbertura = {
     extractTextFromPdf,
     parseProposalText,
+    buildWordDocHtml,
     renderQuadrantHtml,
     bindQuadrantEvents
   };
