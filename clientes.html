@@ -838,6 +838,14 @@
                     <span class="gp-status-pill ${c.active !== false ? "st-active" : "st-inactive"}">
                       ${c.active !== false ? "● Ativo" : "○ Inativo"}
                     </span>
+                    ${(() => {
+                      const termoOk = Number(c.termo_done_count || 0) >= 21 && Boolean(c.contador_nome && c.contador_crc_cpf);
+                      const wmsOk = !c.include_wms || (Number(c.termo_wms_done_count || 0) >= 28 && Boolean(c.gestor_logistica_nome && c.gestor_logistica_cpf));
+                      const ready = termoOk && wmsOk;
+                      return `<span class="gp-status-pill ${ready ? "st-active" : "st-warn"}" style="${ready ? "background:#DCFCE7;color:#166534;border:1px solid #86EFAC;" : "background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;"}" title="${ready ? "Todos os Termos e responsáveis obrigatórios preenchidos." : "Faltam itens obrigatórios do Termo de Virada/WMS ou responsável."}">
+                        ${ready ? "✓ Pronto p/ Go-Live" : "⚠ Pendente p/ Go-Live"}
+                      </span>`;
+                    })()}
                   </div>
 
                   <div class="gp-company-details">

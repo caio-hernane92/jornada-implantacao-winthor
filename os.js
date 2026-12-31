@@ -171,6 +171,31 @@
     const metaEl = document.getElementById("osClientMeta");
 
     const cl = state.clientData ? state.clientData.client : null;
+    const rejectedDocs = (state.docs || []).filter((d) => d.status === "recusada");
+    let rejBanner = document.getElementById("osRejectedBanner");
+    if (rejectedDocs.length > 0) {
+      if (!rejBanner) {
+        rejBanner = document.createElement("div");
+        rejBanner.id = "osRejectedBanner";
+        rejBanner.style.cssText = "margin:12px 0 0;padding:12px 14px;border-radius:10px;border:1px solid #FCA5A5;background:#FEF2F2;color:#991B1B;font-size:13px;line-height:1.45;";
+        if (metaEl && metaEl.parentElement) metaEl.parentElement.appendChild(rejBanner);
+      }
+      rejBanner.innerHTML = `
+        <strong>⚠ Atenção: ${rejectedDocs.length} O.S. recusada(s) pelo GP aguardando ajuste</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;">
+          ${rejectedDocs.map((d) => `
+            <li>
+              <strong>${esc(d.os_number || "O.S.")}</strong> (${esc(d.periodo_label || "")}) —
+              <em>${esc(d.recusa_motivo || "Sem motivo informado")}</em>
+              ${d.recusada_por_name ? ` <span style="font-size:12px;color:#7F1D1D;">· por ${esc(d.recusada_por_name)}</span>` : ""}
+            </li>
+          `).join("")}
+        </ul>
+        <small style="display:block;margin-top:6px;color:#7F1D1D;">Edite os apontamentos do período no calendário abaixo e clique em <strong>Gerar O.S.</strong> para reemitir.</small>
+      `;
+    } else if (rejBanner) {
+      rejBanner.remove();
+    }
     if ((isGp && state.gpClients.length > 0) || state.gpClients.length > 1) {
       sel.classList.remove("hidden");
       titleEl.classList.add("hidden");
