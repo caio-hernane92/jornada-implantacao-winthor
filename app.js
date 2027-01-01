@@ -1090,6 +1090,7 @@
     }
 
     const commentsHtml = canTrack ? renderCommentsSectionHtml(phase) : "";
+    const evidenciasHtml = canTrack && window.JWEvidencias ? window.JWEvidencias.renderSectionHtml(phase) : "";
 
     let gpNoticeHtml = "";
     if (canTrack && state.activeClient) {
@@ -1145,10 +1146,19 @@
         }
       </div>
       ${termoQuadrantsHtml}
+      ${evidenciasHtml}
       ${commentsHtml}
     `;
 
     bindTaskActionButtons(phase);
+    if (canTrack && window.JWEvidencias) {
+      window.JWEvidencias.loadAndBind(elPhaseDetail, {
+        client: state.activeClient,
+        phase,
+        isGp,
+        onToast: showToast
+      });
+    }
     const btnEditNotice = document.getElementById("btnEditGpNotice");
     if (btnEditNotice && isGp && state.activeClient) {
       btnEditNotice.addEventListener("click", async () => {
