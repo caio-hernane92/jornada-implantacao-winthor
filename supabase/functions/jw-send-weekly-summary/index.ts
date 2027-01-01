@@ -50,12 +50,11 @@ Deno.serve(async (req) => {
       auth: { user: gmailUser, pass: gmailPass },
     });
 
+    const TARGET_EMAIL = "caio.hernane.c@totvs.com.br";
+    const myClients = clients || [];
     const sent: string[] = [];
-    for (const gp of gps || []) {
-      const toEmail = String(gp.email || "").trim();
-      if (!toEmail) continue;
-
-      const myClients = (clients || []).filter((c) => !c.gp_account_id || c.gp_account_id === gp.id);
+    {
+      const toEmail = TARGET_EMAIL;
       const rowsHtml = myClients.map((c) => {
         const contOk = Boolean(c.contador_nome && c.contador_crc_cpf);
         const gestOk = !c.include_wms || Boolean(c.gestor_logistica_nome && c.gestor_logistica_cpf);
@@ -71,8 +70,8 @@ Deno.serve(async (req) => {
             <p style="margin:4px 0 0;font-size:12px;color:#CBD5E1;">TOTVS Oeste · ${new Date().toLocaleDateString("pt-BR")}</p>
           </div>
           <div style="padding:18px 22px;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 10px 10px;">
-            <p>Olá, <strong>${gp.contact_name || gp.username}</strong>!</p>
-            <p>Você possui <strong>${myClients.length} projeto(s) ativo(s)</strong> na carteira${rejCount > 0 ? ` e <strong>${rejCount} O.S. recusada(s)</strong> aguardando ajuste` : ""}.</p>
+            <p>Olá, <strong>Caio Hernane Costa Lima</strong>!</p>
+            <p>A carteira possui <strong>${myClients.length} projeto(s) ativo(s)</strong>${rejCount > 0 ? ` e <strong>${rejCount} O.S. recusada(s)</strong> aguardando ajuste` : ""}.</p>
             <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;">
               <thead><tr style="background:#F1F5F9;"><th style="padding:6px 8px;border:1px solid #E2E8F0;text-align:left;">Cliente</th><th style="padding:6px 8px;border:1px solid #E2E8F0;">WMS</th><th style="padding:6px 8px;border:1px solid #E2E8F0;">Status Termos</th></tr></thead>
               <tbody>${rowsHtml || '<tr><td colspan="3" style="padding:8px;">Nenhum projeto ativo.</td></tr>'}</tbody>
